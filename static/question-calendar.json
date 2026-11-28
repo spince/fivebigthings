@@ -5862,11 +5862,11 @@
     {
       "id": "20270217-q2",
       "type": "number",
-      "title": "A cow's stomachs",
-      "prompt": "How many stomachs does a cow have?",
-      "unit": "stomachs",
+      "title": "A cow's stomach compartments",
+      "prompt": "How many compartments does a cow's stomach have?",
+      "unit": "compartments",
       "answer": 4,
-      "explanation": "The standard reference count is 4 stomachs."
+      "explanation": "A cow has one stomach with four compartments: the rumen, reticulum, omasum, and abomasum."
     },
     {
       "id": "20270217-q3",
@@ -5953,11 +5953,11 @@
     {
       "id": "20270219-q1",
       "type": "number",
-      "title": "The zodiac",
-      "prompt": "How many constellations are in the zodiac?",
-      "unit": "constellations",
+      "title": "Signs of the zodiac",
+      "prompt": "How many signs are in the traditional Western zodiac?",
+      "unit": "signs",
       "answer": 12,
-      "explanation": "The standard reference count is 12 constellations."
+      "explanation": "The traditional Western zodiac has 12 signs, from Aries to Pisces."
     },
     {
       "id": "20270219-q2",
@@ -8302,9 +8302,9 @@
   "2027-04-06": [
     {
       "answer": 400000000,
-      "explanation": "A commonly cited estimate is about 400,000,000 cups a day (the National Coffee Association reported 454 million a day in September 2026).",
+      "explanation": "A commonly cited estimate is about 400 million cups a day in the United States (the National Coffee Association reported 454 million a day in September 2026).",
       "id": "20270407-q1",
-      "prompt": "About how many cups of coffee are drunk around the world each day?",
+      "prompt": "About how many cups of coffee are drunk in the United States each day?",
       "title": "Coffee drinking",
       "type": "number",
       "unit": "cups"
