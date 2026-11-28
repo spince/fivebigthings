@@ -152,7 +152,7 @@ def test_service_worker_version_tracks_the_shell(monkeypatch):
 def test_question_calendar_is_complete():
     calendar = json.loads((ROOT / "static" / "question-calendar.json").read_text())
     days = sorted(calendar)
-    assert len(days) == 90
+    assert len(days) == 180
     start = date(2026, 10, 22)
     for i, day in enumerate(days):
         expected = (start + timedelta(days=i)).isoformat()
@@ -160,5 +160,5 @@ def test_question_calendar_is_complete():
     for day in days:
         assert len(calendar[day]) == 5, f"{day} does not have 5 questions"
     prompts = [q["prompt"] for day in days for q in calendar[day]]
-    assert len(prompts) == 450
-    assert len(set(prompts)) == 450, "duplicate questions in the calendar"
+    assert len(prompts) == 900
+    assert len(set(prompts)) == 900, "duplicate questions in the calendar"

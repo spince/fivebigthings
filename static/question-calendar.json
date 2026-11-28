@@ -4498,5 +4498,4505 @@
       },
       "explanation": "Palace of Versailles is located at about 48.8049°, 2.1204°."
     }
+  ],
+  "2027-01-20": [
+    {
+      "id": "20270121-q1",
+      "type": "number",
+      "title": "Stars are on the flag of the European Union",
+      "prompt": "How many stars are on the flag of the European Union?",
+      "unit": "stars",
+      "answer": 12,
+      "explanation": "The standard reference count is 12 stars."
+    },
+    {
+      "id": "20270121-q2",
+      "type": "number",
+      "title": "Symphonies did Ludwig van Beethoven compose",
+      "prompt": "How many symphonies did Ludwig van Beethoven compose?",
+      "unit": "symphonies",
+      "answer": 9,
+      "explanation": "Beethoven composed 9 symphonies."
+    },
+    {
+      "id": "20270121-q3",
+      "type": "number",
+      "title": "Miles long is the Hudson River",
+      "prompt": "About how many miles long is the Hudson River?",
+      "unit": "miles",
+      "answer": 315,
+      "explanation": "A commonly cited estimate is about 315 miles."
+    },
+    {
+      "id": "20270121-q4",
+      "type": "number",
+      "title": "Square miles does the Mediterranean Sea cover",
+      "prompt": "About how many square miles does the Mediterranean Sea cover?",
+      "unit": "square miles",
+      "answer": 969000,
+      "explanation": "A commonly cited estimate is about 969,000 square miles."
+    },
+    {
+      "id": "20270121-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Mount Everest, Nepal.",
+      "unit": "km",
+      "answer": {
+        "lat": 27.9881,
+        "lng": 86.925
+      },
+      "explanation": "Mount Everest is located at about 27.9881°, 86.925°."
+    }
+  ],
+  "2027-01-21": [
+    {
+      "id": "20270122-q1",
+      "type": "number",
+      "title": "Continents are in the seven-continent model",
+      "prompt": "How many continents are there in the commonly used seven-continent model?",
+      "unit": "continents",
+      "answer": 7,
+      "explanation": "The standard reference count is 7 continents."
+    },
+    {
+      "id": "20270122-q2",
+      "type": "number",
+      "title": "Bones are in one adult human foot",
+      "prompt": "How many bones are in one adult human foot?",
+      "unit": "bones",
+      "answer": 26,
+      "explanation": "The standard reference count is 26 bones."
+    },
+    {
+      "id": "20270122-q3",
+      "type": "number",
+      "title": "Feet tall is St Paul's Cathedral in London",
+      "prompt": "About how many feet tall is St Paul's Cathedral in London?",
+      "unit": "feet",
+      "answer": 365,
+      "explanation": "A commonly cited estimate is about 365 feet."
+    },
+    {
+      "id": "20270122-q4",
+      "type": "number",
+      "title": "Square miles does Iceland cover",
+      "prompt": "About how many square miles does Iceland cover?",
+      "unit": "square miles",
+      "answer": 39769,
+      "explanation": "A commonly cited estimate is about 39,769 square miles."
+    },
+    {
+      "id": "20270122-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Giant's Causeway, Northern Ireland.",
+      "unit": "km",
+      "answer": {
+        "lat": 55.2408,
+        "lng": -6.5116
+      },
+      "explanation": "Giant's Causeway is located at about 55.2408°, -6.5116°."
+    }
+  ],
+  "2027-01-22": [
+    {
+      "id": "20270123-q1",
+      "type": "number",
+      "title": "Players are on the court in a doubles tennis match",
+      "prompt": "How many players are on the court in total during a doubles tennis match?",
+      "unit": "players",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 players."
+    },
+    {
+      "id": "20270123-q2",
+      "type": "number",
+      "title": "Letters are in the Russian alphabet",
+      "prompt": "How many letters are in the Russian alphabet?",
+      "unit": "letters",
+      "answer": 33,
+      "explanation": "The standard reference count is 33 letters."
+    },
+    {
+      "id": "20270123-q3",
+      "type": "number",
+      "title": "Miles long is the Rio Grande",
+      "prompt": "About how many miles long is the Rio Grande?",
+      "unit": "miles",
+      "answer": 1900,
+      "explanation": "A commonly cited estimate is about 1,900 miles."
+    },
+    {
+      "id": "20270123-q4",
+      "type": "number",
+      "title": "Square miles does Texas cover",
+      "prompt": "About how many square miles does Texas cover?",
+      "unit": "square miles",
+      "answer": 268596,
+      "explanation": "A commonly cited estimate is about 268,596 square miles."
+    },
+    {
+      "id": "20270123-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Hoover Dam, Nevada, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 36.0156,
+        "lng": -114.7377
+      },
+      "explanation": "Hoover Dam is located at about 36.0156°, -114.7377°."
+    }
+  ],
+  "2027-01-23": [
+    {
+      "id": "20270124-q1",
+      "type": "number",
+      "title": "Teams are in the National Football League",
+      "prompt": "How many teams are in the National Football League?",
+      "unit": "teams",
+      "answer": 32,
+      "explanation": "The standard reference count is 32 teams."
+    },
+    {
+      "id": "20270124-q2",
+      "type": "number",
+      "title": "Points is a touchdown worth",
+      "prompt": "How many points is a touchdown worth in American football, not counting any extra-point try?",
+      "unit": "points",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 points."
+    },
+    {
+      "id": "20270124-q3",
+      "type": "number",
+      "title": "Feet long is the Mackinac Bridge in total",
+      "prompt": "About how many feet long is the Mackinac Bridge in total?",
+      "unit": "feet",
+      "answer": 26372,
+      "explanation": "A commonly cited estimate is about 26,372 feet."
+    },
+    {
+      "id": "20270124-q4",
+      "type": "number",
+      "title": "Square miles does Brazil cover",
+      "prompt": "About how many square miles does Brazil cover?",
+      "unit": "square miles",
+      "answer": 3288000,
+      "explanation": "A commonly cited estimate is about 3,288,000 square miles."
+    },
+    {
+      "id": "20270124-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Ngorongoro Crater, Tanzania.",
+      "unit": "km",
+      "answer": {
+        "lat": -3.23,
+        "lng": 35.48
+      },
+      "explanation": "Ngorongoro Crater is located at about -3.23°, 35.48°."
+    }
+  ],
+  "2027-01-24": [
+    {
+      "id": "20270125-q1",
+      "type": "number",
+      "title": "Players per team are on the field in rugby union",
+      "prompt": "How many players per team are on the field in a rugby union match?",
+      "unit": "players",
+      "answer": 15,
+      "explanation": "The standard reference count is 15 players."
+    },
+    {
+      "id": "20270125-q2",
+      "type": "number",
+      "title": "Events are contested in a heptathlon",
+      "prompt": "How many events are contested in a heptathlon?",
+      "unit": "events",
+      "answer": 7,
+      "explanation": "The standard reference count is 7 events."
+    },
+    {
+      "id": "20270125-q3",
+      "type": "number",
+      "title": "Feet tall is The Shard in London",
+      "prompt": "About how many feet tall is The Shard in London?",
+      "unit": "feet",
+      "answer": 1016,
+      "explanation": "A commonly cited estimate is about 1,016 feet."
+    },
+    {
+      "id": "20270125-q4",
+      "type": "number",
+      "title": "Miles long is the Yukon River",
+      "prompt": "About how many miles long is the Yukon River?",
+      "unit": "miles",
+      "answer": 1980,
+      "explanation": "A commonly cited estimate is about 1,980 miles."
+    },
+    {
+      "id": "20270125-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Itsukushima Shrine's floating torii gate, Japan.",
+      "unit": "km",
+      "answer": {
+        "lat": 34.2958,
+        "lng": 132.3196
+      },
+      "explanation": "Itsukushima Shrine's floating torii gate is located at about 34.2958°, 132.3196°."
+    }
+  ],
+  "2027-01-25": [
+    {
+      "id": "20270126-q1",
+      "type": "number",
+      "title": "States are in Australia",
+      "prompt": "How many states are in Australia?",
+      "unit": "states",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 states."
+    },
+    {
+      "id": "20270126-q2",
+      "type": "number",
+      "title": "Points are on the Commonwealth Star",
+      "prompt": "How many points are on the Commonwealth Star on Australia's flag?",
+      "unit": "points",
+      "answer": 7,
+      "explanation": "The standard reference count is 7 points."
+    },
+    {
+      "id": "20270126-q3",
+      "type": "number",
+      "title": "Feet above the water is the Sydney Harbour Bridge arch",
+      "prompt": "About how many feet above the water is the top of the Sydney Harbour Bridge's arch?",
+      "unit": "feet",
+      "answer": 440,
+      "explanation": "A commonly cited estimate is about 440 feet."
+    },
+    {
+      "id": "20270126-q4",
+      "type": "number",
+      "title": "Square miles does Australia cover",
+      "prompt": "About how many square miles does Australia cover?",
+      "unit": "square miles",
+      "answer": 2970000,
+      "explanation": "A commonly cited estimate is about 2,970,000 square miles."
+    },
+    {
+      "id": "20270126-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Uluru, Australia.",
+      "unit": "km",
+      "answer": {
+        "lat": -25.3444,
+        "lng": 131.0369
+      },
+      "explanation": "Uluru is located at about -25.3444°, 131.0369°."
+    }
+  ],
+  "2027-01-26": [
+    {
+      "id": "20270127-q1",
+      "type": "number",
+      "title": "Prefectures are in Japan",
+      "prompt": "How many prefectures are in Japan?",
+      "unit": "prefectures",
+      "answer": 47,
+      "explanation": "The standard reference count is 47 prefectures."
+    },
+    {
+      "id": "20270127-q2",
+      "type": "number",
+      "title": "Countries share a land border with Germany",
+      "prompt": "How many countries share a land border with Germany?",
+      "unit": "countries",
+      "answer": 9,
+      "explanation": "The standard reference count is 9 countries."
+    },
+    {
+      "id": "20270127-q3",
+      "type": "number",
+      "title": "Miles long is the Mekong River",
+      "prompt": "About how many miles long is the Mekong River?",
+      "unit": "miles",
+      "answer": 2700,
+      "explanation": "A commonly cited estimate is about 2,700 miles."
+    },
+    {
+      "id": "20270127-q4",
+      "type": "number",
+      "title": "Miles is Earth's equatorial circumference",
+      "prompt": "About how many miles is Earth's equatorial circumference?",
+      "unit": "miles",
+      "answer": 24901,
+      "explanation": "A commonly cited estimate is about 24,901 miles."
+    },
+    {
+      "id": "20270127-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Ha Long Bay, Vietnam.",
+      "unit": "km",
+      "answer": {
+        "lat": 20.9101,
+        "lng": 107.1839
+      },
+      "explanation": "Ha Long Bay is located at about 20.9101°, 107.1839°."
+    }
+  ],
+  "2027-01-27": [
+    {
+      "id": "20270128-q1",
+      "type": "number",
+      "title": "Provinces are in Canada",
+      "prompt": "How many provinces are in Canada?",
+      "unit": "provinces",
+      "answer": 10,
+      "explanation": "The standard reference count is 10 provinces."
+    },
+    {
+      "id": "20270128-q2",
+      "type": "number",
+      "title": "Territories are in Canada",
+      "prompt": "How many territories are in Canada?",
+      "unit": "territories",
+      "answer": 3,
+      "explanation": "The standard reference count is 3 territories."
+    },
+    {
+      "id": "20270128-q3",
+      "type": "number",
+      "title": "Feet tall is the CN Tower in Toronto",
+      "prompt": "About how many feet tall is the CN Tower in Toronto?",
+      "unit": "feet",
+      "answer": 1815,
+      "explanation": "A commonly cited estimate is about 1,815 feet."
+    },
+    {
+      "id": "20270128-q4",
+      "type": "number",
+      "title": "Miles long is the St. Lawrence River from Lake Ontario",
+      "prompt": "About how many miles long is the St. Lawrence River from the outflow of Lake Ontario to its gulf?",
+      "unit": "miles",
+      "answer": 744,
+      "explanation": "A commonly cited estimate is about 744 miles."
+    },
+    {
+      "id": "20270128-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on CN Tower, Toronto, Canada.",
+      "unit": "km",
+      "answer": {
+        "lat": 43.6426,
+        "lng": -79.3871
+      },
+      "explanation": "CN Tower is located at about 43.6426°, -79.3871°."
+    }
+  ],
+  "2027-01-28": [
+    {
+      "id": "20270129-q1",
+      "type": "number",
+      "title": "Constellations are officially recognized",
+      "prompt": "How many constellations are officially recognized by the International Astronomical Union?",
+      "unit": "constellations",
+      "answer": 88,
+      "explanation": "The standard reference count is 88 constellations."
+    },
+    {
+      "id": "20270129-q2",
+      "type": "number",
+      "title": "Elements are in the modern periodic table",
+      "prompt": "How many elements are in the modern periodic table?",
+      "unit": "elements",
+      "answer": 118,
+      "explanation": "The standard reference count is 118 elements."
+    },
+    {
+      "id": "20270129-q3",
+      "type": "number",
+      "title": "Miles per second does light travel in a vacuum",
+      "prompt": "About how many miles per second does light travel in a vacuum?",
+      "unit": "miles per second",
+      "answer": 186282,
+      "explanation": "A commonly cited estimate is about 186,282 miles per second."
+    },
+    {
+      "id": "20270129-q4",
+      "type": "number",
+      "title": "Earth days does Mars take to orbit the Sun",
+      "prompt": "About how many Earth days does Mars take to orbit the Sun?",
+      "unit": "days",
+      "answer": 687,
+      "explanation": "A commonly cited estimate is about 687 days."
+    },
+    {
+      "id": "20270129-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Milford Sound, New Zealand.",
+      "unit": "km",
+      "answer": {
+        "lat": -44.6414,
+        "lng": 167.8974
+      },
+      "explanation": "Milford Sound is located at about -44.6414°, 167.8974°."
+    }
+  ],
+  "2027-01-29": [
+    {
+      "id": "20270130-q1",
+      "type": "number",
+      "title": "Wickets are lost when a cricket side is all out",
+      "prompt": "How many wickets are lost when a cricket side is all out in a standard innings?",
+      "unit": "wickets",
+      "answer": 10,
+      "explanation": "The standard reference count is 10 wickets."
+    },
+    {
+      "id": "20270130-q2",
+      "type": "number",
+      "title": "Months of the year have 31 days",
+      "prompt": "How many months of the year have 31 days?",
+      "unit": "months",
+      "answer": 7,
+      "explanation": "The standard reference count is 7 months."
+    },
+    {
+      "id": "20270130-q3",
+      "type": "number",
+      "title": "Feet tall is the Gateway Arch in St. Louis",
+      "prompt": "About how many feet tall is the Gateway Arch in St. Louis?",
+      "unit": "feet",
+      "answer": 630,
+      "explanation": "A commonly cited estimate is about 630 feet."
+    },
+    {
+      "id": "20270130-q4",
+      "type": "number",
+      "title": "Miles long is the Ohio River",
+      "prompt": "About how many miles long is the Ohio River?",
+      "unit": "miles",
+      "answer": 981,
+      "explanation": "A commonly cited estimate is about 981 miles."
+    },
+    {
+      "id": "20270130-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Gateway Arch, St. Louis, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 38.6247,
+        "lng": -90.1848
+      },
+      "explanation": "Gateway Arch is located at about 38.6247°, -90.1848°."
+    }
+  ],
+  "2027-01-30": [
+    {
+      "id": "20270131-q1",
+      "type": "number",
+      "title": "Capital cities does South Africa have",
+      "prompt": "How many capital cities does South Africa have?",
+      "unit": "capital cities",
+      "answer": 3,
+      "explanation": "South Africa has three capitals: Pretoria, Cape Town, and Bloemfontein."
+    },
+    {
+      "id": "20270131-q2",
+      "type": "number",
+      "title": "Countries are commonly counted in Africa",
+      "prompt": "How many countries are commonly counted on the continent of Africa?",
+      "unit": "countries",
+      "answer": 54,
+      "explanation": "The standard reference count is 54 countries."
+    },
+    {
+      "id": "20270131-q3",
+      "type": "number",
+      "title": "Miles long is the Congo River",
+      "prompt": "About how many miles long is the Congo River?",
+      "unit": "miles",
+      "answer": 2920,
+      "explanation": "A commonly cited estimate is about 2,920 miles."
+    },
+    {
+      "id": "20270131-q4",
+      "type": "number",
+      "title": "Feet above sea level is Mount Kilimanjaro's summit",
+      "prompt": "About how many feet above sea level is the summit of Mount Kilimanjaro?",
+      "unit": "feet",
+      "answer": 19341,
+      "explanation": "A commonly cited estimate is about 19,341 feet."
+    },
+    {
+      "id": "20270131-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Cape of Good Hope, South Africa.",
+      "unit": "km",
+      "answer": {
+        "lat": -34.3568,
+        "lng": 18.474
+      },
+      "explanation": "Cape of Good Hope is located at about -34.3568°, 18.474°."
+    }
+  ],
+  "2027-01-31": [
+    {
+      "id": "20270201-q1",
+      "type": "number",
+      "title": "Dots are on a standard pair of dice",
+      "prompt": "How many dots are there in total on a standard pair of six-sided dice?",
+      "unit": "dots",
+      "answer": 42,
+      "explanation": "The standard reference count is 42 dots."
+    },
+    {
+      "id": "20270201-q2",
+      "type": "number",
+      "title": "Squares are on a standard Scrabble board",
+      "prompt": "How many squares are on a standard Scrabble board?",
+      "unit": "squares",
+      "answer": 225,
+      "explanation": "The standard reference count is 225 squares."
+    },
+    {
+      "id": "20270201-q3",
+      "type": "number",
+      "title": "Feet long is an American football field including end zones",
+      "prompt": "How many feet long is an American football field, including both end zones?",
+      "unit": "feet",
+      "answer": 360,
+      "explanation": "The standard reference count is 360 feet."
+    },
+    {
+      "id": "20270201-q4",
+      "type": "number",
+      "title": "Acres does Central Park cover",
+      "prompt": "About how many acres does Central Park cover in New York City?",
+      "unit": "acres",
+      "answer": 843,
+      "explanation": "A commonly cited estimate is about 843 acres."
+    },
+    {
+      "id": "20270201-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Charles Darwin Research Station, the Galápagos Islands, Ecuador.",
+      "unit": "km",
+      "answer": {
+        "lat": -0.7392,
+        "lng": -90.3035
+      },
+      "explanation": "Charles Darwin Research Station is located at about -0.7392°, -90.3035°."
+    }
+  ],
+  "2027-02-01": [
+    {
+      "id": "20270202-q1",
+      "type": "number",
+      "title": "Hearts does an octopus have",
+      "prompt": "How many hearts does an octopus have?",
+      "unit": "hearts",
+      "answer": 3,
+      "explanation": "The standard reference count is 3 hearts."
+    },
+    {
+      "id": "20270202-q2",
+      "type": "number",
+      "title": "Standard time zones span the contiguous United States",
+      "prompt": "How many standard time zones span the contiguous United States?",
+      "unit": "time zones",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 time zones."
+    },
+    {
+      "id": "20270202-q3",
+      "type": "number",
+      "title": "Miles long is the Trans-Canada Highway",
+      "prompt": "About how many miles long is the Trans-Canada Highway?",
+      "unit": "miles",
+      "answer": 4860,
+      "explanation": "A commonly cited estimate is about 4,860 miles."
+    },
+    {
+      "id": "20270202-q4",
+      "type": "number",
+      "title": "Miles long is the Ganges River",
+      "prompt": "About how many miles long is the Ganges River?",
+      "unit": "miles",
+      "answer": 1557,
+      "explanation": "A commonly cited estimate is about 1,557 miles."
+    },
+    {
+      "id": "20270202-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Mount Bromo, Indonesia.",
+      "unit": "km",
+      "answer": {
+        "lat": -7.9425,
+        "lng": 112.953
+      },
+      "explanation": "Mount Bromo is located at about -7.9425°, 112.953°."
+    }
+  ],
+  "2027-02-02": [
+    {
+      "id": "20270203-q1",
+      "type": "number",
+      "title": "More weeks of winter follow a seen shadow",
+      "prompt": "In Groundhog Day tradition, how many more weeks of winter follow if the groundhog sees his shadow?",
+      "unit": "weeks",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 weeks."
+    },
+    {
+      "id": "20270203-q2",
+      "type": "number",
+      "title": "Players per team are on the ice in curling",
+      "prompt": "How many players per team are on the ice at one time in a standard curling match?",
+      "unit": "players",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 players."
+    },
+    {
+      "id": "20270203-q3",
+      "type": "number",
+      "title": "Miles long is the Iditarod race route",
+      "prompt": "About how many miles long is Alaska's Iditarod sled dog race route?",
+      "unit": "miles",
+      "answer": 1000,
+      "explanation": "A commonly cited estimate is about 1,000 miles."
+    },
+    {
+      "id": "20270203-q4",
+      "type": "number",
+      "title": "Square miles is Pennsylvania's total area",
+      "prompt": "About how many square miles is Pennsylvania's total area?",
+      "unit": "square miles",
+      "answer": 46054,
+      "explanation": "A commonly cited estimate is about 46,054 square miles."
+    },
+    {
+      "id": "20270203-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin on Gobbler's Knob, Punxsutawney, Pennsylvania, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 40.931,
+        "lng": -78.9568
+      },
+      "explanation": "Gobbler's Knob is located at about 40.931°, -78.9568°."
+    }
+  ],
+  "2027-02-03": [
+    {
+      "id": "20270204-q1",
+      "type": "number",
+      "title": "A fathom of water",
+      "prompt": "How many feet are in one fathom?",
+      "unit": "feet",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 feet."
+    },
+    {
+      "id": "20270204-q2",
+      "type": "number",
+      "title": "A nautical mile",
+      "prompt": "How many feet are in one nautical mile?",
+      "unit": "feet",
+      "answer": 6076,
+      "explanation": "The standard reference count is 6,076 feet."
+    },
+    {
+      "id": "20270204-q3",
+      "type": "number",
+      "title": "The average ocean",
+      "prompt": "About how many feet deep is the world's ocean on average?",
+      "unit": "feet",
+      "answer": 12100,
+      "explanation": "A commonly cited estimate is about 12,100 feet."
+    },
+    {
+      "id": "20270204-q4",
+      "type": "number",
+      "title": "The Mid-Atlantic Ridge",
+      "prompt": "About how many miles long is the Mid-Atlantic Ridge?",
+      "unit": "miles",
+      "answer": 10000,
+      "explanation": "A commonly cited estimate is about 10,000 miles."
+    },
+    {
+      "id": "20270204-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Mariana Trench, in the Pacific Ocean.",
+      "unit": "km",
+      "answer": {
+        "lat": 11.3493,
+        "lng": 142.1996
+      },
+      "explanation": "The Mariana Trench is at about 11.349° N, 142.200° E."
+    }
+  ],
+  "2027-02-04": [
+    {
+      "id": "20270205-q1",
+      "type": "number",
+      "title": "Ribs",
+      "prompt": "How many pairs of ribs does a typical adult human have?",
+      "unit": "pairs",
+      "answer": 12,
+      "explanation": "The standard reference count is 12 pairs."
+    },
+    {
+      "id": "20270205-q2",
+      "type": "number",
+      "title": "Muscles",
+      "prompt": "About how many muscles are in the adult human body?",
+      "unit": "muscles",
+      "answer": 600,
+      "explanation": "A commonly cited estimate is about 600 muscles."
+    },
+    {
+      "id": "20270205-q3",
+      "type": "number",
+      "title": "A hard-working heart",
+      "prompt": "About how many gallons of blood does the human heart pump each day?",
+      "unit": "gallons",
+      "answer": 2000,
+      "explanation": "A commonly cited estimate is about 2,000 gallons."
+    },
+    {
+      "id": "20270205-q4",
+      "type": "number",
+      "title": "Taste buds",
+      "prompt": "About how many taste buds does the average adult have?",
+      "unit": "taste buds",
+      "answer": 10000,
+      "explanation": "A commonly cited estimate is about 10,000 taste buds."
+    },
+    {
+      "id": "20270205-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Mütter Museum, Philadelphia, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 39.9533,
+        "lng": -75.1767
+      },
+      "explanation": "The Mütter Museum is at about 39.953° N, 75.177° W."
+    }
+  ],
+  "2027-02-05": [
+    {
+      "id": "20270206-q1",
+      "type": "number",
+      "title": "The Beaufort scale",
+      "prompt": "How many named categories are on the Beaufort wind scale?",
+      "unit": "categories",
+      "answer": 13,
+      "explanation": "The standard reference count is 13 categories."
+    },
+    {
+      "id": "20270206-q2",
+      "type": "number",
+      "title": "Boiling point",
+      "prompt": "At what temperature, in degrees Fahrenheit, does water boil at sea level?",
+      "unit": "degrees Fahrenheit",
+      "answer": 212,
+      "explanation": "The standard reference count is 212 degrees Fahrenheit."
+    },
+    {
+      "id": "20270206-q3",
+      "type": "number",
+      "title": "The fastest gust",
+      "prompt": "About how fast, in miles per hour, was the fastest surface wind gust ever measured on Earth?",
+      "unit": "miles per hour",
+      "answer": 253,
+      "explanation": "A commonly cited estimate is about 253 miles per hour."
+    },
+    {
+      "id": "20270206-q4",
+      "type": "number",
+      "title": "The wettest place",
+      "prompt": "About how many inches of rain fall each year in Mawsynram, India, the wettest inhabited place on Earth?",
+      "unit": "inches",
+      "answer": 467,
+      "explanation": "A commonly cited estimate is about 467 inches."
+    },
+    {
+      "id": "20270206-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Mawsynram, India.",
+      "unit": "km",
+      "answer": {
+        "lat": 25.2987,
+        "lng": 91.5828
+      },
+      "explanation": "Mawsynram is at about 25.299° N, 91.583° E."
+    }
+  ],
+  "2027-02-06": [
+    {
+      "id": "20270207-q1",
+      "type": "number",
+      "title": "The Hundred Years' War",
+      "prompt": "About how many years did the Hundred Years' War last?",
+      "unit": "years",
+      "answer": 116,
+      "explanation": "A commonly cited estimate is about 116 years."
+    },
+    {
+      "id": "20270207-q2",
+      "type": "number",
+      "title": "Columbus's fleet",
+      "prompt": "How many ships sailed with Christopher Columbus on his first voyage in 1492?",
+      "unit": "ships",
+      "answer": 3,
+      "explanation": "The standard reference count is 3 ships."
+    },
+    {
+      "id": "20270207-q3",
+      "type": "number",
+      "title": "The Great Pyramid's age",
+      "prompt": "About how many years ago was the Great Pyramid of Giza completed?",
+      "unit": "years",
+      "answer": 4500,
+      "explanation": "A commonly cited estimate is about 4,500 years."
+    },
+    {
+      "id": "20270207-q4",
+      "type": "number",
+      "title": "The Colosseum's crowd",
+      "prompt": "About how many spectators could the Colosseum in Rome hold?",
+      "unit": "spectators",
+      "answer": 50000,
+      "explanation": "A commonly cited estimate is about 50,000 spectators."
+    },
+    {
+      "id": "20270207-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Great Sphinx of Giza, Egypt.",
+      "unit": "km",
+      "answer": {
+        "lat": 29.9753,
+        "lng": 31.1376
+      },
+      "explanation": "The Great Sphinx is at about 29.975° N, 31.138° E."
+    }
+  ],
+  "2027-02-07": [
+    {
+      "id": "20270208-q1",
+      "type": "number",
+      "title": "A honeybee's wings",
+      "prompt": "How many wings does a honeybee have?",
+      "unit": "wings",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 wings."
+    },
+    {
+      "id": "20270208-q2",
+      "type": "number",
+      "title": "A hen's year",
+      "prompt": "About how many eggs does a hen lay in one year?",
+      "unit": "eggs",
+      "answer": 300,
+      "explanation": "A commonly cited estimate is about 300 eggs."
+    },
+    {
+      "id": "20270208-q3",
+      "type": "number",
+      "title": "Beef's water footprint",
+      "prompt": "About how many gallons of water does it take to produce one pound of beef?",
+      "unit": "gallons",
+      "answer": 1800,
+      "explanation": "A commonly cited estimate is about 1,800 gallons."
+    },
+    {
+      "id": "20270208-q4",
+      "type": "number",
+      "title": "A pound of honey",
+      "prompt": "About how many miles do honeybees fly to make one pound of honey?",
+      "unit": "miles",
+      "answer": 55000,
+      "explanation": "A commonly cited estimate is about 55,000 miles."
+    },
+    {
+      "id": "20270208-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Keukenhof, Netherlands.",
+      "unit": "km",
+      "answer": {
+        "lat": 52.2697,
+        "lng": 4.5465
+      },
+      "explanation": "Keukenhof is at about 52.270° N, 4.547° E."
+    }
+  ],
+  "2027-02-08": [
+    {
+      "id": "20270209-q1",
+      "type": "number",
+      "title": "Ringed planets",
+      "prompt": "How many planets in our solar system have rings?",
+      "unit": "planets",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 planets."
+    },
+    {
+      "id": "20270209-q2",
+      "type": "number",
+      "title": "Mercury's year",
+      "prompt": "How many Earth days does Mercury take to orbit the Sun?",
+      "unit": "days",
+      "answer": 88,
+      "explanation": "The standard reference count is 88 days."
+    },
+    {
+      "id": "20270209-q3",
+      "type": "number",
+      "title": "The nearest star",
+      "prompt": "About how many trillion miles away is Proxima Centauri, the nearest star after the Sun?",
+      "unit": "trillion miles",
+      "answer": 25,
+      "explanation": "A commonly cited estimate is about 25 trillion miles."
+    },
+    {
+      "id": "20270209-q4",
+      "type": "number",
+      "title": "Earths in the Sun",
+      "prompt": "About how many Earths could fit inside the Sun?",
+      "unit": "Earths",
+      "answer": 1300000,
+      "explanation": "A commonly cited estimate is about 1,300,000 Earths."
+    },
+    {
+      "id": "20270209-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Kennedy Space Center, Florida, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 28.5729,
+        "lng": -80.649
+      },
+      "explanation": "Kennedy Space Center is at about 28.573° N, 80.649° W."
+    }
+  ],
+  "2027-02-09": [
+    {
+      "id": "20270210-q1",
+      "type": "number",
+      "title": "Brazil's neighbours",
+      "prompt": "How many countries share a land border with Brazil?",
+      "unit": "countries",
+      "answer": 10,
+      "explanation": "The standard reference count is 10 countries."
+    },
+    {
+      "id": "20270210-q2",
+      "type": "number",
+      "title": "Russia's time zones",
+      "prompt": "How many time zones does Russia span?",
+      "unit": "time zones",
+      "answer": 11,
+      "explanation": "The standard reference count is 11 time zones."
+    },
+    {
+      "id": "20270210-q3",
+      "type": "number",
+      "title": "The Niger River",
+      "prompt": "About how many miles long is the Niger River?",
+      "unit": "miles",
+      "answer": 2600,
+      "explanation": "A commonly cited estimate is about 2,600 miles."
+    },
+    {
+      "id": "20270210-q4",
+      "type": "number",
+      "title": "Indonesia's islands",
+      "prompt": "About how many islands make up Indonesia?",
+      "unit": "islands",
+      "answer": 17000,
+      "explanation": "A commonly cited estimate is about 17,000 islands."
+    },
+    {
+      "id": "20270210-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Budapest, Hungary.",
+      "unit": "km",
+      "answer": {
+        "lat": 47.4979,
+        "lng": 19.0402
+      },
+      "explanation": "Budapest is at about 47.498° N, 19.040° E."
+    }
+  ],
+  "2027-02-10": [
+    {
+      "id": "20270211-q1",
+      "type": "number",
+      "title": "Brain lobes",
+      "prompt": "How many lobes does each hemisphere of the human brain have?",
+      "unit": "lobes",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 lobes."
+    },
+    {
+      "id": "20270211-q2",
+      "type": "number",
+      "title": "Wrist bones",
+      "prompt": "How many bones are in the human wrist?",
+      "unit": "bones",
+      "answer": 8,
+      "explanation": "The standard reference count is 8 bones."
+    },
+    {
+      "id": "20270211-q3",
+      "type": "number",
+      "title": "A day of heartbeats",
+      "prompt": "About how many times does the human heart beat in one day?",
+      "unit": "times",
+      "answer": 100000,
+      "explanation": "A commonly cited estimate is about 100,000 times."
+    },
+    {
+      "id": "20270211-q4",
+      "type": "number",
+      "title": "Cells in a body",
+      "prompt": "About how many trillion cells are in the adult human body?",
+      "unit": "trillion cells",
+      "answer": 37,
+      "explanation": "A commonly cited estimate is about 37 trillion cells."
+    },
+    {
+      "id": "20270211-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near The Wave, Arizona, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 36.9958,
+        "lng": -112.0064
+      },
+      "explanation": "The Wave is at about 36.996° N, 112.006° W."
+    }
+  ],
+  "2027-02-11": [
+    {
+      "id": "20270212-q1",
+      "type": "number",
+      "title": "Hurricane categories",
+      "prompt": "How many categories are on the Saffir-Simpson hurricane wind scale?",
+      "unit": "categories",
+      "answer": 5,
+      "explanation": "The standard reference count is 5 categories."
+    },
+    {
+      "id": "20270212-q2",
+      "type": "number",
+      "title": "A tsunami's speed",
+      "prompt": "About how many miles per hour can a tsunami travel across deep ocean water?",
+      "unit": "miles per hour",
+      "answer": 500,
+      "explanation": "A commonly cited estimate is about 500 miles per hour."
+    },
+    {
+      "id": "20270212-q3",
+      "type": "number",
+      "title": "The tallest wave",
+      "prompt": "About how many feet high did the water climb up the hillside in the 1958 Lituya Bay megatsunami?",
+      "unit": "feet",
+      "answer": 1720,
+      "explanation": "A commonly cited estimate is about 1,720 feet."
+    },
+    {
+      "id": "20270212-q4",
+      "type": "number",
+      "title": "The Caspian Sea",
+      "prompt": "About how many square miles does the Caspian Sea cover?",
+      "unit": "square miles",
+      "answer": 143000,
+      "explanation": "A commonly cited estimate is about 143,000 square miles."
+    },
+    {
+      "id": "20270212-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Lituya Bay, Alaska, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 58.6369,
+        "lng": -137.5731
+      },
+      "explanation": "Lituya Bay is at about 58.637° N, 137.573° W."
+    }
+  ],
+  "2027-02-12": [
+    {
+      "id": "20270213-q1",
+      "type": "number",
+      "title": "Building the Great Wall",
+      "prompt": "About how many years did the building of the Great Wall of China span?",
+      "unit": "years",
+      "answer": 2000,
+      "explanation": "A commonly cited estimate is about 2,000 years."
+    },
+    {
+      "id": "20270213-q2",
+      "type": "number",
+      "title": "The Spanish Armada",
+      "prompt": "About how many ships were in the Spanish Armada of 1588?",
+      "unit": "ships",
+      "answer": 130,
+      "explanation": "A commonly cited estimate is about 130 ships."
+    },
+    {
+      "id": "20270213-q3",
+      "type": "number",
+      "title": "The first Olympics",
+      "prompt": "About how many years ago were the first Olympic Games held?",
+      "unit": "years",
+      "answer": 2800,
+      "explanation": "A commonly cited estimate is about 2,800 years."
+    },
+    {
+      "id": "20270213-q4",
+      "type": "number",
+      "title": "Roman roads",
+      "prompt": "About how many miles of roads did the Roman Empire build?",
+      "unit": "miles",
+      "answer": 50000,
+      "explanation": "A commonly cited estimate is about 50,000 miles."
+    },
+    {
+      "id": "20270213-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Hadrian's Wall, England.",
+      "unit": "km",
+      "answer": {
+        "lat": 55.015,
+        "lng": -2.331
+      },
+      "explanation": "Hadrian's Wall is at about 55.015° N, 2.331° W."
+    }
+  ],
+  "2027-02-13": [
+    {
+      "id": "20270214-q1",
+      "type": "number",
+      "title": "February in a leap year",
+      "prompt": "How many days are in the month of February in a leap year?",
+      "unit": "days",
+      "answer": 29,
+      "explanation": "The standard reference count is 29 days."
+    },
+    {
+      "id": "20270214-q2",
+      "type": "number",
+      "title": "The Hawaiian alphabet",
+      "prompt": "How many letters are in the Hawaiian alphabet?",
+      "unit": "letters",
+      "answer": 13,
+      "explanation": "The standard reference count is 13 letters."
+    },
+    {
+      "id": "20270214-q3",
+      "type": "number",
+      "title": "Crater Lake's depth",
+      "prompt": "About how many feet deep is Crater Lake in Oregon?",
+      "unit": "feet",
+      "answer": 1943,
+      "explanation": "A commonly cited estimate is about 1,943 feet."
+    },
+    {
+      "id": "20270214-q4",
+      "type": "number",
+      "title": "Crater Lake's surface",
+      "prompt": "About how many feet above sea level is the surface of Crater Lake?",
+      "unit": "feet",
+      "answer": 6173,
+      "explanation": "A commonly cited estimate is about 6,173 feet."
+    },
+    {
+      "id": "20270214-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Crater Lake, Oregon, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 42.9446,
+        "lng": -122.109
+      },
+      "explanation": "Crater Lake is at about 42.945° N, 122.109° W."
+    }
+  ],
+  "2027-02-14": [
+    {
+      "id": "20270215-q1",
+      "type": "number",
+      "title": "Saints named Valentine",
+      "prompt": "How many saints named Valentine does the Catholic Church recognize?",
+      "unit": "saints",
+      "answer": 3,
+      "explanation": "The standard reference count is 3 saints."
+    },
+    {
+      "id": "20270215-q2",
+      "type": "number",
+      "title": "A dozen roses",
+      "prompt": "How many roses are in a traditional dozen?",
+      "unit": "roses",
+      "answer": 12,
+      "explanation": "The standard reference count is 12 roses."
+    },
+    {
+      "id": "20270215-q3",
+      "type": "number",
+      "title": "Valentine's chocolate",
+      "prompt": "About how many million pounds of chocolate are bought in the United States each year for Valentine's Day?",
+      "unit": "million pounds",
+      "answer": 58,
+      "explanation": "A commonly cited estimate is about 58 million pounds."
+    },
+    {
+      "id": "20270215-q4",
+      "type": "number",
+      "title": "Valentine's roses",
+      "prompt": "About how many million roses are sold in the United States each year for Valentine's Day?",
+      "unit": "million roses",
+      "answer": 250,
+      "explanation": "A commonly cited estimate is about 250 million roses."
+    },
+    {
+      "id": "20270215-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Verona, Italy.",
+      "unit": "km",
+      "answer": {
+        "lat": 45.4408,
+        "lng": 10.9916
+      },
+      "explanation": "Verona is at about 45.441° N, 10.992° E."
+    }
+  ],
+  "2027-02-15": [
+    {
+      "id": "20270216-q1",
+      "type": "number",
+      "title": "Faces on the mountain",
+      "prompt": "How many presidents are carved on Mount Rushmore?",
+      "unit": "presidents",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 presidents."
+    },
+    {
+      "id": "20270216-q2",
+      "type": "number",
+      "title": "A presidential term",
+      "prompt": "How many years is one term of a president of the United States?",
+      "unit": "years",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 years."
+    },
+    {
+      "id": "20270216-q3",
+      "type": "number",
+      "title": "The Lincoln Memorial's steps",
+      "prompt": "How many steps lead from the Reflecting Pool up to the Lincoln Memorial?",
+      "unit": "steps",
+      "answer": 87,
+      "explanation": "The standard reference count is 87 steps."
+    },
+    {
+      "id": "20270216-q4",
+      "type": "number",
+      "title": "Carving Rushmore",
+      "prompt": "About how many tons of rock were removed to carve Mount Rushmore?",
+      "unit": "tons",
+      "answer": 450000,
+      "explanation": "A commonly cited estimate is about 450,000 tons."
+    },
+    {
+      "id": "20270216-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Monticello, Virginia, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 38.0103,
+        "lng": -78.4523
+      },
+      "explanation": "Monticello is at about 38.010° N, 78.452° W."
+    }
+  ],
+  "2027-02-16": [
+    {
+      "id": "20270217-q1",
+      "type": "number",
+      "title": "Hours in a week",
+      "prompt": "How many hours are in one week?",
+      "unit": "hours",
+      "answer": 168,
+      "explanation": "The standard reference count is 168 hours."
+    },
+    {
+      "id": "20270217-q2",
+      "type": "number",
+      "title": "A cow's stomachs",
+      "prompt": "How many stomachs does a cow have?",
+      "unit": "stomachs",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 stomachs."
+    },
+    {
+      "id": "20270217-q3",
+      "type": "number",
+      "title": "The Great Lakes' area",
+      "prompt": "About how many square miles do the five Great Lakes cover in total?",
+      "unit": "square miles",
+      "answer": 94250,
+      "explanation": "A commonly cited estimate is about 94,250 square miles."
+    },
+    {
+      "id": "20270217-q4",
+      "type": "number",
+      "title": "Great Lakes islands",
+      "prompt": "About how many islands are in the Great Lakes?",
+      "unit": "islands",
+      "answer": 35000,
+      "explanation": "A commonly cited estimate is about 35,000 islands."
+    },
+    {
+      "id": "20270217-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Sleeping Bear Dunes, Michigan, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 44.85,
+        "lng": -86.05
+      },
+      "explanation": "Sleeping Bear Dunes is at about 44.850° N, 86.050° W."
+    }
+  ],
+  "2027-02-17": [
+    {
+      "id": "20270218-q1",
+      "type": "number",
+      "title": "The Strait of Gibraltar",
+      "prompt": "About how many miles wide is the Strait of Gibraltar at its narrowest point?",
+      "unit": "miles",
+      "answer": 8,
+      "explanation": "A commonly cited estimate is about 8 miles."
+    },
+    {
+      "id": "20270218-q2",
+      "type": "number",
+      "title": "Australia's deserts",
+      "prompt": "How many named deserts are there in Australia?",
+      "unit": "deserts",
+      "answer": 10,
+      "explanation": "The standard reference count is 10 deserts."
+    },
+    {
+      "id": "20270218-q3",
+      "type": "number",
+      "title": "The Gobi Desert",
+      "prompt": "About how many square miles does the Gobi Desert cover?",
+      "unit": "square miles",
+      "answer": 500000,
+      "explanation": "A commonly cited estimate is about 500,000 square miles."
+    },
+    {
+      "id": "20270218-q4",
+      "type": "number",
+      "title": "The Arabian Desert",
+      "prompt": "About how many square miles does the Arabian Desert cover?",
+      "unit": "square miles",
+      "answer": 900000,
+      "explanation": "A commonly cited estimate is about 900,000 square miles."
+    },
+    {
+      "id": "20270218-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Erg Chebbi dunes, Morocco.",
+      "unit": "km",
+      "answer": {
+        "lat": 31.1481,
+        "lng": -4.0133
+      },
+      "explanation": "The Erg Chebbi dunes are at about 31.148° N, 4.013° W."
+    }
+  ],
+  "2027-02-18": [
+    {
+      "id": "20270219-q1",
+      "type": "number",
+      "title": "The zodiac",
+      "prompt": "How many constellations are in the zodiac?",
+      "unit": "constellations",
+      "answer": 12,
+      "explanation": "The standard reference count is 12 constellations."
+    },
+    {
+      "id": "20270219-q2",
+      "type": "number",
+      "title": "A day on Venus",
+      "prompt": "How many Earth days does Venus take to make one full rotation?",
+      "unit": "days",
+      "answer": 243,
+      "explanation": "The standard reference count is 243 days."
+    },
+    {
+      "id": "20270219-q3",
+      "type": "number",
+      "title": "Earths in Jupiter",
+      "prompt": "About how many Earths could fit inside Jupiter?",
+      "unit": "Earths",
+      "answer": 1300,
+      "explanation": "A commonly cited estimate is about 1,300 Earths."
+    },
+    {
+      "id": "20270219-q4",
+      "type": "number",
+      "title": "The Sun's width",
+      "prompt": "About how many miles across is the Sun?",
+      "unit": "miles",
+      "answer": 864000,
+      "explanation": "A commonly cited estimate is about 864,000 miles."
+    },
+    {
+      "id": "20270219-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Jodrell Bank Observatory, England.",
+      "unit": "km",
+      "answer": {
+        "lat": 53.2367,
+        "lng": -2.3072
+      },
+      "explanation": "Jodrell Bank Observatory is at about 53.237° N, 2.307° W."
+    }
+  ],
+  "2027-02-19": [
+    {
+      "id": "20270220-q1",
+      "type": "number",
+      "title": "An earthworm's hearts",
+      "prompt": "How many hearts does an earthworm have?",
+      "unit": "hearts",
+      "answer": 5,
+      "explanation": "An earthworm has five aortic arches that act as hearts."
+    },
+    {
+      "id": "20270220-q2",
+      "type": "number",
+      "title": "A dog's teeth",
+      "prompt": "How many permanent teeth does an adult dog have?",
+      "unit": "teeth",
+      "answer": 42,
+      "explanation": "The standard reference count is 42 teeth."
+    },
+    {
+      "id": "20270220-q3",
+      "type": "number",
+      "title": "A monarch's journey",
+      "prompt": "About how many miles can a migrating monarch butterfly fly to reach its winter home?",
+      "unit": "miles",
+      "answer": 2500,
+      "explanation": "A commonly cited estimate is about 2,500 miles."
+    },
+    {
+      "id": "20270220-q4",
+      "type": "number",
+      "title": "The world's ants",
+      "prompt": "About how many quadrillion ants are alive on Earth at any moment?",
+      "unit": "quadrillion ants",
+      "answer": 20,
+      "explanation": "A commonly cited estimate is about 20 quadrillion ants."
+    },
+    {
+      "id": "20270220-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Komodo Island, Indonesia.",
+      "unit": "km",
+      "answer": {
+        "lat": -8.55,
+        "lng": 119.48
+      },
+      "explanation": "Komodo Island is at about 8.550° S, 119.480° E."
+    }
+  ],
+  "2027-02-20": [
+    {
+      "id": "20270221-q1",
+      "type": "number",
+      "title": "An eighteen-wheeler",
+      "prompt": "How many wheels does a standard eighteen-wheeler truck have?",
+      "unit": "wheels",
+      "answer": 18,
+      "explanation": "The standard reference count is 18 wheels."
+    },
+    {
+      "id": "20270221-q2",
+      "type": "number",
+      "title": "The Maglev's test run",
+      "prompt": "About how fast, in miles per hour, did the Shanghai Maglev train go in a test run in 2003?",
+      "unit": "miles per hour",
+      "answer": 311,
+      "explanation": "A commonly cited estimate is about 311 miles per hour."
+    },
+    {
+      "id": "20270221-q3",
+      "type": "number",
+      "title": "The longest train",
+      "prompt": "How many ore cars were in the record-breaking BHP iron ore train that ran in Western Australia in 2001?",
+      "unit": "ore cars",
+      "answer": 682,
+      "explanation": "The standard reference count is 682 ore cars."
+    },
+    {
+      "id": "20270221-q4",
+      "type": "number",
+      "title": "America's railroads",
+      "prompt": "About how many miles of railroad track are there in the United States?",
+      "unit": "miles",
+      "answer": 140000,
+      "explanation": "A commonly cited estimate is about 140,000 miles."
+    },
+    {
+      "id": "20270221-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Golden Spike National Historical Park, Utah, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 41.6195,
+        "lng": -112.5478
+      },
+      "explanation": "Golden Spike National Historical Park is at about 41.620° N, 112.548° W."
+    }
+  ],
+  "2027-02-21": [
+    {
+      "id": "20270222-q1",
+      "type": "number",
+      "title": "Nepal's giants",
+      "prompt": "How many of the world's 14 internationally recognized eight-thousanders are in Nepal?",
+      "unit": "mountains",
+      "answer": 8,
+      "explanation": "The standard reference count is 8 mountains."
+    },
+    {
+      "id": "20270222-q2",
+      "type": "number",
+      "title": "Mount Whitney",
+      "prompt": "About how many feet high is Mount Whitney, the tallest peak in the contiguous United States?",
+      "unit": "feet",
+      "answer": 14505,
+      "explanation": "A commonly cited estimate is about 14,505 feet."
+    },
+    {
+      "id": "20270222-q3",
+      "type": "number",
+      "title": "Mount Kenya",
+      "prompt": "About how many feet high is Mount Kenya?",
+      "unit": "feet",
+      "answer": 17057,
+      "explanation": "A commonly cited estimate is about 17,057 feet."
+    },
+    {
+      "id": "20270222-q4",
+      "type": "number",
+      "title": "Mount Elbrus",
+      "prompt": "About how many feet high is Mount Elbrus, the tallest peak in Europe?",
+      "unit": "feet",
+      "answer": 18510,
+      "explanation": "A commonly cited estimate is about 18,510 feet."
+    },
+    {
+      "id": "20270222-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Mount Whitney, California, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 36.5785,
+        "lng": -118.2923
+      },
+      "explanation": "Mount Whitney is at about 36.579° N, 118.292° W."
+    }
+  ],
+  "2027-02-22": [
+    {
+      "id": "20270223-q1",
+      "type": "number",
+      "title": "The Korean alphabet",
+      "prompt": "How many basic letters are in the Korean alphabet, Hangul?",
+      "unit": "letters",
+      "answer": 24,
+      "explanation": "The standard reference count is 24 letters."
+    },
+    {
+      "id": "20270223-q2",
+      "type": "number",
+      "title": "The Cherokee syllabary",
+      "prompt": "How many characters are in the Cherokee syllabary?",
+      "unit": "characters",
+      "answer": 85,
+      "explanation": "The standard reference count is 85 characters."
+    },
+    {
+      "id": "20270223-q3",
+      "type": "number",
+      "title": "The Oxford English Dictionary",
+      "prompt": "About how many words does the Oxford English Dictionary contain?",
+      "unit": "words",
+      "answer": 600000,
+      "explanation": "A commonly cited estimate is about 600,000 words."
+    },
+    {
+      "id": "20270223-q4",
+      "type": "number",
+      "title": "The world's languages",
+      "prompt": "About how many languages are spoken in the world today?",
+      "unit": "languages",
+      "answer": 7000,
+      "explanation": "A commonly cited estimate is about 7,000 languages."
+    },
+    {
+      "id": "20270223-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Library of Alexandria, Egypt.",
+      "unit": "km",
+      "answer": {
+        "lat": 31.2001,
+        "lng": 29.9187
+      },
+      "explanation": "The Library of Alexandria is at about 31.200° N, 29.919° E."
+    }
+  ],
+  "2027-02-23": [
+    {
+      "id": "20270224-q1",
+      "type": "number",
+      "title": "A buttercup's petals",
+      "prompt": "How many petals does a typical buttercup flower have?",
+      "unit": "petals",
+      "answer": 5,
+      "explanation": "The standard reference count is 5 petals."
+    },
+    {
+      "id": "20270224-q2",
+      "type": "number",
+      "title": "Oak species",
+      "prompt": "About how many species of oak tree are there in the world?",
+      "unit": "species",
+      "answer": 600,
+      "explanation": "A commonly cited estimate is about 600 species."
+    },
+    {
+      "id": "20270224-q3",
+      "type": "number",
+      "title": "Amazon tree species",
+      "prompt": "About how many species of tree grow in the Amazon rainforest?",
+      "unit": "species",
+      "answer": 16000,
+      "explanation": "A commonly cited estimate is about 16,000 species."
+    },
+    {
+      "id": "20270224-q4",
+      "type": "number",
+      "title": "The world's trees",
+      "prompt": "About how many trillion trees are there in the world?",
+      "unit": "trillion trees",
+      "answer": 3,
+      "explanation": "A commonly cited estimate is about 3 trillion trees."
+    },
+    {
+      "id": "20270224-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Redwood National Park, California, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 41.2132,
+        "lng": -124.0046
+      },
+      "explanation": "Redwood National Park is at about 41.213° N, 124.005° W."
+    }
+  ],
+  "2027-02-24": [
+    {
+      "id": "20270225-q1",
+      "type": "number",
+      "title": "The Parthenon's columns",
+      "prompt": "How many outer columns does the Parthenon in Athens have?",
+      "unit": "columns",
+      "answer": 46,
+      "explanation": "The standard reference count is 46 columns."
+    },
+    {
+      "id": "20270225-q2",
+      "type": "number",
+      "title": "St. Peter's Basilica",
+      "prompt": "About how many feet tall is St. Peter's Basilica in Vatican City?",
+      "unit": "feet",
+      "answer": 448,
+      "explanation": "A commonly cited estimate is about 448 feet."
+    },
+    {
+      "id": "20270225-q3",
+      "type": "number",
+      "title": "The Empire State Building's windows",
+      "prompt": "About how many windows does the Empire State Building have?",
+      "unit": "windows",
+      "answer": 6500,
+      "explanation": "A commonly cited estimate is about 6,500 windows."
+    },
+    {
+      "id": "20270225-q4",
+      "type": "number",
+      "title": "The Pentagon's floor space",
+      "prompt": "About how many square feet of floor space does the Pentagon have?",
+      "unit": "square feet",
+      "answer": 6500000,
+      "explanation": "A commonly cited estimate is about 6,500,000 square feet."
+    },
+    {
+      "id": "20270225-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Pont du Gard, France.",
+      "unit": "km",
+      "answer": {
+        "lat": 43.9473,
+        "lng": 4.535
+      },
+      "explanation": "The Pont du Gard is at about 43.947° N, 4.535° E."
+    }
+  ],
+  "2027-02-25": [
+    {
+      "id": "20270226-q1",
+      "type": "number",
+      "title": "Phelps's golds",
+      "prompt": "How many Olympic gold medals did swimmer Michael Phelps win in his career?",
+      "unit": "gold medals",
+      "answer": 23,
+      "explanation": "The standard reference count is 23 gold medals."
+    },
+    {
+      "id": "20270226-q2",
+      "type": "number",
+      "title": "The first modern Games",
+      "prompt": "How many sports were in the first modern Olympic Games in Athens in 1896?",
+      "unit": "sports",
+      "answer": 9,
+      "explanation": "The standard reference count is 9 sports."
+    },
+    {
+      "id": "20270226-q3",
+      "type": "number",
+      "title": "Athens 1896 athletes",
+      "prompt": "How many athletes competed in the first modern Olympic Games in Athens in 1896?",
+      "unit": "athletes",
+      "answer": 241,
+      "explanation": "The standard reference count is 241 athletes."
+    },
+    {
+      "id": "20270226-q4",
+      "type": "number",
+      "title": "Paris 2024 athletes",
+      "prompt": "About how many athletes competed at the Paris 2024 Olympic Games?",
+      "unit": "athletes",
+      "answer": 10500,
+      "explanation": "A commonly cited estimate is about 10,500 athletes."
+    },
+    {
+      "id": "20270226-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Olympia, Greece.",
+      "unit": "km",
+      "answer": {
+        "lat": 37.6385,
+        "lng": 21.6301
+      },
+      "explanation": "Olympia is at about 37.639° N, 21.630° E."
+    }
+  ],
+  "2027-02-26": [
+    {
+      "id": "20270227-q1",
+      "type": "number",
+      "title": "Tectonic plates",
+      "prompt": "How many major tectonic plates make up the Earth's crust?",
+      "unit": "plates",
+      "answer": 7,
+      "explanation": "The standard reference count is 7 plates."
+    },
+    {
+      "id": "20270227-q2",
+      "type": "number",
+      "title": "The Earth's centre",
+      "prompt": "About how hot, in degrees Fahrenheit, is the centre of the Earth?",
+      "unit": "degrees Fahrenheit",
+      "answer": 10800,
+      "explanation": "A commonly cited estimate is about 10,800 degrees Fahrenheit."
+    },
+    {
+      "id": "20270227-q3",
+      "type": "number",
+      "title": "Earthquakes each year",
+      "prompt": "About how many earthquakes does the National Earthquake Information Center record around the world each year?",
+      "unit": "earthquakes",
+      "answer": 20000,
+      "explanation": "A commonly cited estimate is about 20,000 earthquakes."
+    },
+    {
+      "id": "20270227-q4",
+      "type": "number",
+      "title": "The Ring of Fire",
+      "prompt": "About how many miles long is the Pacific Ring of Fire?",
+      "unit": "miles",
+      "answer": 25000,
+      "explanation": "A commonly cited estimate is about 25,000 miles."
+    },
+    {
+      "id": "20270227-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Kīlauea volcano, Hawaii, USA.",
+      "unit": "km",
+      "answer": {
+        "lat": 19.4069,
+        "lng": -155.2834
+      },
+      "explanation": "Kīlauea is at about 19.407° N, 155.283° W."
+    }
+  ],
+  "2027-02-27": [
+    {
+      "id": "20270228-q1",
+      "type": "number",
+      "title": "Magellan's fleet",
+      "prompt": "How many ships set out on Ferdinand Magellan's expedition in 1519?",
+      "unit": "ships",
+      "answer": 5,
+      "explanation": "The standard reference count is 5 ships."
+    },
+    {
+      "id": "20270228-q2",
+      "type": "number",
+      "title": "The Corps of Discovery",
+      "prompt": "How many men were in the permanent party of Lewis and Clark's Corps of Discovery?",
+      "unit": "men",
+      "answer": 33,
+      "explanation": "The standard reference count is 33 men."
+    },
+    {
+      "id": "20270228-q3",
+      "type": "number",
+      "title": "The Silk Road",
+      "prompt": "About how many miles long was the main overland route of the Silk Road?",
+      "unit": "miles",
+      "answer": 4000,
+      "explanation": "A commonly cited estimate is about 4,000 miles."
+    },
+    {
+      "id": "20270228-q4",
+      "type": "number",
+      "title": "Lewis and Clark's journey",
+      "prompt": "About how many miles did Lewis and Clark travel on their expedition?",
+      "unit": "miles",
+      "answer": 8000,
+      "explanation": "A commonly cited estimate is about 8,000 miles."
+    },
+    {
+      "id": "20270228-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Timbuktu, Mali.",
+      "unit": "km",
+      "answer": {
+        "lat": 16.7666,
+        "lng": -3.0026
+      },
+      "explanation": "Timbuktu is at about 16.767° N, 3.003° W."
+    }
+  ],
+  "2027-02-28": [
+    {
+      "id": "20270301-q1",
+      "type": "number",
+      "title": "A musical staff",
+      "prompt": "How many lines are on a standard musical staff?",
+      "unit": "lines",
+      "answer": 5,
+      "explanation": "The standard reference count is 5 lines."
+    },
+    {
+      "id": "20270301-q2",
+      "type": "number",
+      "title": "Mozart's symphonies",
+      "prompt": "How many symphonies did Wolfgang Amadeus Mozart compose?",
+      "unit": "symphonies",
+      "answer": 41,
+      "explanation": "The standard reference count is 41 symphonies."
+    },
+    {
+      "id": "20270301-q3",
+      "type": "number",
+      "title": "A symphony orchestra",
+      "prompt": "About how many musicians are in a full symphony orchestra?",
+      "unit": "musicians",
+      "answer": 100,
+      "explanation": "A commonly cited estimate is about 100 musicians."
+    },
+    {
+      "id": "20270301-q4",
+      "type": "number",
+      "title": "The largest pipe organ",
+      "prompt": "About how many pipes are in the world's largest pipe organ, in Atlantic City's Boardwalk Hall?",
+      "unit": "pipes",
+      "answer": 33112,
+      "explanation": "A commonly cited estimate is about 33,112 pipes."
+    },
+    {
+      "id": "20270301-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Vienna, Austria.",
+      "unit": "km",
+      "answer": {
+        "lat": 48.2082,
+        "lng": 16.3738
+      },
+      "explanation": "Vienna is at about 48.208° N, 16.374° E."
+    }
+  ],
+  "2027-03-01": [
+    {
+      "id": "20270302-q1",
+      "type": "number",
+      "title": "The seasons",
+      "prompt": "How many seasons are there in a year?",
+      "unit": "seasons",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 seasons."
+    },
+    {
+      "id": "20270302-q2",
+      "type": "number",
+      "title": "Thirty-day months",
+      "prompt": "How many months of the year have 30 days?",
+      "unit": "months",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 months."
+    },
+    {
+      "id": "20270302-q3",
+      "type": "number",
+      "title": "The length of spring",
+      "prompt": "About how many days long is the season of spring?",
+      "unit": "days",
+      "answer": 93,
+      "explanation": "A commonly cited estimate is about 93 days."
+    },
+    {
+      "id": "20270302-q4",
+      "type": "number",
+      "title": "Four years of days",
+      "prompt": "How many days are there in four years that include exactly one leap year?",
+      "unit": "days",
+      "answer": 1461,
+      "explanation": "The standard reference count is 1,461 days."
+    },
+    {
+      "id": "20270302-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Newgrange, Ireland.",
+      "unit": "km",
+      "answer": {
+        "lat": 53.6947,
+        "lng": -6.4753
+      },
+      "explanation": "Newgrange is at about 53.695° N, 6.475° W."
+    }
+  ],
+  "2027-03-02": [
+    {
+      "id": "20270303-q1",
+      "type": "number",
+      "title": "The Danube's countries",
+      "prompt": "How many countries does the Danube River flow through?",
+      "unit": "countries",
+      "answer": 10,
+      "explanation": "The standard reference count is 10 countries."
+    },
+    {
+      "id": "20270303-q2",
+      "type": "number",
+      "title": "The Amazon's tributaries",
+      "prompt": "About how many tributaries does the Amazon River have?",
+      "unit": "tributaries",
+      "answer": 1100,
+      "explanation": "A commonly cited estimate is about 1,100 tributaries."
+    },
+    {
+      "id": "20270303-q3",
+      "type": "number",
+      "title": "The Zambezi River",
+      "prompt": "About how many miles long is the Zambezi River?",
+      "unit": "miles",
+      "answer": 1600,
+      "explanation": "A commonly cited estimate is about 1,600 miles."
+    },
+    {
+      "id": "20270303-q4",
+      "type": "number",
+      "title": "The Amazon's flow",
+      "prompt": "About how many gallons of water does the Amazon River discharge into the ocean each second?",
+      "unit": "gallons per second",
+      "answer": 55000000,
+      "explanation": "A commonly cited estimate is about 55,000,000 gallons per second."
+    },
+    {
+      "id": "20270303-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Angel Falls, Venezuela.",
+      "unit": "km",
+      "answer": {
+        "lat": 5.9671,
+        "lng": -62.5362
+      },
+      "explanation": "Angel Falls is at about 5.967° N, 62.536° W."
+    }
+  ],
+  "2027-03-03": [
+    {
+      "id": "20270304-q1",
+      "type": "number",
+      "title": "The Atacama Desert",
+      "prompt": "About how many miles long is the Atacama Desert?",
+      "unit": "miles",
+      "answer": 600,
+      "explanation": "A commonly cited estimate is about 600 miles."
+    },
+    {
+      "id": "20270304-q2",
+      "type": "number",
+      "title": "The Namib Desert",
+      "prompt": "About how many million years old is the Namib Desert, the world's oldest desert?",
+      "unit": "million years",
+      "answer": 55,
+      "explanation": "A commonly cited estimate is about 55 million years."
+    },
+    {
+      "id": "20270304-q3",
+      "type": "number",
+      "title": "The Kalahari Desert",
+      "prompt": "About how many square miles does the Kalahari Desert cover?",
+      "unit": "square miles",
+      "answer": 350000,
+      "explanation": "A commonly cited estimate is about 350,000 square miles."
+    },
+    {
+      "id": "20270304-q4",
+      "type": "number",
+      "title": "The Simpson Desert",
+      "prompt": "About how many square miles does the Simpson Desert in Australia cover?",
+      "unit": "square miles",
+      "answer": 68000,
+      "explanation": "A commonly cited estimate is about 68,000 square miles."
+    },
+    {
+      "id": "20270304-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Sossusvlei, Namibia.",
+      "unit": "km",
+      "answer": {
+        "lat": -24.7397,
+        "lng": 15.342
+      },
+      "explanation": "Sossusvlei is at about 24.740° S, 15.342° E."
+    }
+  ],
+  "2027-03-04": [
+    {
+      "id": "20270305-q1",
+      "type": "number",
+      "title": "Penguins",
+      "prompt": "How many species of penguin are there?",
+      "unit": "species",
+      "answer": 18,
+      "explanation": "The standard reference count is 18 species."
+    },
+    {
+      "id": "20270305-q2",
+      "type": "number",
+      "title": "Hummingbirds",
+      "prompt": "About how many species of hummingbird are there?",
+      "unit": "species",
+      "answer": 360,
+      "explanation": "A commonly cited estimate is about 360 species."
+    },
+    {
+      "id": "20270305-q3",
+      "type": "number",
+      "title": "The wandering albatross",
+      "prompt": "About how many feet is the wingspan of a wandering albatross?",
+      "unit": "feet",
+      "answer": 11,
+      "explanation": "A commonly cited estimate is about 11 feet."
+    },
+    {
+      "id": "20270305-q4",
+      "type": "number",
+      "title": "The Arctic tern",
+      "prompt": "About how many miles does an Arctic tern migrate each year?",
+      "unit": "miles",
+      "answer": 44000,
+      "explanation": "A commonly cited estimate is about 44,000 miles."
+    },
+    {
+      "id": "20270305-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Skellig Michael, Ireland.",
+      "unit": "km",
+      "answer": {
+        "lat": 51.7711,
+        "lng": -10.5406
+      },
+      "explanation": "Skellig Michael is at about 51.771° N, 10.541° W."
+    }
+  ],
+  "2027-03-05": [
+    {
+      "id": "20270306-q1",
+      "type": "number",
+      "title": "The human liver",
+      "prompt": "How many lobes does the human liver have?",
+      "unit": "lobes",
+      "answer": 4,
+      "explanation": "The standard reference count is 4 lobes."
+    },
+    {
+      "id": "20270306-q2",
+      "type": "number",
+      "title": "Eye muscles",
+      "prompt": "How many muscles control the movement of each human eye?",
+      "unit": "muscles",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 muscles per eye."
+    },
+    {
+      "id": "20270306-q3",
+      "type": "number",
+      "title": "A newborn baby's bones",
+      "prompt": "About how many bones does a newborn baby have?",
+      "unit": "bones",
+      "answer": 300,
+      "explanation": "A commonly cited estimate is about 300 bones."
+    },
+    {
+      "id": "20270306-q4",
+      "type": "number",
+      "title": "Hair on the human head",
+      "prompt": "About how many hairs are on the average human head?",
+      "unit": "hairs",
+      "answer": 100000,
+      "explanation": "A commonly cited estimate is about 100,000 hairs."
+    },
+    {
+      "id": "20270306-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near La Specola, the natural history museum in Florence, Italy.",
+      "unit": "km",
+      "answer": {
+        "lat": 43.7642,
+        "lng": 11.2472
+      },
+      "explanation": "La Specola is at about 43.764° N, 11.247° E."
+    }
+  ],
+  "2027-03-06": [
+    {
+      "id": "20270307-q1",
+      "type": "number",
+      "title": "The Mekong River",
+      "prompt": "Through how many countries does the Mekong River flow?",
+      "unit": "countries",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 countries."
+    },
+    {
+      "id": "20270307-q2",
+      "type": "number",
+      "title": "The Volga River",
+      "prompt": "About how many miles long is the Volga River?",
+      "unit": "miles",
+      "answer": 2294,
+      "explanation": "A commonly cited estimate is about 2,294 miles."
+    },
+    {
+      "id": "20270307-q3",
+      "type": "number",
+      "title": "The Amur River",
+      "prompt": "About how many miles long is the Amur River, counting its Argun tributary as the source?",
+      "unit": "miles",
+      "answer": 2761,
+      "explanation": "A commonly cited estimate is about 2,761 miles, counting the Argun as the source."
+    },
+    {
+      "id": "20270307-q4",
+      "type": "number",
+      "title": "The Yellow River",
+      "prompt": "About how many miles long is the Yellow River?",
+      "unit": "miles",
+      "answer": 3395,
+      "explanation": "A commonly cited estimate is about 3,395 miles."
+    },
+    {
+      "id": "20270307-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Three Gorges Dam, China.",
+      "unit": "km",
+      "answer": {
+        "lat": 30.8231,
+        "lng": 111.0033
+      },
+      "explanation": "The Three Gorges Dam is at about 30.823° N, 111.003° E."
+    }
+  ],
+  "2027-03-07": [
+    {
+      "id": "20270308-q1",
+      "type": "number",
+      "title": "The Golden Gate Bridge",
+      "prompt": "How many lanes of traffic does the Golden Gate Bridge carry?",
+      "unit": "lanes",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 lanes."
+    },
+    {
+      "id": "20270308-q2",
+      "type": "number",
+      "title": "The Akashi Kaikyo Bridge",
+      "prompt": "About how many feet long is the main span of the Akashi Kaikyo Bridge in Japan?",
+      "unit": "feet",
+      "answer": 6532,
+      "explanation": "A commonly cited estimate is about 6,532 feet."
+    },
+    {
+      "id": "20270308-q3",
+      "type": "number",
+      "title": "The Millau Viaduct",
+      "prompt": "About how many feet high is the Millau Viaduct in France at its highest point?",
+      "unit": "feet",
+      "answer": 1125,
+      "explanation": "A commonly cited estimate is about 1,125 feet."
+    },
+    {
+      "id": "20270308-q4",
+      "type": "number",
+      "title": "The Danyang-Kunshan Grand Bridge",
+      "prompt": "About how many miles long is the Danyang-Kunshan Grand Bridge in China?",
+      "unit": "miles",
+      "answer": 102,
+      "explanation": "A commonly cited estimate is about 102 miles."
+    },
+    {
+      "id": "20270308-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Akashi Kaikyo Bridge, Japan.",
+      "unit": "km",
+      "answer": {
+        "lat": 34.6188,
+        "lng": 135.0228
+      },
+      "explanation": "The Akashi Kaikyo Bridge is at about 34.619° N, 135.023° E."
+    }
+  ],
+  "2027-03-08": [
+    {
+      "id": "20270309-q1",
+      "type": "number",
+      "title": "Neptune's orbit",
+      "prompt": "About how many years does Neptune take to orbit the Sun?",
+      "unit": "years",
+      "answer": 165,
+      "explanation": "A commonly cited estimate is about 165 years."
+    },
+    {
+      "id": "20270309-q2",
+      "type": "number",
+      "title": "Halley's Comet",
+      "prompt": "About how many years does Halley's Comet take to orbit the Sun?",
+      "unit": "years",
+      "answer": 76,
+      "explanation": "A commonly cited estimate is about 76 years."
+    },
+    {
+      "id": "20270309-q3",
+      "type": "number",
+      "title": "The Triangulum Galaxy",
+      "prompt": "About how many light-years across is the Triangulum Galaxy?",
+      "unit": "light-years",
+      "answer": 60000,
+      "explanation": "A commonly cited estimate is about 60,000 light-years."
+    },
+    {
+      "id": "20270309-q4",
+      "type": "number",
+      "title": "Jupiter's Great Red Spot",
+      "prompt": "About how many miles wide is Jupiter's Great Red Spot?",
+      "unit": "miles",
+      "answer": 10000,
+      "explanation": "A commonly cited estimate is about 10,000 miles."
+    },
+    {
+      "id": "20270309-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Paranal Observatory in Chile.",
+      "unit": "km",
+      "answer": {
+        "lat": -24.6272,
+        "lng": -70.4042
+      },
+      "explanation": "The Paranal Observatory is at about 24.627° S, 70.404° W."
+    }
+  ],
+  "2027-03-09": [
+    {
+      "id": "20270310-q1",
+      "type": "number",
+      "title": "Thomas Edison's patents",
+      "prompt": "How many U.S. patents did Thomas Edison hold?",
+      "unit": "patents",
+      "answer": 1093,
+      "explanation": "The standard reference count is 1,093 U.S. patents."
+    },
+    {
+      "id": "20270310-q2",
+      "type": "number",
+      "title": "The Wright brothers' first flight",
+      "prompt": "About how many feet did the Wright brothers' first powered flight travel?",
+      "unit": "feet",
+      "answer": 120,
+      "explanation": "A commonly cited estimate is about 120 feet."
+    },
+    {
+      "id": "20270310-q3",
+      "type": "number",
+      "title": "The first Ferris wheel",
+      "prompt": "About how many feet tall was the first Ferris wheel, built for the 1893 Chicago World's Fair?",
+      "unit": "feet",
+      "answer": 264,
+      "explanation": "A commonly cited estimate is about 264 feet."
+    },
+    {
+      "id": "20270310-q4",
+      "type": "number",
+      "title": "The first transcontinental railroad",
+      "prompt": "About how many miles long was the first transcontinental railroad line, from Council Bluffs, Iowa to Oakland, California?",
+      "unit": "miles",
+      "answer": 1912,
+      "explanation": "A commonly cited estimate is about 1,912 miles."
+    },
+    {
+      "id": "20270310-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Wright Brothers National Memorial in Kill Devil Hills, North Carolina.",
+      "unit": "km",
+      "answer": {
+        "lat": 36.0143,
+        "lng": -75.6679
+      },
+      "explanation": "The Wright Brothers National Memorial is at about 36.014° N, 75.668° W."
+    }
+  ],
+  "2027-03-10": [
+    {
+      "id": "20270311-q1",
+      "type": "number",
+      "title": "A cricket over",
+      "prompt": "How many balls are bowled in one over of cricket?",
+      "unit": "balls",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 balls."
+    },
+    {
+      "id": "20270311-q2",
+      "type": "number",
+      "title": "A first down in American football",
+      "prompt": "How many yards must a team gain for a first down in American football?",
+      "unit": "yards",
+      "answer": 10,
+      "explanation": "The standard reference count is 10 yards."
+    },
+    {
+      "id": "20270311-q3",
+      "type": "number",
+      "title": "A soccer match",
+      "prompt": "How many minutes long is a regulation soccer match?",
+      "unit": "minutes",
+      "answer": 90,
+      "explanation": "The standard reference count is 90 minutes."
+    },
+    {
+      "id": "20270311-q4",
+      "type": "number",
+      "title": "The 2026 World Cup",
+      "prompt": "How many teams played in the 2026 FIFA World Cup?",
+      "unit": "teams",
+      "answer": 48,
+      "explanation": "The standard reference count is 48 teams."
+    },
+    {
+      "id": "20270311-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Wembley Stadium in London.",
+      "unit": "km",
+      "answer": {
+        "lat": 51.556,
+        "lng": -0.2795
+      },
+      "explanation": "Wembley Stadium is at about 51.556° N, 0.280° W."
+    }
+  ],
+  "2027-03-11": [
+    {
+      "id": "20270312-q1",
+      "type": "number",
+      "title": "The Hawaiian Islands",
+      "prompt": "How many main islands are there in Hawaii?",
+      "unit": "islands",
+      "answer": 8,
+      "explanation": "The standard reference count is 8 main islands."
+    },
+    {
+      "id": "20270312-q2",
+      "type": "number",
+      "title": "The Greek islands",
+      "prompt": "About how many Greek islands are inhabited?",
+      "unit": "islands",
+      "answer": 227,
+      "explanation": "A commonly cited estimate is about 227 islands."
+    },
+    {
+      "id": "20270312-q3",
+      "type": "number",
+      "title": "The Philippines",
+      "prompt": "About how many islands make up the Philippines?",
+      "unit": "islands",
+      "answer": 7641,
+      "explanation": "A commonly cited estimate is about 7,641 islands."
+    },
+    {
+      "id": "20270312-q4",
+      "type": "number",
+      "title": "The Canadian Arctic Archipelago",
+      "prompt": "About how many islands are in the Canadian Arctic Archipelago?",
+      "unit": "islands",
+      "answer": 36563,
+      "explanation": "A commonly cited estimate is about 36,563 islands."
+    },
+    {
+      "id": "20270312-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Santorini, Greece.",
+      "unit": "km",
+      "answer": {
+        "lat": 36.3932,
+        "lng": 25.4615
+      },
+      "explanation": "Santorini is at about 36.393° N, 25.462° E."
+    }
+  ],
+  "2027-03-12": [
+    {
+      "id": "20270313-q1",
+      "type": "number",
+      "title": "Pakistan's eight-thousanders",
+      "prompt": "How many of the world's fourteen eight-thousander peaks are in Pakistan?",
+      "unit": "peaks",
+      "answer": 5,
+      "explanation": "The standard reference count is 5 peaks."
+    },
+    {
+      "id": "20270313-q2",
+      "type": "number",
+      "title": "Mount Cook",
+      "prompt": "About how many feet high is Mount Cook, New Zealand's highest mountain?",
+      "unit": "feet",
+      "answer": 12218,
+      "explanation": "A commonly cited estimate is about 12,218 feet."
+    },
+    {
+      "id": "20270313-q3",
+      "type": "number",
+      "title": "Mount Rainier",
+      "prompt": "About how many feet high is Mount Rainier?",
+      "unit": "feet",
+      "answer": 14411,
+      "explanation": "A commonly cited estimate is about 14,411 feet."
+    },
+    {
+      "id": "20270313-q4",
+      "type": "number",
+      "title": "Mount Logan",
+      "prompt": "About how many feet high is Mount Logan, Canada's highest mountain?",
+      "unit": "feet",
+      "answer": 19551,
+      "explanation": "A commonly cited estimate is about 19,551 feet."
+    },
+    {
+      "id": "20270313-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Mount Logan, Yukon, Canada.",
+      "unit": "km",
+      "answer": {
+        "lat": 60.5672,
+        "lng": -140.4053
+      },
+      "explanation": "Mount Logan is at about 60.567° N, 140.405° W."
+    }
+  ],
+  "2027-03-13": [
+    {
+      "id": "20270314-q1",
+      "type": "number",
+      "title": "The Black Sea",
+      "prompt": "How many countries border the Black Sea?",
+      "unit": "countries",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 countries."
+    },
+    {
+      "id": "20270314-q2",
+      "type": "number",
+      "title": "The Red Sea",
+      "prompt": "About how many miles long is the Red Sea?",
+      "unit": "miles",
+      "answer": 1400,
+      "explanation": "A commonly cited estimate is about 1,400 miles."
+    },
+    {
+      "id": "20270314-q3",
+      "type": "number",
+      "title": "The Baltic Sea",
+      "prompt": "About how many square miles does the Baltic Sea cover?",
+      "unit": "square miles",
+      "answer": 146000,
+      "explanation": "A commonly cited estimate is about 146,000 square miles."
+    },
+    {
+      "id": "20270314-q4",
+      "type": "number",
+      "title": "The Arabian Sea",
+      "prompt": "About how many square miles does the Arabian Sea cover?",
+      "unit": "square miles",
+      "answer": 1491000,
+      "explanation": "A commonly cited estimate is about 1,491,000 square miles."
+    },
+    {
+      "id": "20270314-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Dead Sea.",
+      "unit": "km",
+      "answer": {
+        "lat": 31.5,
+        "lng": 35.5
+      },
+      "explanation": "The Dead Sea is at about 31.500° N, 35.500° E."
+    }
+  ],
+  "2027-03-14": [
+    {
+      "id": "20270315-q1",
+      "type": "number",
+      "title": "The original U.S. states",
+      "prompt": "How many original states were there in the United States?",
+      "unit": "states",
+      "answer": 13,
+      "explanation": "The standard reference count is 13 states."
+    },
+    {
+      "id": "20270315-q2",
+      "type": "number",
+      "title": "The Declaration of Independence",
+      "prompt": "How many men signed the Declaration of Independence?",
+      "unit": "signers",
+      "answer": 56,
+      "explanation": "The standard reference count is 56 signers."
+    },
+    {
+      "id": "20270315-q3",
+      "type": "number",
+      "title": "The U.S. Constitution",
+      "prompt": "How many amendments are there to the U.S. Constitution?",
+      "unit": "amendments",
+      "answer": 27,
+      "explanation": "The standard reference count is 27 amendments."
+    },
+    {
+      "id": "20270315-q4",
+      "type": "number",
+      "title": "The Roman Republic",
+      "prompt": "About how many years did the Roman Republic last?",
+      "unit": "years",
+      "answer": 500,
+      "explanation": "A commonly cited estimate is about 500 years."
+    },
+    {
+      "id": "20270315-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Gettysburg Battlefield in Pennsylvania.",
+      "unit": "km",
+      "answer": {
+        "lat": 39.8309,
+        "lng": -77.2311
+      },
+      "explanation": "The Gettysburg Battlefield is at about 39.831° N, 77.231° W."
+    }
+  ],
+  "2027-03-15": [
+    {
+      "id": "20270316-q1",
+      "type": "number",
+      "title": "The spring equinox",
+      "prompt": "About how many hours of daylight are there on the spring equinox?",
+      "unit": "hours",
+      "answer": 12,
+      "explanation": "The standard reference count is about 12 hours."
+    },
+    {
+      "id": "20270316-q2",
+      "type": "number",
+      "title": "Cherry blossoms",
+      "prompt": "How many petals does a cherry blossom have?",
+      "unit": "petals",
+      "answer": 5,
+      "explanation": "The standard reference count is 5 petals."
+    },
+    {
+      "id": "20270316-q3",
+      "type": "number",
+      "title": "Keukenhof Gardens",
+      "prompt": "About how many million flower bulbs are planted at Keukenhof Gardens in the Netherlands each year?",
+      "unit": "million bulbs",
+      "answer": 7,
+      "explanation": "A commonly cited estimate is about 7 million flower bulbs."
+    },
+    {
+      "id": "20270316-q4",
+      "type": "number",
+      "title": "Washington's cherry trees",
+      "prompt": "About how many cherry trees are there around the Tidal Basin in Washington, D.C.?",
+      "unit": "trees",
+      "answer": 3800,
+      "explanation": "A commonly cited estimate is about 3,800 trees."
+    },
+    {
+      "id": "20270316-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Tidal Basin in Washington, D.C.",
+      "unit": "km",
+      "answer": {
+        "lat": 38.8815,
+        "lng": -77.0391
+      },
+      "explanation": "The Tidal Basin is at about 38.882° N, 77.039° W."
+    }
+  ],
+  "2027-03-16": [
+    {
+      "id": "20270317-q1",
+      "type": "number",
+      "title": "Weeks in a quarter",
+      "prompt": "How many weeks are there in a calendar quarter?",
+      "unit": "weeks",
+      "answer": 13,
+      "explanation": "The standard reference count is 13 weeks."
+    },
+    {
+      "id": "20270317-q2",
+      "type": "number",
+      "title": "Joseph Haydn's symphonies",
+      "prompt": "How many numbered symphonies did Joseph Haydn compose?",
+      "unit": "symphonies",
+      "answer": 104,
+      "explanation": "The standard reference count is 104 numbered symphonies."
+    },
+    {
+      "id": "20270317-q3",
+      "type": "number",
+      "title": "The Great Ocean Road",
+      "prompt": "About how many miles long is Australia's Great Ocean Road?",
+      "unit": "miles",
+      "answer": 151,
+      "explanation": "A commonly cited estimate is about 151 miles."
+    },
+    {
+      "id": "20270317-q4",
+      "type": "number",
+      "title": "The Eiffel Tower",
+      "prompt": "About how many million people visit the Eiffel Tower each year?",
+      "unit": "million visitors",
+      "answer": 7,
+      "explanation": "A commonly cited estimate is about 7 million visitors."
+    },
+    {
+      "id": "20270317-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Twelve Apostles, Victoria, Australia.",
+      "unit": "km",
+      "answer": {
+        "lat": -38.6658,
+        "lng": 143.1044
+      },
+      "explanation": "The Twelve Apostles are at about 38.666° S, 143.104° E."
+    }
+  ],
+  "2027-03-17": [
+    {
+      "id": "20270318-q1",
+      "type": "number",
+      "title": "Counties of Ireland",
+      "prompt": "How many counties are there in the Republic of Ireland?",
+      "unit": "counties",
+      "answer": 26,
+      "explanation": "The standard reference count is 26 counties."
+    },
+    {
+      "id": "20270318-q2",
+      "type": "number",
+      "title": "The River Shannon",
+      "prompt": "About how many miles long is the River Shannon, Ireland's longest river?",
+      "unit": "miles",
+      "answer": 224,
+      "explanation": "A commonly cited estimate is about 224 miles."
+    },
+    {
+      "id": "20270318-q3",
+      "type": "number",
+      "title": "The Republic of Ireland",
+      "prompt": "About how many square miles does the Republic of Ireland cover?",
+      "unit": "square miles",
+      "answer": 27133,
+      "explanation": "A commonly cited estimate is about 27,133 square miles."
+    },
+    {
+      "id": "20270318-q4",
+      "type": "number",
+      "title": "The Cliffs of Moher",
+      "prompt": "About how many feet high are the Cliffs of Moher at their highest point?",
+      "unit": "feet",
+      "answer": 702,
+      "explanation": "A commonly cited estimate is about 702 feet."
+    },
+    {
+      "id": "20270318-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Cliffs of Moher, Ireland.",
+      "unit": "km",
+      "answer": {
+        "lat": 52.9718,
+        "lng": -9.4263
+      },
+      "explanation": "The Cliffs of Moher are at about 52.972° N, 9.426° W."
+    }
+  ],
+  "2027-03-18": [
+    {
+      "id": "20270319-q1",
+      "type": "number",
+      "title": "Active volcanoes",
+      "prompt": "About how many potentially active volcanoes are there on Earth?",
+      "unit": "volcanoes",
+      "answer": 1350,
+      "explanation": "A commonly cited estimate is about 1,350 potentially active volcanoes."
+    },
+    {
+      "id": "20270319-q2",
+      "type": "number",
+      "title": "Mount St. Helens",
+      "prompt": "About how many feet of height did Mount St. Helens lose in its 1980 eruption?",
+      "unit": "feet",
+      "answer": 1300,
+      "explanation": "A commonly cited estimate is about 1,300 feet."
+    },
+    {
+      "id": "20270319-q3",
+      "type": "number",
+      "title": "Mauna Loa",
+      "prompt": "About how many feet above sea level is the summit of Mauna Loa in Hawaii?",
+      "unit": "feet",
+      "answer": 13681,
+      "explanation": "A commonly cited estimate is about 13,681 feet."
+    },
+    {
+      "id": "20270319-q4",
+      "type": "number",
+      "title": "The eruption of Krakatau",
+      "prompt": "About how many miles away was the 1883 eruption of Krakatau heard?",
+      "unit": "miles",
+      "answer": 3000,
+      "explanation": "A commonly cited estimate is about 3,000 miles."
+    },
+    {
+      "id": "20270319-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Mount St. Helens, Washington.",
+      "unit": "km",
+      "answer": {
+        "lat": 46.1912,
+        "lng": -122.1944
+      },
+      "explanation": "Mount St. Helens is at about 46.191° N, 122.194° W."
+    }
+  ],
+  "2027-03-19": [
+    {
+      "id": "20270320-q1",
+      "type": "number",
+      "title": "Lakes of Finland",
+      "prompt": "About how many lakes are there in Finland?",
+      "unit": "lakes",
+      "answer": 188000,
+      "explanation": "A commonly cited estimate is about 188,000 lakes."
+    },
+    {
+      "id": "20270320-q2",
+      "type": "number",
+      "title": "Great Slave Lake",
+      "prompt": "About how many feet deep is Great Slave Lake at its deepest point?",
+      "unit": "feet",
+      "answer": 2014,
+      "explanation": "A commonly cited estimate is about 2,014 feet."
+    },
+    {
+      "id": "20270320-q3",
+      "type": "number",
+      "title": "Lake Superior",
+      "prompt": "About how many square miles does Lake Superior cover?",
+      "unit": "square miles",
+      "answer": 31700,
+      "explanation": "A commonly cited estimate is about 31,700 square miles."
+    },
+    {
+      "id": "20270320-q4",
+      "type": "number",
+      "title": "Lake Baikal",
+      "prompt": "About how many million years old is Lake Baikal, the world's oldest lake?",
+      "unit": "million years",
+      "answer": 25,
+      "explanation": "A commonly cited estimate is about 25 million years."
+    },
+    {
+      "id": "20270320-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Lake Baikal, Siberia.",
+      "unit": "km",
+      "answer": {
+        "lat": 53.5,
+        "lng": 108.0
+      },
+      "explanation": "Lake Baikal is at about 53.500° N, 108.000° E."
+    }
+  ],
+  "2027-03-20": [
+    {
+      "id": "20270321-q1",
+      "type": "number",
+      "title": "Earth's axial tilt",
+      "prompt": "About how many degrees is Earth's axial tilt?",
+      "unit": "degrees",
+      "answer": 23,
+      "explanation": "A commonly cited estimate is about 23 degrees."
+    },
+    {
+      "id": "20270321-q2",
+      "type": "number",
+      "title": "Equinox to solstice",
+      "prompt": "How many days are there from the March equinox (March 20) to the June solstice (June 21) in 2027?",
+      "unit": "days",
+      "answer": 93,
+      "explanation": "The standard reference count is 93 days."
+    },
+    {
+      "id": "20270321-q3",
+      "type": "number",
+      "title": "Tulips",
+      "prompt": "About how many species of tulip are there?",
+      "unit": "species",
+      "answer": 75,
+      "explanation": "A commonly cited estimate is about 75 species."
+    },
+    {
+      "id": "20270321-q4",
+      "type": "number",
+      "title": "Keukenhof Gardens",
+      "prompt": "About how many acres does Keukenhof Gardens in the Netherlands cover?",
+      "unit": "acres",
+      "answer": 79,
+      "explanation": "A commonly cited estimate is about 79 acres."
+    },
+    {
+      "id": "20270321-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Mnajdra Temples in Malta.",
+      "unit": "km",
+      "answer": {
+        "lat": 35.8267,
+        "lng": 14.4364
+      },
+      "explanation": "The Mnajdra Temples are at about 35.827° N, 14.436° E."
+    }
+  ],
+  "2027-03-21": [
+    {
+      "id": "20270322-q1",
+      "type": "number",
+      "title": "U.S. national parks",
+      "prompt": "How many national parks are there in the United States?",
+      "unit": "parks",
+      "answer": 63,
+      "explanation": "The standard reference count is 63 national parks."
+    },
+    {
+      "id": "20270322-q2",
+      "type": "number",
+      "title": "Alaska's national parks",
+      "prompt": "How many national parks are in Alaska?",
+      "unit": "parks",
+      "answer": 8,
+      "explanation": "The standard reference count is 8 national parks."
+    },
+    {
+      "id": "20270322-q3",
+      "type": "number",
+      "title": "Yosemite Falls",
+      "prompt": "About how many feet high is Yosemite Falls, the tallest waterfall in North America?",
+      "unit": "feet",
+      "answer": 2425,
+      "explanation": "A commonly cited estimate is about 2,425 feet."
+    },
+    {
+      "id": "20270322-q4",
+      "type": "number",
+      "title": "Great Smoky Mountains",
+      "prompt": "About how many million people visit Great Smoky Mountains National Park each year?",
+      "unit": "million visitors",
+      "answer": 12,
+      "explanation": "A commonly cited estimate is about 12 million visitors."
+    },
+    {
+      "id": "20270322-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Denali, Alaska.",
+      "unit": "km",
+      "answer": {
+        "lat": 63.0695,
+        "lng": -151.0074
+      },
+      "explanation": "Denali is at about 63.070° N, 151.007° W."
+    }
+  ],
+  "2027-03-22": [
+    {
+      "id": "20270323-q1",
+      "type": "number",
+      "title": "Castles of Wales",
+      "prompt": "About how many castles are there in Wales?",
+      "unit": "castles",
+      "answer": 600,
+      "explanation": "A commonly cited estimate is about 600 castles."
+    },
+    {
+      "id": "20270323-q2",
+      "type": "number",
+      "title": "The ravens of the Tower",
+      "prompt": "According to legend, how many ravens must always live at the Tower of London?",
+      "unit": "ravens",
+      "answer": 6,
+      "explanation": "The standard reference count is 6 ravens."
+    },
+    {
+      "id": "20270323-q3",
+      "type": "number",
+      "title": "Neuschwanstein Castle",
+      "prompt": "How many rooms were planned for Neuschwanstein Castle in Germany?",
+      "unit": "rooms",
+      "answer": 200,
+      "explanation": "The standard reference count is 200 rooms."
+    },
+    {
+      "id": "20270323-q4",
+      "type": "number",
+      "title": "Windsor Castle",
+      "prompt": "About how many rooms are there in Windsor Castle in England?",
+      "unit": "rooms",
+      "answer": 1000,
+      "explanation": "A commonly cited estimate is about 1,000 rooms."
+    },
+    {
+      "id": "20270323-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Edinburgh Castle, Scotland.",
+      "unit": "km",
+      "answer": {
+        "lat": 55.9486,
+        "lng": -3.2008
+      },
+      "explanation": "Edinburgh Castle is at about 55.949° N, 3.201° W."
+    }
+  ],
+  "2027-03-23": [
+    {
+      "id": "20270324-q1",
+      "type": "number",
+      "title": "Tyrannosaurus rex",
+      "prompt": "How many teeth did a Tyrannosaurus rex have?",
+      "unit": "teeth",
+      "answer": 60,
+      "explanation": "The standard reference count is 60 teeth."
+    },
+    {
+      "id": "20270324-q2",
+      "type": "number",
+      "title": "Stegosaurus",
+      "prompt": "About how many plates did a Stegosaurus have on its back?",
+      "unit": "plates",
+      "answer": 17,
+      "explanation": "A commonly cited estimate is about 17 plates."
+    },
+    {
+      "id": "20270324-q3",
+      "type": "number",
+      "title": "Dinosaurs",
+      "prompt": "About how many million years did dinosaurs roam the Earth?",
+      "unit": "million years",
+      "answer": 165,
+      "explanation": "A commonly cited estimate is about 165 million years."
+    },
+    {
+      "id": "20270324-q4",
+      "type": "number",
+      "title": "The extinction of the dinosaurs",
+      "prompt": "About how many million years ago did the dinosaurs go extinct?",
+      "unit": "million years",
+      "answer": 66,
+      "explanation": "A commonly cited estimate is about 66 million years ago."
+    },
+    {
+      "id": "20270324-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Dinosaur National Monument's fossil quarry in Utah.",
+      "unit": "km",
+      "answer": {
+        "lat": 40.4414,
+        "lng": -109.3011
+      },
+      "explanation": "The Dinosaur Quarry is at about 40.441° N, 109.301° W."
+    }
+  ],
+  "2027-03-24": [
+    {
+      "id": "20270325-q1",
+      "type": "number",
+      "title": "Niagara Falls",
+      "prompt": "About how many feet high is Niagara Falls in total?",
+      "unit": "feet",
+      "answer": 167,
+      "explanation": "A commonly cited estimate is about 167 feet."
+    },
+    {
+      "id": "20270325-q2",
+      "type": "number",
+      "title": "Victoria Falls",
+      "prompt": "About how many feet high is Victoria Falls, on the Zambia–Zimbabwe border?",
+      "unit": "feet",
+      "answer": 354,
+      "explanation": "A commonly cited estimate is about 354 feet."
+    },
+    {
+      "id": "20270325-q3",
+      "type": "number",
+      "title": "The Rhine Falls",
+      "prompt": "About how many feet wide is the Rhine Falls in Switzerland?",
+      "unit": "feet",
+      "answer": 492,
+      "explanation": "A commonly cited estimate is about 492 feet."
+    },
+    {
+      "id": "20270325-q4",
+      "type": "number",
+      "title": "Multnomah Falls",
+      "prompt": "About how many feet high is Multnomah Falls in Oregon?",
+      "unit": "feet",
+      "answer": 620,
+      "explanation": "A commonly cited estimate is about 620 feet."
+    },
+    {
+      "id": "20270325-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Multnomah Falls in Oregon.",
+      "unit": "km",
+      "answer": {
+        "lat": 45.576,
+        "lng": -122.1154
+      },
+      "explanation": "Multnomah Falls is at about 45.576° N, 122.115° W."
+    }
+  ],
+  "2027-03-25": [
+    {
+      "id": "20270326-q1",
+      "type": "number",
+      "title": "Red blood cells",
+      "prompt": "About how many million red blood cells are in a microliter of human blood?",
+      "unit": "million cells",
+      "answer": 5,
+      "explanation": "A commonly cited estimate is about 5 million red blood cells."
+    },
+    {
+      "id": "20270326-q2",
+      "type": "number",
+      "title": "White blood cells",
+      "prompt": "About how many white blood cells are in a microliter of human blood?",
+      "unit": "cells",
+      "answer": 7500,
+      "explanation": "A commonly cited estimate is about 7,500 white blood cells."
+    },
+    {
+      "id": "20270326-q3",
+      "type": "number",
+      "title": "Platelets",
+      "prompt": "About how many platelets are in a microliter of human blood?",
+      "unit": "platelets",
+      "answer": 300000,
+      "explanation": "A commonly cited estimate is about 300,000 platelets."
+    },
+    {
+      "id": "20270326-q4",
+      "type": "number",
+      "title": "Blood circulation",
+      "prompt": "About how many seconds does it take for blood to make a full circuit of the body?",
+      "unit": "seconds",
+      "answer": 60,
+      "explanation": "A commonly cited estimate is about 60 seconds."
+    },
+    {
+      "id": "20270326-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the International Red Cross and Red Crescent Museum in Geneva, Switzerland.",
+      "unit": "km",
+      "answer": {
+        "lat": 46.2272,
+        "lng": 6.1369
+      },
+      "explanation": "The museum is at about 46.227° N, 6.137° E."
+    }
+  ],
+  "2027-03-26": [
+    {
+      "id": "20270327-q1",
+      "type": "number",
+      "title": "The Ghent Altarpiece",
+      "prompt": "How many panels make up the Ghent Altarpiece?",
+      "unit": "panels",
+      "answer": 12,
+      "explanation": "The standard reference count is 12 panels."
+    },
+    {
+      "id": "20270327-q2",
+      "type": "number",
+      "title": "The Sistine Chapel ceiling",
+      "prompt": "About how many figures are painted on the ceiling of the Sistine Chapel?",
+      "unit": "figures",
+      "answer": 343,
+      "explanation": "A commonly cited estimate is about 343 figures."
+    },
+    {
+      "id": "20270327-q3",
+      "type": "number",
+      "title": "The Louvre",
+      "prompt": "About how many million people visit the Louvre in Paris each year?",
+      "unit": "million visitors",
+      "answer": 9,
+      "explanation": "A commonly cited estimate is about 9 million visitors."
+    },
+    {
+      "id": "20270327-q4",
+      "type": "number",
+      "title": "Vincent van Gogh",
+      "prompt": "About how many paintings did Vincent van Gogh make?",
+      "unit": "paintings",
+      "answer": 900,
+      "explanation": "A commonly cited estimate is about 900 paintings."
+    },
+    {
+      "id": "20270327-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Van Gogh Museum in Amsterdam, Netherlands.",
+      "unit": "km",
+      "answer": {
+        "lat": 52.3583,
+        "lng": 4.8811
+      },
+      "explanation": "The Van Gogh Museum is at about 52.358° N, 4.881° E."
+    }
+  ],
+  "2027-03-27": [
+    {
+      "id": "20270328-q1",
+      "type": "number",
+      "title": "Fabergé Easter eggs",
+      "prompt": "How many Imperial Easter eggs did Fabergé deliver to the Russian tsars?",
+      "unit": "eggs",
+      "answer": 50,
+      "explanation": "The standard reference count is 50 eggs."
+    },
+    {
+      "id": "20270328-q2",
+      "type": "number",
+      "title": "Ostrich egg hatching",
+      "prompt": "About how many days does it take for an ostrich egg to hatch?",
+      "unit": "days",
+      "answer": 42,
+      "explanation": "A commonly cited estimate is about 42 days."
+    },
+    {
+      "id": "20270328-q3",
+      "type": "number",
+      "title": "Ostrich egg weight",
+      "prompt": "About how many grams does an ostrich egg weigh?",
+      "unit": "grams",
+      "answer": 1400,
+      "explanation": "A commonly cited estimate is about 1,400 grams."
+    },
+    {
+      "id": "20270328-q4",
+      "type": "number",
+      "title": "Cadbury Creme Eggs",
+      "prompt": "About how many million Cadbury Creme Eggs are made each year?",
+      "unit": "million eggs",
+      "answer": 500,
+      "explanation": "A commonly cited estimate is about 500 million Creme Eggs."
+    },
+    {
+      "id": "20270328-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Fabergé Museum in Saint Petersburg, Russia.",
+      "unit": "km",
+      "answer": {
+        "lat": 59.9347,
+        "lng": 30.3429
+      },
+      "explanation": "The Fabergé Museum is at about 59.935° N, 30.343° E."
+    }
+  ],
+  "2027-03-28": [
+    {
+      "id": "20270329-q1",
+      "type": "number",
+      "title": "Lent",
+      "prompt": "How many days are there in Lent?",
+      "unit": "days",
+      "answer": 40,
+      "explanation": "The standard reference count is 40 days, not counting the Sundays of Lent."
+    },
+    {
+      "id": "20270329-q2",
+      "type": "number",
+      "title": "Holy Week",
+      "prompt": "How many days are there in Holy Week?",
+      "unit": "days",
+      "answer": 7,
+      "explanation": "The standard reference count is 7 days."
+    },
+    {
+      "id": "20270329-q3",
+      "type": "number",
+      "title": "The date of Easter",
+      "prompt": "Easter Sunday can fall anywhere from March 22 to April 25. How many days long is that window?",
+      "unit": "days",
+      "answer": 35,
+      "explanation": "The standard reference count is 35 days."
+    },
+    {
+      "id": "20270329-q4",
+      "type": "number",
+      "title": "Chocolate Easter bunnies",
+      "prompt": "About how many million chocolate Easter bunnies are produced in the United States each year?",
+      "unit": "million bunnies",
+      "answer": 90,
+      "explanation": "A commonly cited estimate is about 90 million chocolate Easter bunnies."
+    },
+    {
+      "id": "20270329-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near the Church of the Holy Sepulchre in Jerusalem.",
+      "unit": "km",
+      "answer": {
+        "lat": 31.7783,
+        "lng": 35.2297
+      },
+      "explanation": "The Church of the Holy Sepulchre is at about 31.778° N, 35.230° E."
+    }
+  ],
+  "2027-03-29": [
+    {
+      "id": "20270330-q1",
+      "type": "number",
+      "title": "Carlsbad Caverns",
+      "prompt": "About how many known caves are in Carlsbad Caverns National Park?",
+      "unit": "caves",
+      "answer": 119,
+      "explanation": "A commonly cited estimate is about 119 caves."
+    },
+    {
+      "id": "20270330-q2",
+      "type": "number",
+      "title": "Krubera Cave",
+      "prompt": "About how many feet deep is Krubera Cave in Georgia?",
+      "unit": "feet",
+      "answer": 7208,
+      "explanation": "A commonly cited estimate is about 7,208 feet."
+    },
+    {
+      "id": "20270330-q3",
+      "type": "number",
+      "title": "Mammoth Cave",
+      "prompt": "About how many miles of passage have been mapped in Mammoth Cave in Kentucky?",
+      "unit": "miles",
+      "answer": 426,
+      "explanation": "A commonly cited estimate is about 426 miles."
+    },
+    {
+      "id": "20270330-q4",
+      "type": "number",
+      "title": "Hang Son Doong",
+      "prompt": "About how many feet high is the tallest section of Hang Son Doong cave in Vietnam?",
+      "unit": "feet",
+      "answer": 660,
+      "explanation": "A commonly cited estimate is about 660 feet."
+    },
+    {
+      "id": "20270330-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Mammoth Cave National Park in Kentucky.",
+      "unit": "km",
+      "answer": {
+        "lat": 37.1869,
+        "lng": -86.1011
+      },
+      "explanation": "Mammoth Cave National Park is at about 37.187° N, 86.101° W."
+    }
+  ],
+  "2027-03-30": [
+    {
+      "id": "20270331-q1",
+      "type": "number",
+      "title": "Atlanta's airport",
+      "prompt": "About how many million passengers pass through Hartsfield-Jackson Atlanta International Airport each year?",
+      "unit": "million passengers",
+      "answer": 106,
+      "explanation": "A commonly cited estimate is about 106 million passengers."
+    },
+    {
+      "id": "20270331-q2",
+      "type": "number",
+      "title": "The longest nonstop flight",
+      "prompt": "About how many hours is the world's longest nonstop flight?",
+      "unit": "hours",
+      "answer": 19,
+      "explanation": "A commonly cited estimate is about 19 hours."
+    },
+    {
+      "id": "20270331-q3",
+      "type": "number",
+      "title": "The longest runway",
+      "prompt": "About how many feet long is the longest active paved runway in the world?",
+      "unit": "feet",
+      "answer": 16404,
+      "explanation": "A commonly cited estimate is about 16,404 feet."
+    },
+    {
+      "id": "20270331-q4",
+      "type": "number",
+      "title": "Daocheng Yading Airport",
+      "prompt": "About how many feet above sea level is Daocheng Yading Airport in China, the world's highest civilian airport?",
+      "unit": "feet",
+      "answer": 14472,
+      "explanation": "A commonly cited estimate is about 14,472 feet."
+    },
+    {
+      "id": "20270331-map",
+      "type": "map",
+      "title": "Pinpoint the place",
+      "prompt": "Drop a pin near Hartsfield-Jackson Atlanta International Airport.",
+      "unit": "km",
+      "answer": {
+        "lat": 33.6367,
+        "lng": -84.4281
+      },
+      "explanation": "Hartsfield-Jackson Atlanta International Airport is at about 33.637° N, 84.428° W."
+    }
+  ],
+  "2027-03-31": [
+    {
+      "answer": 380,
+      "explanation": "A commonly cited estimate is about 380 feet (a 2026 measurement put it at 381.3 feet).",
+      "id": "20270401-q1",
+      "prompt": "About how many feet tall is Hyperion, the tallest known living tree in the world?",
+      "title": "Hyperion, the tallest tree",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 4800,
+      "explanation": "A commonly cited estimate is about 4,800 years old (published estimates range from about 4,669 to 4,858 years).",
+      "id": "20270401-q2",
+      "prompt": "About how many years old is Methuselah, the oldest known living tree?",
+      "title": "Methuselah, the ancient bristlecone pine",
+      "type": "number",
+      "unit": "years"
+    },
+    {
+      "answer": 52500,
+      "explanation": "The National Park Service lists about 52,500 cubic feet (52,508 cubic feet by precise measurement).",
+      "id": "20270401-q3",
+      "prompt": "About how many cubic feet of wood does the General Sherman Tree, the largest tree in the world by volume, contain?",
+      "title": "The General Sherman Tree",
+      "type": "number",
+      "unit": "cubic feet"
+    },
+    {
+      "answer": 35,
+      "explanation": "Guinness World Records lists the fastest-growing plant at about 35 inches (91 cm) in a day.",
+      "id": "20270401-q4",
+      "prompt": "About how many inches can bamboo grow in a single day?",
+      "title": "Bamboo growth",
+      "type": "number",
+      "unit": "inches"
+    },
+    {
+      "answer": {
+        "lat": 36.5817,
+        "lng": -118.7515
+      },
+      "explanation": "The General Sherman Tree is at about 36.582° N, 118.752° W.",
+      "id": "20270401-map",
+      "prompt": "Drop a pin near the General Sherman Tree, California.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-01": [
+    {
+      "answer": 41100000,
+      "explanation": "A commonly cited estimate is about 41,100,000 square miles (106.46 million square kilometres, counting its seas).",
+      "id": "20270402-q1",
+      "prompt": "About how many square miles does the Atlantic Ocean cover?",
+      "title": "The Atlantic Ocean",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": 27240000,
+      "explanation": "A commonly cited estimate is about 27,240,000 square miles (70.56 million square kilometres).",
+      "id": "20270402-q2",
+      "prompt": "About how many square miles does the Indian Ocean cover?",
+      "title": "The Indian Ocean",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": 27493,
+      "explanation": "A commonly cited estimate is about 27,493 feet (8,380 metres) at the Milwaukee Depth.",
+      "id": "20270402-q3",
+      "prompt": "About how many feet deep is the Puerto Rico Trench, the deepest part of the Atlantic Ocean?",
+      "title": "The Puerto Rico Trench",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 10925,
+      "explanation": "A commonly cited estimate is about 10,925 feet, counting its seas.",
+      "id": "20270402-q4",
+      "prompt": "About how many feet deep is the Atlantic Ocean on average?",
+      "title": "The Atlantic Ocean's average depth",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": {
+        "lat": -16.4,
+        "lng": 145.8
+      },
+      "explanation": "The Great Barrier Reef is at about 16.4° S, 145.8° E.",
+      "id": "20270402-map",
+      "prompt": "Drop a pin near the Great Barrier Reef, Australia.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-02": [
+    {
+      "answer": 16,
+      "explanation": "NASA says the station orbits the Earth about 16 times a day (15.5 to 15.9 orbits, to be precise).",
+      "id": "20270403-q1",
+      "prompt": "About how many times does the International Space Station orbit the Earth each day?",
+      "title": "The International Space Station",
+      "type": "number",
+      "unit": "orbits"
+    },
+    {
+      "answer": 12,
+      "explanation": "The standard reference count is 12 astronauts, all from the Apollo missions.",
+      "id": "20270403-q2",
+      "prompt": "How many people have walked on the Moon?",
+      "title": "People who have walked on the Moon",
+      "type": "number",
+      "unit": "people"
+    },
+    {
+      "answer": 6,
+      "explanation": "The standard reference count is 6 successful landings (Apollo 11, 12, 14, 15, 16 and 17).",
+      "id": "20270403-q3",
+      "prompt": "How many Apollo missions landed astronauts on the Moon?",
+      "title": "Apollo Moon landings",
+      "type": "number",
+      "unit": "missions"
+    },
+    {
+      "answer": 340,
+      "explanation": "A commonly cited estimate is about 340 miles above the Earth.",
+      "id": "20270403-q4",
+      "prompt": "About how many miles above the Earth does the Hubble Space Telescope orbit?",
+      "title": "The Hubble Space Telescope",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": {
+        "lat": 45.965,
+        "lng": 63.305
+      },
+      "explanation": "Baikonur Cosmodrome is at about 45.965° N, 63.305° E.",
+      "id": "20270403-map",
+      "prompt": "Drop a pin near the Baikonur Cosmodrome, Kazakhstan.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-03": [
+    {
+      "answer": 134,
+      "explanation": "The official world record is 134°F, measured at Furnace Creek on July 10, 1913 — though a 2026 study argues the true temperature was closer to 120°F.",
+      "id": "20270404-q1",
+      "prompt": "About how many degrees Fahrenheit was the hottest air temperature ever recorded on Earth, at Furnace Creek in Death Valley?",
+      "title": "Death Valley's record heat",
+      "type": "number",
+      "unit": "degrees Fahrenheit"
+    },
+    {
+      "answer": 250000,
+      "explanation": "A commonly cited estimate is about 250,000 square miles (650,000 square kilometres).",
+      "id": "20270404-q2",
+      "prompt": "About how many square miles does the Rub' al Khali, the largest sand desert in the world, cover?",
+      "title": "The Rub' al Khali",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": 1066,
+      "explanation": "A commonly cited estimate is about 1,066 feet (325 metres).",
+      "id": "20270404-q3",
+      "prompt": "About how many feet tall is Big Daddy, the tallest dune in Namibia's Sossusvlei?",
+      "title": "Big Daddy dune",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 31000,
+      "explanation": "A commonly cited estimate is about 31,000 square miles (81,000 square kilometres).",
+      "id": "20270404-q4",
+      "prompt": "About how many square miles does the Namib Desert cover?",
+      "title": "The Namib Desert",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": {
+        "lat": 36.2503,
+        "lng": -116.8258
+      },
+      "explanation": "Badwater Basin is at about 36.250° N, 116.826° W.",
+      "id": "20270404-map",
+      "prompt": "Drop a pin near Badwater Basin, Death Valley, California.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-04": [
+    {
+      "answer": 2734,
+      "explanation": "A commonly cited estimate is about 2,734 miles (4,400 kilometres).",
+      "id": "20270405-q1",
+      "prompt": "About how many miles long is the Lena River in Siberia?",
+      "title": "The Lena River",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": 2268,
+      "explanation": "A commonly cited estimate is about 2,268 miles for the Ob River itself; the Ob–Irtysh system is much longer, about 3,364 miles.",
+      "id": "20270405-q2",
+      "prompt": "About how many miles long is the Ob River itself, not counting the Irtysh tributary system?",
+      "title": "The Ob River",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": 2167,
+      "explanation": "A commonly cited estimate is about 2,167 miles (3,487 kilometres) for the Yenisei River itself; the Yenisei–Angara system is about 3,445 miles.",
+      "id": "20270405-q3",
+      "prompt": "About how many miles long is the Yenisei River itself, not counting its Angara tributary system?",
+      "title": "The Yenisei River",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": 1080,
+      "explanation": "A commonly cited estimate is about 1,080 miles (1,738 kilometres) for the Mackenzie River itself; the full Mackenzie–Slave–Peace–Finlay system is about 2,635 miles.",
+      "id": "20270405-q4",
+      "prompt": "About how many miles long is the Mackenzie River itself, not counting its headwater river system?",
+      "title": "The Mackenzie River",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": {
+        "lat": 61.1462,
+        "lng": 127.5847
+      },
+      "explanation": "The Lena Pillars are at about 61.146° N, 127.585° E.",
+      "id": "20270405-map",
+      "prompt": "Drop a pin near the Lena Pillars, Siberia, Russia.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-05": [
+    {
+      "answer": 22,
+      "explanation": "The standard reference figure is about 22 months for an African elephant.",
+      "id": "20270406-q1",
+      "prompt": "About how many months is an elephant pregnant, the longest pregnancy of any land mammal?",
+      "title": "Elephant pregnancy",
+      "type": "number",
+      "unit": "months"
+    },
+    {
+      "answer": 18,
+      "explanation": "A commonly cited estimate is about 18 feet (giraffes range from about 16 to 20 feet tall).",
+      "id": "20270406-q2",
+      "prompt": "About how many feet tall can a giraffe grow?",
+      "title": "Giraffe height",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 13000,
+      "explanation": "A commonly cited estimate is about 13,000 pounds (around 6,000 kilograms).",
+      "id": "20270406-q3",
+      "prompt": "About how many pounds does a full-grown male African elephant weigh?",
+      "title": "African elephant weight",
+      "type": "number",
+      "unit": "pounds"
+    },
+    {
+      "answer": 24,
+      "explanation": "A commonly cited estimate is about 24 pounds (around 11 kilograms).",
+      "id": "20270406-q4",
+      "prompt": "About how many pounds does a giraffe's heart weigh?",
+      "title": "Giraffe heart",
+      "type": "number",
+      "unit": "pounds"
+    },
+    {
+      "answer": {
+        "lat": -2.4,
+        "lng": 34.6
+      },
+      "explanation": "Serengeti National Park is at about 2.4° S, 34.6° E.",
+      "id": "20270406-map",
+      "prompt": "Drop a pin near Serengeti National Park, Tanzania.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-06": [
+    {
+      "answer": 400000000,
+      "explanation": "A commonly cited estimate is about 400,000,000 cups a day (the National Coffee Association reported 454 million a day in September 2026).",
+      "id": "20270407-q1",
+      "prompt": "About how many cups of coffee are drunk around the world each day?",
+      "title": "Coffee drinking",
+      "type": "number",
+      "unit": "cups"
+    },
+    {
+      "answer": 3000000000,
+      "explanation": "A commonly cited estimate is over 3,000,000,000 pizzas sold in the United States each year.",
+      "id": "20270407-q2",
+      "prompt": "About how many pizzas are sold in the United States each year?",
+      "title": "Pizza eating",
+      "type": "number",
+      "unit": "pizzas"
+    },
+    {
+      "answer": 1800,
+      "explanation": "A commonly cited estimate is about 1,800 varieties (some counts run to 2,000 or more).",
+      "id": "20270407-q3",
+      "prompt": "About how many varieties of cheese are there in the world?",
+      "title": "Cheese varieties",
+      "type": "number",
+      "unit": "varieties"
+    },
+    {
+      "answer": 124,
+      "explanation": "A commonly cited estimate is about 124 pounds per person per year.",
+      "id": "20270407-q4",
+      "prompt": "About how many pounds of potatoes does the average American eat each year?",
+      "title": "Potato eating",
+      "type": "number",
+      "unit": "pounds"
+    },
+    {
+      "answer": {
+        "lat": 40.2783,
+        "lng": -76.6511
+      },
+      "explanation": "Hershey, Pennsylvania is at about 40.278° N, 76.651° W.",
+      "id": "20270407-map",
+      "prompt": "Drop a pin near Hershey, Pennsylvania.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-07": [
+    {
+      "answer": 13981,
+      "explanation": "The standard reference count is 13,981 Broadway performances, the most of any show in Broadway history.",
+      "id": "20270408-q1",
+      "prompt": "How many performances did The Phantom of the Opera run on Broadway before it closed in 2023?",
+      "title": "The Phantom of the Opera",
+      "type": "number",
+      "unit": "performances"
+    },
+    {
+      "answer": 20,
+      "explanation": "The standard reference count is 20 number-one hits, the most of any artist.",
+      "id": "20270408-q2",
+      "prompt": "How many songs did the Beatles take to number one on the Billboard Hot 100?",
+      "title": "The Beatles' number-one hits",
+      "type": "number",
+      "unit": "songs"
+    },
+    {
+      "answer": 19,
+      "explanation": "The standard reference count is 19 number-one hits.",
+      "id": "20270408-q3",
+      "prompt": "How many songs has Mariah Carey taken to number one on the Billboard Hot 100?",
+      "title": "Mariah Carey's number-one hits",
+      "type": "number",
+      "unit": "songs"
+    },
+    {
+      "answer": 9,
+      "explanation": "The standard reference count is 9 weeks at number one in 1968.",
+      "id": "20270408-q4",
+      "prompt": "How many weeks did the Beatles' 'Hey Jude' spend at number one on the Billboard Hot 100?",
+      "title": "'Hey Jude' at number one",
+      "type": "number",
+      "unit": "weeks"
+    },
+    {
+      "answer": {
+        "lat": 51.5319,
+        "lng": -0.1784
+      },
+      "explanation": "Abbey Road Studios is at about 51.532° N, 0.178° W.",
+      "id": "20270408-map",
+      "prompt": "Drop a pin near Abbey Road Studios, London.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-08": [
+    {
+      "answer": 86400,
+      "explanation": "There are 24 × 60 × 60 = 86,400 seconds in a day.",
+      "id": "20270409-q1",
+      "prompt": "How many seconds are there in a day?",
+      "title": "Seconds in a day",
+      "type": "number",
+      "unit": "seconds"
+    },
+    {
+      "answer": 525600,
+      "explanation": "There are 365 × 24 × 60 = 525,600 minutes in a year.",
+      "id": "20270409-q2",
+      "prompt": "How many minutes are there in a year?",
+      "title": "Minutes in a year",
+      "type": "number",
+      "unit": "minutes"
+    },
+    {
+      "answer": 3652,
+      "explanation": "A decade has 10 × 365 = 3,650 days plus 2 leap days in a typical decade, about 3,652 days.",
+      "id": "20270409-q3",
+      "prompt": "About how many days are there in a decade?",
+      "title": "Days in a decade",
+      "type": "number",
+      "unit": "days"
+    },
+    {
+      "answer": 8760,
+      "explanation": "There are 365 × 24 = 8,760 hours in a year.",
+      "id": "20270409-q4",
+      "prompt": "How many hours are there in a year?",
+      "title": "Hours in a year",
+      "type": "number",
+      "unit": "hours"
+    },
+    {
+      "answer": {
+        "lat": 51.4778,
+        "lng": -0.0014
+      },
+      "explanation": "The Royal Observatory, Greenwich is at about 51.478° N, 0.001° W.",
+      "id": "20270409-map",
+      "prompt": "Drop a pin near the Royal Observatory, Greenwich, London.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-09": [
+    {
+      "answer": 1312,
+      "explanation": "A commonly cited estimate is about 1,312 feet (400 metres).",
+      "id": "20270410-q1",
+      "prompt": "About how many feet long is the Ever Given, the container ship that blocked the Suez Canal in 2021?",
+      "title": "The Ever Given",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 1132,
+      "explanation": "A commonly cited estimate is about 1,132 feet (345 metres).",
+      "id": "20270410-q2",
+      "prompt": "About how many feet long is the ocean liner Queen Mary 2?",
+      "title": "The Queen Mary 2",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 7600,
+      "explanation": "A commonly cited estimate is about 7,600 passengers at maximum capacity.",
+      "id": "20270410-q3",
+      "prompt": "About how many passengers can the cruise ship Icon of the Seas carry at most?",
+      "title": "Icon of the Seas",
+      "type": "number",
+      "unit": "passengers"
+    },
+    {
+      "answer": 20,
+      "explanation": "The standard reference count is 20 lifeboats — far too few for the more than 2,200 people aboard.",
+      "id": "20270410-q4",
+      "prompt": "How many lifeboats did the Titanic carry?",
+      "title": "Titanic lifeboats",
+      "type": "number",
+      "unit": "lifeboats"
+    },
+    {
+      "answer": {
+        "lat": 33.7531,
+        "lng": -118.1897
+      },
+      "explanation": "The RMS Queen Mary is moored at about 33.753° N, 118.190° W.",
+      "id": "20270410-map",
+      "prompt": "Drop a pin near the RMS Queen Mary, Long Beach, California.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-10": [
+    {
+      "answer": 22500,
+      "explanation": "The standard reference figure is 22,500 megawatts.",
+      "id": "20270411-q1",
+      "prompt": "About how many megawatts of electricity can China's Three Gorges Dam generate at full capacity?",
+      "title": "Three Gorges Dam",
+      "type": "number",
+      "unit": "megawatts"
+    },
+    {
+      "answer": 14000,
+      "explanation": "The standard reference figure is 14,000 megawatts (some older sources list 12,600 megawatts).",
+      "id": "20270411-q2",
+      "prompt": "About how many megawatts of electricity can the Itaipu Dam generate at full capacity?",
+      "title": "Itaipu Dam",
+      "type": "number",
+      "unit": "megawatts"
+    },
+    {
+      "answer": 6809,
+      "explanation": "The standard reference figure is 6,809 megawatts (some older sources list 6,645 megawatts).",
+      "id": "20270411-q3",
+      "prompt": "About how many megawatts of electricity can the Grand Coulee Dam generate at full capacity?",
+      "title": "Grand Coulee Dam",
+      "type": "number",
+      "unit": "megawatts"
+    },
+    {
+      "answer": 726,
+      "explanation": "A commonly cited estimate is about 726 feet (726.4 feet).",
+      "id": "20270411-q4",
+      "prompt": "About how many feet tall is the Hoover Dam?",
+      "title": "Hoover Dam height",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": {
+        "lat": -25.4078,
+        "lng": -54.59
+      },
+      "explanation": "Itaipu Dam is at about 25.408° S, 54.590° W.",
+      "id": "20270411-map",
+      "prompt": "Drop a pin near Itaipu Dam, on the Brazil–Paraguay border.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-11": [
+    {
+      "answer": 2227,
+      "explanation": "A commonly cited estimate is about 2,227 feet (678.9 metres). The tower was renamed Merdeka Maybank Tower in July 2026.",
+      "id": "20270412-q1",
+      "prompt": "About how many feet tall is Merdeka 118, the second-tallest building in the world, in Kuala Lumpur?",
+      "title": "Merdeka 118",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 2073,
+      "explanation": "A commonly cited estimate is about 2,073 feet (632 metres).",
+      "id": "20270412-q2",
+      "prompt": "About how many feet tall is the Shanghai Tower?",
+      "title": "The Shanghai Tower",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 1972,
+      "explanation": "A commonly cited estimate is about 1,972 feet (601 metres).",
+      "id": "20270412-q3",
+      "prompt": "About how many feet tall is the Abraj Al-Bait Clock Tower in Mecca?",
+      "title": "Abraj Al-Bait Clock Tower",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 1819,
+      "explanation": "A commonly cited estimate is about 1,819 feet (554.5 metres).",
+      "id": "20270412-q4",
+      "prompt": "About how many feet tall is the Lotte World Tower in Seoul?",
+      "title": "Lotte World Tower",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": {
+        "lat": 31.2355,
+        "lng": 121.501
+      },
+      "explanation": "The Shanghai Tower is at about 31.236° N, 121.501° E.",
+      "id": "20270412-map",
+      "prompt": "Drop a pin near the Shanghai Tower, China.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-12": [
+    {
+      "answer": 303381,
+      "explanation": "A commonly cited estimate is about 303,381 square miles (some 2026 revisions give lower figures, around 298,747 square miles).",
+      "id": "20270413-q1",
+      "prompt": "About how many square miles is New Guinea, the world's second-largest island?",
+      "title": "New Guinea",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": 288869,
+      "explanation": "A commonly cited estimate is about 288,869 square miles (some 2026 revisions give lower figures, around 279,211 square miles).",
+      "id": "20270413-q2",
+      "prompt": "About how many square miles is Borneo?",
+      "title": "Borneo",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": 226658,
+      "explanation": "A commonly cited estimate is about 226,658 square miles (some 2026 revisions give a higher figure, around 228,774 square miles).",
+      "id": "20270413-q3",
+      "prompt": "About how many square miles is Madagascar?",
+      "title": "Madagascar",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": 171068,
+      "explanation": "A commonly cited estimate is about 171,068 square miles (some 2026 revisions give lower figures, around 165,304 square miles).",
+      "id": "20270413-q4",
+      "prompt": "About how many square miles is Sumatra?",
+      "title": "Sumatra",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": {
+        "lat": -20.25,
+        "lng": 44.4194
+      },
+      "explanation": "The Avenue of the Baobabs is at about 20.25° S, 44.419° E.",
+      "id": "20270413-map",
+      "prompt": "Drop a pin near the Avenue of the Baobabs, Madagascar.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-13": [
+    {
+      "answer": 656000,
+      "explanation": "A commonly cited estimate is about 656,000 square miles (1.7 million square kilometres; Wikipedia's infobox gives 660,000 square miles).",
+      "id": "20270414-q1",
+      "prompt": "About how many square miles does the Greenland ice sheet cover?",
+      "title": "The Greenland ice sheet",
+      "type": "number",
+      "unit": "square miles"
+    },
+    {
+      "answer": 9000,
+      "explanation": "A commonly cited estimate is about 9,000 feet (2,700 metres) of ice beneath the Amundsen–Scott South Pole Station.",
+      "id": "20270414-q2",
+      "prompt": "About how many feet thick is the ice at the South Pole?",
+      "title": "Ice at the South Pole",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 250,
+      "explanation": "A commonly cited estimate is about 250 miles long.",
+      "id": "20270414-q3",
+      "prompt": "About how many miles long is the Lambert Glacier in Antarctica, the longest glacier in the world?",
+      "title": "The Lambert Glacier",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": 14,
+      "explanation": "A commonly cited estimate is about 14 miles (22.8 kilometres) long.",
+      "id": "20270414-q4",
+      "prompt": "About how many miles long is the Aletsch Glacier in Switzerland, the longest glacier in the Alps?",
+      "title": "The Aletsch Glacier",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": {
+        "lat": 69.133,
+        "lng": -49.5
+      },
+      "explanation": "Ilulissat Icefjord is at about 69.133° N, 49.5° W.",
+      "id": "20270414-map",
+      "prompt": "Drop a pin near the Ilulissat Icefjord, Greenland.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-14": [
+    {
+      "answer": 1400000000,
+      "explanation": "A commonly cited estimate is nearly 1,400,000,000 flashes a year (about 44 every second).",
+      "id": "20270415-q1",
+      "prompt": "About how many lightning flashes strike around the world each year?",
+      "title": "Lightning flashes",
+      "type": "number",
+      "unit": "flashes"
+    },
+    {
+      "answer": 1200,
+      "explanation": "A commonly cited estimate is about 1,200 tornadoes a year (one NOAA page says 1,300).",
+      "id": "20270415-q2",
+      "prompt": "About how many tornadoes touch down in the United States each year?",
+      "title": "US tornadoes",
+      "type": "number",
+      "unit": "tornadoes"
+    },
+    {
+      "answer": 7,
+      "explanation": "A commonly cited estimate is 7 hurricanes in an average Atlantic season (1991–2020 average).",
+      "id": "20270415-q3",
+      "prompt": "About how many hurricanes form in the Atlantic Ocean in an average year?",
+      "title": "Atlantic hurricanes",
+      "type": "number",
+      "unit": "hurricanes"
+    },
+    {
+      "answer": 231,
+      "explanation": "The standard reference figure is 231 miles per hour, measured on April 12, 1934 — the fastest wind ever recorded at a staffed weather station.",
+      "id": "20270415-q4",
+      "prompt": "About how many miles per hour was the fastest wind ever recorded at Mount Washington, New Hampshire?",
+      "title": "Mount Washington's record wind",
+      "type": "number",
+      "unit": "miles per hour"
+    },
+    {
+      "answer": {
+        "lat": 44.2705,
+        "lng": -71.3033
+      },
+      "explanation": "Mount Washington is at about 44.271° N, 71.303° W.",
+      "id": "20270415-map",
+      "prompt": "Drop a pin near Mount Washington, New Hampshire.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-15": [
+    {
+      "answer": 1082,
+      "explanation": "The standard reference count is 1,082 days, from September 20, 1519 to September 6, 1522.",
+      "id": "20270416-q1",
+      "prompt": "About how many days did Magellan's circumnavigation of the world take?",
+      "title": "Magellan's circumnavigation",
+      "type": "number",
+      "unit": "days"
+    },
+    {
+      "answer": 1051,
+      "explanation": "A commonly cited estimate is about 1,051 days (the exact start date in 1577 is debated).",
+      "id": "20270416-q2",
+      "prompt": "About how many days did Francis Drake's circumnavigation of the world take?",
+      "title": "Drake's circumnavigation",
+      "type": "number",
+      "unit": "days"
+    },
+    {
+      "answer": 18,
+      "explanation": "The standard reference count is 18 survivors, out of about 270 men who set out.",
+      "id": "20270416-q3",
+      "prompt": "How many men survived Magellan's circumnavigation of the world?",
+      "title": "Magellan's survivors",
+      "type": "number",
+      "unit": "men"
+    },
+    {
+      "answer": 5,
+      "explanation": "The standard reference count is 5 ships; only the Golden Hind returned.",
+      "id": "20270416-q4",
+      "prompt": "How many ships did Francis Drake set out with on his circumnavigation of the world?",
+      "title": "Drake's ships",
+      "type": "number",
+      "unit": "ships"
+    },
+    {
+      "answer": {
+        "lat": -55.9809,
+        "lng": -67.2926
+      },
+      "explanation": "Cape Horn is at about 55.981° S, 67.293° W.",
+      "id": "20270416-map",
+      "prompt": "Drop a pin near Cape Horn, Chile.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-16": [
+    {
+      "answer": 108,
+      "explanation": "A commonly cited estimate is about 108 feet (70 cubits, about 33 metres).",
+      "id": "20270417-q1",
+      "prompt": "About how many feet tall was the Colossus of Rhodes, one of the Seven Wonders of the Ancient World?",
+      "title": "The Colossus of Rhodes",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 330,
+      "explanation": "A commonly cited estimate is at least 330 feet (100 metres) tall.",
+      "id": "20270417-q2",
+      "prompt": "About how many feet tall was the Lighthouse of Alexandria, one of the Seven Wonders of the Ancient World?",
+      "title": "The Lighthouse of Alexandria",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 127,
+      "explanation": "A commonly cited estimate is 127 columns (Pliny the Elder's count; some sources say over 125).",
+      "id": "20270417-q3",
+      "prompt": "About how many columns did the Temple of Artemis at Ephesus have?",
+      "title": "The Temple of Artemis",
+      "type": "number",
+      "unit": "columns"
+    },
+    {
+      "answer": 56,
+      "explanation": "A commonly cited estimate is 56 years (the statue stood from about 280 BC until an earthquake toppled it in 226 BC; some counts give 54 years).",
+      "id": "20270417-q4",
+      "prompt": "About how many years did the Colossus of Rhodes stand before an earthquake toppled it?",
+      "title": "How long the Colossus stood",
+      "type": "number",
+      "unit": "years"
+    },
+    {
+      "answer": {
+        "lat": 37.9497,
+        "lng": 27.3639
+      },
+      "explanation": "The Temple of Artemis is at about 37.950° N, 27.364° E.",
+      "id": "20270417-map",
+      "prompt": "Drop a pin near the Temple of Artemis, Ephesus, Turkey.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-17": [
+    {
+      "answer": 400000,
+      "explanation": "A commonly cited estimate is more than 400,000 described species, about a quarter of all known animal species.",
+      "id": "20270418-q1",
+      "prompt": "About how many species of beetle have been described by scientists?",
+      "title": "Beetle species",
+      "type": "number",
+      "unit": "species"
+    },
+    {
+      "answer": 35,
+      "explanation": "A commonly cited estimate is about 35 miles per hour (Guinness lists a short burst of 36 mph).",
+      "id": "20270418-q2",
+      "prompt": "About how fast, in miles per hour, can a dragonfly fly?",
+      "title": "Dragonfly speed",
+      "type": "number",
+      "unit": "miles per hour"
+    },
+    {
+      "answer": 30,
+      "explanation": "A commonly cited estimate is up to 30 feet tall (some unconfirmed reports go higher).",
+      "id": "20270418-q3",
+      "prompt": "About how many feet tall can a termite mound grow?",
+      "title": "Termite mounds",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 200,
+      "explanation": "A commonly cited estimate is about 200 times its own body length.",
+      "id": "20270418-q4",
+      "prompt": "About how many times its own body length can a flea jump?",
+      "title": "Flea jumping",
+      "type": "number",
+      "unit": "times its body length"
+    },
+    {
+      "answer": {
+        "lat": 19.6064,
+        "lng": -100.2417
+      },
+      "explanation": "The Monarch Butterfly Biosphere Reserve is at about 19.606° N, 100.242° W.",
+      "id": "20270418-map",
+      "prompt": "Drop a pin near the Monarch Butterfly Biosphere Reserve, Mexico.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-18": [
+    {
+      "answer": 436,
+      "explanation": "The standard reference figure is 436 feet, the tallest lighthouse in the world.",
+      "id": "20270419-q1",
+      "prompt": "About how many feet tall is Jeddah Light, the tallest lighthouse in the world?",
+      "title": "Jeddah Light",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 180,
+      "explanation": "A commonly cited estimate is about 180 feet (55 metres); Guinness and Britannica give 185 feet (57 metres).",
+      "id": "20270419-q2",
+      "prompt": "About how many feet tall is the Tower of Hercules, the oldest working lighthouse in the world?",
+      "title": "Tower of Hercules height",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 700,
+      "explanation": "A commonly cited estimate is around 700 lighthouses still standing in the United States.",
+      "id": "20270419-q3",
+      "prompt": "About how many lighthouses are still standing in the United States?",
+      "title": "US lighthouses",
+      "type": "number",
+      "unit": "lighthouses"
+    },
+    {
+      "answer": 1900,
+      "explanation": "A commonly cited estimate is about 1,900 years old (built around the turn of the 1st and 2nd centuries AD).",
+      "id": "20270419-q4",
+      "prompt": "About how many years old is the Tower of Hercules in A Coruña, Spain?",
+      "title": "Tower of Hercules age",
+      "type": "number",
+      "unit": "years"
+    },
+    {
+      "answer": {
+        "lat": 43.3858,
+        "lng": -8.4064
+      },
+      "explanation": "The Tower of Hercules is at about 43.386° N, 8.406° W.",
+      "id": "20270419-map",
+      "prompt": "Drop a pin near the Tower of Hercules, A Coruña, Spain.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-19": [
+    {
+      "answer": 360,
+      "explanation": "A commonly cited estimate is 360 breeds recognized by the Fédération Cynologique Internationale (FCI) — though the FCI's own page now lists 356.",
+      "id": "20270420-q1",
+      "prompt": "About how many dog breeds are recognized by the Fédération Cynologique Internationale (FCI), the largest dog registry in the world?",
+      "title": "FCI dog breeds",
+      "type": "number",
+      "unit": "breeds"
+    },
+    {
+      "answer": 73,
+      "explanation": "A commonly cited estimate is 73 breeds (sources give 71 to 75).",
+      "id": "20270420-q2",
+      "prompt": "About how many cat breeds are recognized by The International Cat Association (TICA)?",
+      "title": "TICA cat breeds",
+      "type": "number",
+      "unit": "breeds"
+    },
+    {
+      "answer": 63,
+      "explanation": "A commonly cited estimate is 63 days, on average (the normal range is about 57 to 65 days).",
+      "id": "20270420-q3",
+      "prompt": "About how many days is a dog pregnant, on average?",
+      "title": "Dog pregnancy",
+      "type": "number",
+      "unit": "days"
+    },
+    {
+      "answer": 29,
+      "explanation": "The standard reference figure is 29 years (Bluey, an Australian cattle dog, lived from 1910 to 1939).",
+      "id": "20270420-q4",
+      "prompt": "How many years did Bluey, the oldest dog on record, live?",
+      "title": "The oldest dog on record",
+      "type": "number",
+      "unit": "years"
+    },
+    {
+      "answer": {
+        "lat": 35.6591,
+        "lng": 139.7006
+      },
+      "explanation": "The Hachikō statue is at about 35.659° N, 139.701° E.",
+      "id": "20270420-map",
+      "prompt": "Drop a pin near the Hachikō statue, Shibuya, Tokyo.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
   ]
 }
