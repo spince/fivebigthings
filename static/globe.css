@@ -4,6 +4,8 @@
 .globe-prompt{position:absolute;z-index:2;top:12px;left:12px;padding:8px 11px;display:flex;align-items:center;gap:8px;border:1px solid #ffffff1a;border-radius:20px;background:#091319c9;backdrop-filter:blur(8px);color:#d9e2db;font-size:10px;pointer-events:none}
 .globe-live-dot{height:6px;width:6px;flex:0 0 6px;border-radius:50%;background:#caeb8b;box-shadow:0 0 0 3px #caeb8b26}
 .globe-credit{position:absolute;z-index:2;right:11px;bottom:8px;color:#a9b7b2;font-size:9px;text-shadow:0 1px 3px #000;pointer-events:auto}
+.map-variant-note{position:absolute;z-index:3;top:48px;left:50%;transform:translateX(-50%);padding:7px 14px;border:1px solid #caeb8b66;border-radius:20px;background:#091319e8;backdrop-filter:blur(8px);color:#f2f7f0;font-size:12.5px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 10px #0007}
+.map-variant-note b{color:#caeb8b;font-weight:700}
 .globe-credit a{color:#dce7dd;text-decoration:underline;text-underline-offset:2px}
 .flat-map{position:absolute;inset:0;overflow:hidden;cursor:crosshair;background:#10212a}
 .flat-surface{position:absolute;background-repeat:repeat-x;background-color:#10212a;user-select:none}
@@ -17,4 +19,4 @@
 .coordinate-fields label{display:grid;gap:5px;text-align:left;flex:1;color:#bbc8c2;font:10px var(--mono)}
 .coordinate-fields input{width:100%;border:1px solid #ffffff30;border-radius:7px;background:#0b171d;color:white;padding:10px;font:14px var(--sans)}
 .coordinate-entry .button{padding:10px 14px}
-@media(max-width:620px){.globe-shell{height:270px}.globe-prompt{top:9px;left:9px;padding:7px 9px;font-size:9px}.globe-credit{font-size:8px}}
+@media(max-width:620px){.globe-shell{height:270px}.globe-prompt{top:9px;left:9px;padding:7px 9px;font-size:9px}.globe-credit{font-size:8px}.map-variant-note{top:44px;bottom:auto;left:50%;transform:translateX(-50%);font-size:11px;padding:6px 11px;white-space:normal;max-width:calc(100% - 18px);text-align:center;line-height:1.35}}
