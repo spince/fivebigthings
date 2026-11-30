@@ -2071,11 +2071,11 @@
     {
       "id": "20261203-q3",
       "type": "number",
-      "title": "Torii gates line the main path at Fushimi Inari Taisha",
-      "prompt": "About how many torii gates line the main path at Fushimi Inari Taisha?",
+      "title": "Torii gates are at Fushimi Inari Taisha in total",
+      "prompt": "About how many torii gates are there at Fushimi Inari Taisha in total?",
       "unit": "gates",
       "answer": 10000,
-      "explanation": "A commonly cited estimate is about 10,000 gates."
+      "explanation": "About 10,000 torii gates stand across the whole Fushimi Inari mountain; the famous Senbon Torii rows on the main path are only about 800 of them."
     },
     {
       "id": "20261203-q4",
@@ -2103,11 +2103,11 @@
     {
       "id": "20261204-q1",
       "type": "number",
-      "title": "Colors are on a traditional Olympic flag",
-      "prompt": "How many colors are on a traditional Olympic flag?",
+      "title": "Colors are on a traditional Olympic flag, counting the white background",
+      "prompt": "How many colors are on a traditional Olympic flag, counting the white background?",
       "unit": "colors",
       "answer": 6,
-      "explanation": "The standard reference count is 6 colors."
+      "explanation": "Six: the five ring colors (blue, yellow, black, green, and red) on a white background."
     },
     {
       "id": "20261204-q2",
@@ -2171,11 +2171,11 @@
     {
       "id": "20261205-q3",
       "type": "number",
-      "title": "Rooms are in Beijing’s Forbidden City",
-      "prompt": "About how many rooms are in Beijing’s Forbidden City?",
-      "unit": "rooms",
+      "title": "Buildings survive in Beijing’s Forbidden City",
+      "prompt": "How many buildings survive in Beijing’s Forbidden City?",
+      "unit": "buildings",
       "answer": 980,
-      "explanation": "A commonly cited estimate is about 980 rooms."
+      "explanation": "About 980 buildings survive in the Forbidden City; its rooms and bays number in the thousands, often counted as 8,886."
     },
     {
       "id": "20261205-q4",
@@ -2583,8 +2583,8 @@
       "title": "Kilometers long is the Andes mountain range",
       "prompt": "About how many kilometers long is the Andes mountain range?",
       "unit": "kilometers",
-      "answer": 7000,
-      "explanation": "A commonly cited estimate is about 7,000 kilometers."
+      "answer": 8900,
+      "explanation": "Wikipedia puts the Andes at about 8,900 kilometers, making it the longest continental mountain range in the world."
     },
     {
       "id": "20261213-map",
@@ -2603,20 +2603,20 @@
     {
       "id": "20261214-q1",
       "type": "number",
-      "title": "Main avenues meet at the Teotihuacan Pyramid of the Sun",
-      "prompt": "How many main avenues meet at the Teotihuacan Pyramid of the Sun?",
-      "unit": "avenue",
-      "answer": 1,
-      "explanation": "The standard reference count is 1 avenue."
+      "title": "Meters wide is the base of the Pyramid of the Sun",
+      "prompt": "About how many meters wide is the base of the Pyramid of the Sun at Teotihuacan?",
+      "unit": "meters",
+      "answer": 223,
+      "explanation": "Each side of the Pyramid of the Sun's base measures about 223 meters — a footprint nearly as wide as the Great Pyramid of Giza's."
     },
     {
       "id": "20261214-q2",
       "type": "number",
-      "title": "Sides does a regular square-based pyramid have",
-      "prompt": "How many sides does a regular square-based pyramid have?",
+      "title": "Faces does a square-based pyramid have",
+      "prompt": "How many faces does a square-based pyramid have?",
       "unit": "faces",
       "answer": 5,
-      "explanation": "The standard reference count is 5 faces."
+      "explanation": "A square-based pyramid has five faces: four triangles and one square base."
     },
     {
       "id": "20261214-q3",
