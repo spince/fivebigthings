@@ -169,7 +169,7 @@ test('defaultChoices clamps percent fillers and still finds four (99%)', () => {
 });
 
 test('every scheduled number question gets four good cards, as played (imperialized)', () => {
-  const calendar = JSON.parse(fs.readFileSync(new URL('../../static/question-calendar.json', import.meta.url), 'utf8'));
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
   let checked = 0;
   for (const [day, questions] of Object.entries(calendar)) {
     questions.map(imperializeQuestion).forEach((q, i) => {
@@ -182,7 +182,7 @@ test('every scheduled number question gets four good cards, as played (imperiali
 });
 
 test('every junior number question gets four good cards', () => {
-  const junior = JSON.parse(fs.readFileSync(new URL('../../static/junior-questions.json', import.meta.url), 'utf8'));
+  const junior = JSON.parse(fs.readFileSync(new URL('../../data/junior-questions.json', import.meta.url), 'utf8'));
   for (const set of ['daily', 'practice']) {
     junior[set].forEach((q, i) => { if (q.type !== 'map') assertGoodChoices(q, `junior ${set} #${i + 1} ${q.id}`); });
   }
