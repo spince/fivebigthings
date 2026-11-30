@@ -171,4 +171,3 @@ def test_question_data_is_not_publicly_downloadable():
         assert client.get(path).status_code == 404, path
     for key in app_module.ASSETS:
         assert not key.endswith(("question-calendar.json", "junior-questions.json")), key
->>>>>>> 7d446be (Move question data out of public static/)
