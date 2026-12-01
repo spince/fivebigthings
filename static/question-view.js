@@ -37,8 +37,16 @@ function mountChoices(root, choices, { onPick, initialValue = null, readOnly = f
 function mountInput(root, q, { autofocus = true, units = true, initialValue = null, initialUnit = null, readOnly = false } = {}) {
   const active = units ? lengthUnit(q.unit) : null;
   const picker = active ? `<div class="unit-picker" role="group" aria-label="Answer in your unit">${Object.keys(LENGTH_UNITS).map((u) => `<button type="button" class="unit-chip${u === active ? ' active' : ''}" data-unit="${u}">${u}</button>`).join('')}</div>` : '';
-  root.innerHTML = `<label class="answer-input-wrap"><input id="answer-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Your best guess" aria-label="Your best guess"><span class="input-unit" id="input-unit">${q.unit}</span></label>${picker}`;
-  const input = root.querySelector('#answer-input');
+  // The input's id/name are unique to this question on purpose:
+  // iOS Safari keeps per-page form state keyed by an input's id/name
+  // and restores it into a later input with the same key — with one
+  // shared "answer-input" id, the previous question's guess reappeared
+  // in the next question's box (MB-097). A fresh key per question has
+  // nothing to restore; the explicit clear covers synchronous cases.
+  const inputKey = `answer-input-${q.id || 'practice'}`;
+  root.innerHTML = `<label class="answer-input-wrap"><input class="answer-input" id="${inputKey}" name="${inputKey}" type="text" inputmode="decimal" autocomplete="off" placeholder="Your best guess" aria-label="Your best guess"><span class="input-unit" id="input-unit">${q.unit}</span></label>${picker}`;
+  const input = root.querySelector('.answer-input');
+  if (initialValue === null || initialValue === undefined) input.value = '';
   let unitChoice = active;
   input.addEventListener('input', () => { const v = formatGuess(input.value); if (v !== input.value) input.value = v; });
   root.querySelectorAll('.unit-chip').forEach((chip) => chip.addEventListener('click', () => {
