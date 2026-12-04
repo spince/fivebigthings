@@ -178,6 +178,12 @@ def test_map_variant_note_is_cornered_and_dismissible():
     assert "pointer-events:none" in note_rule, "variant note would intercept pin taps"
     close_rule = re.search(r"\.map-variant-close\{([^}]*)\}", css).group(1)
     assert "pointer-events:auto" in close_rule, "dismiss button cannot be tapped"
+    # On narrow phones the note wraps to nearly full width; it must sit
+    # on its own row above the NASA credit (bottom:8px), not cover it.
+    mobile = css[css.index("@media"):]
+    mobile_note = re.search(r"\.map-variant-note\{([^}]*)\}", mobile).group(1)
+    bottom = int(re.search(r"bottom:(\d+)px", mobile_note).group(1))
+    assert bottom >= 24, "mobile variant note would cover the NASA credit"
 
 
 def test_question_data_is_not_publicly_downloadable():

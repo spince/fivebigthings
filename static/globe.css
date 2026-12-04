@@ -20,4 +20,4 @@
 .coordinate-fields label{display:grid;gap:5px;text-align:left;flex:1;color:#bbc8c2;font:10px var(--mono)}
 .coordinate-fields input{width:100%;border:1px solid #ffffff30;border-radius:7px;background:#0b171d;color:white;padding:10px;font:14px var(--sans)}
 .coordinate-entry .button{padding:10px 14px}
-@media(max-width:620px){.globe-shell{height:270px}.globe-prompt{top:9px;left:9px;padding:7px 9px;font-size:9px}.globe-credit{font-size:8px}.map-variant-note{bottom:9px;left:9px;font-size:11px;padding:6px 11px;white-space:normal;max-width:calc(100% - 18px);line-height:1.35}}
+@media(max-width:620px){.globe-shell{height:270px}.globe-prompt{top:9px;left:9px;padding:7px 9px;font-size:9px}.globe-credit{font-size:8px}.map-variant-note{bottom:27px;left:9px;font-size:11px;padding:6px 11px;white-space:normal;max-width:calc(100% - 18px);line-height:1.35}}
