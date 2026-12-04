@@ -179,7 +179,23 @@ function imperializeQuestion(q) {
     to = from === 'centimeters' ? 'inches' : (meters / per.feet >= 50000 ? 'miles' : 'feet');
   }
   if (!per) return q;
-  const answer = roundSig(Number(q.answer) * per[from] / per[to]);
+  let answer = roundSig(Number(q.answer) * per[from] / per[to]);
+  // Small areas step down a unit (Copilot review, PR #55):
+  // scoreNumberGuess floors its error denominator at max(answer, 1),
+  // so an answer that lands below 1 in the target unit scores more
+  // generously than the same answer as authored — Uxmal's 2 square
+  // kilometers became 0.77 square miles and a zero guess earned 20
+  // base instead of 12. Walk down square miles -> acres -> square
+  // feet until the answer is at least 1 (2 km2 asks as 494 acres),
+  // the area analogue of length's feet-vs-miles scale choice.
+  if (per === SQUARE_METERS_PER && answer < 1) {
+    const ladder = ['square miles', 'acres', 'square feet'];
+    let i = ladder.indexOf(to);
+    while (answer < 1 && i < ladder.length - 1) {
+      i += 1; to = ladder[i];
+      answer = roundSig(Number(q.answer) * per[from] / per[to]);
+    }
+  }
   // Swap the unit word in the title and prompt, keeping its case
   // ("Kilometers wide is Saturn" -> "Miles wide is Saturn").
   const swapUnit = (text) => text ? text.replace(new RegExp(`\\b${from}\\b`, 'gi'), (w) => w[0] === w[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to) : text;

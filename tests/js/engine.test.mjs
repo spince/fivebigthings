@@ -167,6 +167,38 @@ test('a guess typed in metric area scores like the same guess in imperial', () =
   assert.equal(scoreNumberGuess(q.answer, halfOff).base, scoreNumberGuess(q.answer, q.answer / 2).base);
 });
 
+test('imperializeQuestion never lets an answer drop below 1 (Uxmal scoring parity)', () => {
+  // Copilot review, PR #55: scoreNumberGuess floors its denominator
+  // at max(answer, 1), so 2 km2 -> 0.77 sq mi paid a zero guess 20
+  // base instead of the authored 12. Small areas step down a unit.
+  const uxmal = imperializeQuestion({ type: 'number', answer: 2, unit: 'square kilometers', prompt: 'About how many square kilometers does the Uxmal archaeological zone cover?', explanation: 'The zone covers about 2 square kilometers.' });
+  assert.equal(uxmal.unit, 'acres');
+  assert.ok(Math.abs(uxmal.answer - 494.21) / 494.21 < 0.001, `answer ${uxmal.answer}`);
+  assert.ok(uxmal.prompt.includes('acres') && !uxmal.prompt.includes('kilometers'));
+  assert.equal(scoreNumberGuess(uxmal.answer, 0).base, scoreNumberGuess(2, 0).base);
+  // the real bank entry behaves the same way
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  const raw = calendar['2026-12-15'].find((q) => q.id === '20261216-q4');
+  const played = imperializeQuestion(raw);
+  assert.equal(played.unit, 'acres');
+  assert.equal(scoreNumberGuess(played.answer, 0).base, scoreNumberGuess(raw.answer, 0).base);
+});
+
+test('every scheduled area question keeps its zero-guess score after imperializing', () => {
+  const { areaUnit } = require('../../static/units.js');
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  let checked = 0;
+  for (const [day, questions] of Object.entries(calendar)) {
+    for (const raw of questions) {
+      if (raw.type === 'map' || !areaUnit(raw.unit)) continue;
+      const played = imperializeQuestion(raw);
+      assert.equal(scoreNumberGuess(played.answer, 0).base, scoreNumberGuess(raw.answer, 0).base, `${day} ${raw.id}: zero-guess score changed by conversion`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 50, `only ${checked} area questions checked`);
+});
+
 test('every scheduled measurement question is asked in imperial with a working picker', () => {
   const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
   const IMPERIAL = new Set(['feet', 'miles', 'inches', 'square feet', 'square miles', 'acres']);
