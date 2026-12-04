@@ -29,14 +29,15 @@ function mountChoices(root, choices, { onPick, initialValue = null, readOnly = f
 }
 
 // ---------- typed guess ----------
-// The guess box with live comma formatting and, for length questions,
-// the unit picker (answer in feet/miles/kilometers — converted to the
+// The guess box with live comma formatting and, for measurement
+// questions, the unit picker (answer in feet/miles/kilometers or
+// square feet/square miles/square kilometers — converted to the
 // question's unit on read). read() returns {value, entered}: value is
 // in the question's unit ('' when blank, NaN when unparseable);
 // entered is {amount, unit} when a different unit was used, else null.
 function mountInput(root, q, { autofocus = true, units = true, initialValue = null, initialUnit = null, readOnly = false } = {}) {
-  const active = units ? lengthUnit(q.unit) : null;
-  const picker = active ? `<div class="unit-picker" role="group" aria-label="Answer in your unit">${Object.keys(LENGTH_UNITS).map((u) => `<button type="button" class="unit-chip${u === active ? ' active' : ''}" data-unit="${u}">${u}</button>`).join('')}</div>` : '';
+  const active = units ? measureUnit(q.unit) : null;
+  const picker = active ? `<div class="unit-picker" role="group" aria-label="Answer in your unit">${Object.keys(unitTableFor(q.unit)).map((u) => `<button type="button" class="unit-chip${u === active ? ' active' : ''}" data-unit="${u}">${u}</button>`).join('')}</div>` : '';
   // The input's id/name are unique to this question on purpose:
   // iOS Safari keeps per-page form state keyed by an input's id/name
   // and restores it into a later input with the same key — with one
@@ -66,9 +67,9 @@ function mountInput(root, q, { autofocus = true, units = true, initialValue = nu
     read() {
       let value = parseGuess(input.value);
       let entered = null;
-      if (typeof value === 'number' && unitChoice && lengthUnit(q.unit) && unitChoice !== lengthUnit(q.unit)) {
+      if (typeof value === 'number' && unitChoice && measureUnit(q.unit) && unitChoice !== measureUnit(q.unit)) {
         entered = { amount: value, unit: unitChoice };
-        value = convertLength(value, unitChoice, q.unit);
+        value = convertMeasure(value, unitChoice, q.unit);
       }
       return { value, entered };
     },

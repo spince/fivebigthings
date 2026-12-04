@@ -149,15 +149,19 @@ function createSession({ questions = [], score = scoreQuestion } = {}) {
   };
 }
 
-// Spencer's rule: length questions are ASKED in imperial units —
-// feet, miles, inches — the numbers people actually carry in their
-// heads (Everest is 29,032 feet, not 8,849 meters). The bank stays as
+// Spencer's rule: measurement questions are ASKED in imperial units —
+// feet, miles, inches for length; square miles, square feet, acres
+// for area — the numbers people actually carry in their heads
+// (Everest is 29,032 feet, not 8,849 meters). The bank stays as
 // authored; this converts at presentation time, and the unit picker
 // still lets a player switch to any unit they think in. Scoring is
 // relative-error, so converting changes nothing about fairness.
 // Kilometers become feet below 50,000 ft (heights and human-scale
 // distances are quoted in feet — Everest included) and miles above.
 const METERS_PER = { centimeters: 0.01, meters: 1, kilometers: 1000, inches: 0.0254, feet: 0.3048, miles: 1609.344 };
+// Area, in square meters per unit, with each metric unit's imperial ask.
+const SQUARE_METERS_PER = { 'square meters': 1, 'square kilometers': 1000000, hectares: 10000, 'square feet': 0.09290304, 'square miles': 2589988.110336, acres: 4046.8564224 };
+const AREA_IMPERIAL = { 'square kilometers': 'square miles', 'square meters': 'square feet', hectares: 'acres' };
 function roundSig(n, sig = 5) {
   if (n === 0) return 0;
   const p = Math.pow(10, sig - Math.ceil(Math.log10(Math.abs(n))));
@@ -166,10 +170,16 @@ function roundSig(n, sig = 5) {
 function imperializeQuestion(q) {
   if (!q || q.type === 'map') return q;
   const from = String(q.unit || '').trim().toLowerCase();
-  if (!(from in METERS_PER) || from === 'feet' || from === 'miles' || from === 'inches') return q;
-  const meters = Number(q.answer) * METERS_PER[from];
-  const to = from === 'centimeters' ? 'inches' : (meters / METERS_PER.feet >= 50000 ? 'miles' : 'feet');
-  const answer = roundSig(meters / METERS_PER[to]);
+  let per = null, to = null;
+  if (from in AREA_IMPERIAL) {
+    per = SQUARE_METERS_PER; to = AREA_IMPERIAL[from];
+  } else if (from in METERS_PER && from !== 'feet' && from !== 'miles' && from !== 'inches') {
+    per = METERS_PER;
+    const meters = Number(q.answer) * per[from];
+    to = from === 'centimeters' ? 'inches' : (meters / per.feet >= 50000 ? 'miles' : 'feet');
+  }
+  if (!per) return q;
+  const answer = roundSig(Number(q.answer) * per[from] / per[to]);
   // Swap the unit word in the title and prompt, keeping its case
   // ("Kilometers wide is Saturn" -> "Miles wide is Saturn").
   const swapUnit = (text) => text ? text.replace(new RegExp(`\\b${from}\\b`, 'gi'), (w) => w[0] === w[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to) : text;

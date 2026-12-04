@@ -134,6 +134,56 @@ test('imperializeQuestion asks in feet/miles/inches (Spencer rule)', () => {
   assert.equal(imperializeQuestion(pin), pin);
 });
 
+test('imperializeQuestion asks area in square miles/feet/acres (Spencer rule)', () => {
+  // The Dec 4, 2026 regression: this question shipped asked in square
+  // kilometers with no unit picker, because neither imperialize nor
+  // the picker knew area units at all.
+  const beijing = imperializeQuestion({ type: 'number', answer: 16410, unit: 'square kilometers', title: 'Square kilometers does Beijing cover', prompt: 'About how many square kilometers does Beijing cover?', explanation: 'A commonly cited estimate is about 16,410 square kilometers.' });
+  assert.equal(beijing.unit, 'square miles');
+  assert.ok(Math.abs(beijing.answer - 6336) / 6336 < 0.001, `answer ${beijing.answer}`);
+  assert.equal(beijing.title, 'Square miles does Beijing cover');
+  assert.ok(beijing.prompt.includes('square miles') && !beijing.prompt.includes('kilometers'));
+  assert.ok(beijing.explanation.includes('6,335.9 square miles'));
+  const hagia = imperializeQuestion({ type: 'number', answer: 7500, unit: 'square meters', prompt: 'About how many square meters?', explanation: '' });
+  assert.equal(hagia.unit, 'square feet');
+  assert.ok(Math.abs(hagia.answer - 80729) / 80729 < 0.001, `answer ${hagia.answer}`);
+  const himeji = imperializeQuestion({ type: 'number', answer: 23, unit: 'hectares', prompt: 'About how many hectares?', explanation: '' });
+  assert.equal(himeji.unit, 'acres');
+  assert.ok(Math.abs(himeji.answer - 56.834) / 56.834 < 0.001, `answer ${himeji.answer}`);
+  // already-imperial area passes through untouched
+  const pacific = { type: 'number', answer: 63800000, unit: 'square miles', prompt: 'How many square miles?', explanation: '' };
+  assert.equal(imperializeQuestion(pacific), pacific);
+});
+
+const { measureUnit, unitTableFor, convertMeasure } = require('../../static/units.js');
+
+test('a guess typed in metric area scores like the same guess in imperial', () => {
+  const q = imperializeQuestion({ type: 'number', answer: 16410, unit: 'square kilometers', prompt: 'About how many square kilometers?', explanation: '' });
+  // The player picks "square kilometers" in the picker and types the
+  // metric figure; mountInput converts it to the question's unit.
+  const converted = convertMeasure(16410, 'square kilometers', q.unit);
+  assert.equal(scoreNumberGuess(q.answer, converted).base, 100);
+  const halfOff = convertMeasure(8210, 'square kilometers', q.unit);
+  assert.equal(scoreNumberGuess(q.answer, halfOff).base, scoreNumberGuess(q.answer, q.answer / 2).base);
+});
+
+test('every scheduled measurement question is asked in imperial with a working picker', () => {
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  const IMPERIAL = new Set(['feet', 'miles', 'inches', 'square feet', 'square miles', 'acres']);
+  let checked = 0;
+  for (const [day, questions] of Object.entries(calendar)) {
+    for (const raw of questions) {
+      if (raw.type === 'map' || !measureUnit(raw.unit)) continue;
+      const q = imperializeQuestion(raw);
+      assert.ok(IMPERIAL.has(q.unit), `${day} ${raw.id}: asked in "${q.unit}", not imperial`);
+      const table = unitTableFor(q.unit);
+      assert.ok(table && Object.keys(table).length >= 2, `${day} ${raw.id}: no unit picker for "${q.unit}"`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 100, `only ${checked} measurement questions checked`);
+});
+
 // MB-006: the exact answer is always a card; fillers are distinct, non-negative,
 // and rounded to the answer's own precision.
 const fs = require('node:fs');
