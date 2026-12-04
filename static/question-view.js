@@ -126,10 +126,19 @@ function mountMap(root, {
     <div class="globe-canvas" data-role="canvas" aria-label="Interactive Earth globe"></div>
     <div class="flat-map hidden" data-role="flat" role="img" aria-label="World map. Click to place your pin"><div class="flat-surface" data-role="surface"><span class="flat-pin guess-pin hidden"></span><span class="flat-pin target-pin hidden"></span></div></div>
     ${coordinates ? `<div class="coordinate-entry hidden" data-role="coords"><span class="coordinate-title">Map unavailable on this device</span><span class="coordinate-copy">Enter the coordinates of your best guess.</span><div class="coordinate-fields"><label>Latitude<input data-role="lat" type="number" min="-90" max="90" step="any" placeholder="0°"></label><label>Longitude<input data-role="lng" type="number" min="-180" max="180" step="any" placeholder="0°"></label></div><button data-role="coord-submit" class="button button-primary" type="button">Place pin ↗</button></div>` : ''}
-    ${variantLabel ? `<div class="map-variant-note" data-role="variant-note">Today's map: <b>${variantLabel}</b>${flatVariant && flatVariant.southUp ? ' · south at the top' : ''}</div>` : ''}
+    ${variantLabel ? `<div class="map-variant-note" data-role="variant-note"><span>Today's map: <b>${variantLabel}</b>${flatVariant && flatVariant.southUp ? ' · south at the top' : ''}</span><button type="button" class="map-variant-close" data-role="variant-close" aria-label="Dismiss the map note">×</button></div>` : ''}
     ${chrome ? `<div class="globe-prompt"><span class="globe-live-dot"></span><span data-role="instruction">${caption}</span></div><div class="globe-credit">Earth imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noreferrer">NASA Blue Marble</a></div>` : ''}
   </div>`;
   const canvasEl = root.querySelector('[data-role="canvas"]');
+  // The variant note sits in a corner and is dismissible: it must
+  // never sit on the map the player is aiming at (on the
+  // Pacific-centred map the old centered pill covered Asia, right
+  // where pins land). The note itself stays pointer-events:none;
+  // only the close button takes taps.
+  const variantNoteEl = root.querySelector('[data-role="variant-note"]');
+  if (variantNoteEl) {
+    variantNoteEl.querySelector('[data-role="variant-close"]').addEventListener('click', () => variantNoteEl.remove());
+  }
   const flatEl = root.querySelector('[data-role="flat"]');
   const surfaceEl = root.querySelector('[data-role="surface"]');
   const coordsEl = root.querySelector('[data-role="coords"]');

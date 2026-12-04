@@ -164,6 +164,22 @@ def test_question_calendar_is_complete():
     assert len(set(prompts)) == 900, "duplicate questions in the calendar"
 
 
+def test_map_variant_note_is_cornered_and_dismissible():
+    # The variant pill (PR #53) shipped centered over the flat map —
+    # on the Pacific-centred map it sat on Asia, where pins land —
+    # with no way to move it. Contract: the note lives in a corner,
+    # never intercepts taps itself, and carries a wired dismiss button.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert 'data-role="variant-close"' in view, "variant note has no dismiss button"
+    assert "variantNoteEl.remove()" in view, "dismiss button is not wired to remove the note"
+    css = (ROOT / "static" / "globe.css").read_text()
+    note_rule = re.search(r"\.map-variant-note\{([^}]*)\}", css).group(1)
+    assert "left:50%" not in note_rule and "translateX(-50%)" not in note_rule, "variant note is centered over the map again"
+    assert "pointer-events:none" in note_rule, "variant note would intercept pin taps"
+    close_rule = re.search(r"\.map-variant-close\{([^}]*)\}", css).group(1)
+    assert "pointer-events:auto" in close_rule, "dismiss button cannot be tapped"
+
+
 def test_question_data_is_not_publicly_downloadable():
     # The calendar holds every future round with its answers; serving it
     # would let anyone skip the /api/daily date window and read ahead.
