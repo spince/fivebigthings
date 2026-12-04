@@ -144,6 +144,7 @@ function mountMap(root, {
   const coordsEl = root.querySelector('[data-role="coords"]');
   const instructionEl = root.querySelector('[data-role="instruction"]');
   let globe = null, observer = null, flatObserver = null, pin = null, locked = readOnly, tier = 'globe';
+  let globeReady = false, readyTimer = null, viewDestroyed = false;
 
   const setInstruction = (t) => { if (instructionEl) instructionEl.textContent = t; };
 
@@ -238,7 +239,8 @@ function mountMap(root, {
         .showAtmosphere(true).atmosphereColor('#a8c8d8').atmosphereAltitude(0.16)
         // no .rendererConfig() — removed in globe.gl 2.46.x; calling it
         // throws and used to force the flat fallback everywhere (MB-067)
-        .enablePointerInteraction(interactive);
+        .enablePointerInteraction(interactive)
+        .onGlobeReady(() => { globeReady = true; if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; } });
       if (interactive) globe.onGlobeClick(({ lat, lng }) => { if (!locked) setPin({ lat, lng }); });
       globe.pointAltitude('altitude').pointRadius('radius').pointColor('color').pointsMerge(false).pointsData([]);
       globe.ringLat('lat').ringLng('lng').ringColor(() => (t) => `rgba(202,235,139,${1 - t})`).ringMaxRadius(3).ringPropagationSpeed(2).ringRepeatPeriod(1100).ringsData([]);
@@ -258,6 +260,20 @@ function mountMap(root, {
       observer.observe(canvasEl);
       window.requestAnimationFrame(() => { if (globe && canvasEl.isConnected) globe.width(canvasEl.clientWidth).height(canvasEl.clientHeight); });
       setInstruction(caption);
+      // globe.gl keeps its scene invisible until the globe layer
+      // reports ready (its texture loaded and applied). If that
+      // signal never arrives — a stalled texture load inside the
+      // WebGL path, a context that never paints — nothing throws,
+      // so the synchronous fallbacks above never fire and the player
+      // is left with an empty dark shell (the Dec 4, 2026 trainer
+      // report: hint pill and credit, no globe). Stand watch: if the
+      // globe hasn't become ready shortly after creation, drop to
+      // the flat tier, which draws the same texture as a CSS
+      // background and answers every step the globe tier does.
+      readyTimer = setTimeout(() => {
+        readyTimer = null;
+        if (!globeReady && !viewDestroyed && tier === 'globe' && canvasEl.isConnected) enableFlat();
+      }, 6000);
     } catch (error) { globe = null; enableFlat(); }
   }
 
@@ -314,6 +330,6 @@ function mountMap(root, {
         positionFlatPin('.target-pin', answer);
       }
     },
-    destroy() { if (observer) observer.disconnect(); if (flatObserver) flatObserver.disconnect(); },
+    destroy() { viewDestroyed = true; if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; } if (observer) observer.disconnect(); if (flatObserver) flatObserver.disconnect(); },
   };
 }
