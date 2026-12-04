@@ -186,6 +186,20 @@ def test_map_variant_note_is_cornered_and_dismissible():
     assert bottom >= 24, "mobile variant note would cover the NASA credit"
 
 
+def test_globe_mount_falls_back_when_the_globe_never_becomes_ready():
+    # globe.gl keeps its scene invisible until the globe layer reports
+    # ready (texture loaded). When that signal never arrives, nothing
+    # throws, so the mount's synchronous fallbacks (no WebGL, no Globe
+    # global, zero-size canvas) never fire and the player gets an
+    # empty dark shell — the Dec 4, 2026 trainer report. Contract:
+    # mountMap hooks the readiness signal and stands a timed watch
+    # that drops to the flat tier if readiness never comes.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert ".onGlobeReady(" in view, "globe readiness is not hooked"
+    assert "if (!globeReady" in view and "enableFlat()" in view, "no readiness watchdog falls back to flat"
+    assert "clearTimeout(readyTimer)" in view, "readiness watch is not stood down on ready/destroy"
+
+
 def test_question_data_is_not_publicly_downloadable():
     # The calendar holds every future round with its answers; serving it
     # would let anyone skip the /api/daily date window and read ahead.
