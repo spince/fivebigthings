@@ -134,6 +134,88 @@ test('imperializeQuestion asks in feet/miles/inches (Spencer rule)', () => {
   assert.equal(imperializeQuestion(pin), pin);
 });
 
+test('imperializeQuestion asks area in square miles/feet/acres (Spencer rule)', () => {
+  // The Dec 4, 2026 regression: this question shipped asked in square
+  // kilometers with no unit picker, because neither imperialize nor
+  // the picker knew area units at all.
+  const beijing = imperializeQuestion({ type: 'number', answer: 16410, unit: 'square kilometers', title: 'Square kilometers does Beijing cover', prompt: 'About how many square kilometers does Beijing cover?', explanation: 'A commonly cited estimate is about 16,410 square kilometers.' });
+  assert.equal(beijing.unit, 'square miles');
+  assert.ok(Math.abs(beijing.answer - 6336) / 6336 < 0.001, `answer ${beijing.answer}`);
+  assert.equal(beijing.title, 'Square miles does Beijing cover');
+  assert.ok(beijing.prompt.includes('square miles') && !beijing.prompt.includes('kilometers'));
+  assert.ok(beijing.explanation.includes('6,335.9 square miles'));
+  const hagia = imperializeQuestion({ type: 'number', answer: 7500, unit: 'square meters', prompt: 'About how many square meters?', explanation: '' });
+  assert.equal(hagia.unit, 'square feet');
+  assert.ok(Math.abs(hagia.answer - 80729) / 80729 < 0.001, `answer ${hagia.answer}`);
+  const himeji = imperializeQuestion({ type: 'number', answer: 23, unit: 'hectares', prompt: 'About how many hectares?', explanation: '' });
+  assert.equal(himeji.unit, 'acres');
+  assert.ok(Math.abs(himeji.answer - 56.834) / 56.834 < 0.001, `answer ${himeji.answer}`);
+  // already-imperial area passes through untouched
+  const pacific = { type: 'number', answer: 63800000, unit: 'square miles', prompt: 'How many square miles?', explanation: '' };
+  assert.equal(imperializeQuestion(pacific), pacific);
+});
+
+const { measureUnit, unitTableFor, convertMeasure } = require('../../static/units.js');
+
+test('a guess typed in metric area scores like the same guess in imperial', () => {
+  const q = imperializeQuestion({ type: 'number', answer: 16410, unit: 'square kilometers', prompt: 'About how many square kilometers?', explanation: '' });
+  // The player picks "square kilometers" in the picker and types the
+  // metric figure; mountInput converts it to the question's unit.
+  const converted = convertMeasure(16410, 'square kilometers', q.unit);
+  assert.equal(scoreNumberGuess(q.answer, converted).base, 100);
+  const halfOff = convertMeasure(8210, 'square kilometers', q.unit);
+  assert.equal(scoreNumberGuess(q.answer, halfOff).base, scoreNumberGuess(q.answer, q.answer / 2).base);
+});
+
+test('imperializeQuestion never lets an answer drop below 1 (Uxmal scoring parity)', () => {
+  // Copilot review, PR #55: scoreNumberGuess floors its denominator
+  // at max(answer, 1), so 2 km2 -> 0.77 sq mi paid a zero guess 20
+  // base instead of the authored 12. Small areas step down a unit.
+  const uxmal = imperializeQuestion({ type: 'number', answer: 2, unit: 'square kilometers', prompt: 'About how many square kilometers does the Uxmal archaeological zone cover?', explanation: 'The zone covers about 2 square kilometers.' });
+  assert.equal(uxmal.unit, 'acres');
+  assert.ok(Math.abs(uxmal.answer - 494.21) / 494.21 < 0.001, `answer ${uxmal.answer}`);
+  assert.ok(uxmal.prompt.includes('acres') && !uxmal.prompt.includes('kilometers'));
+  assert.equal(scoreNumberGuess(uxmal.answer, 0).base, scoreNumberGuess(2, 0).base);
+  // the real bank entry behaves the same way
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  const raw = calendar['2026-12-15'].find((q) => q.id === '20261216-q4');
+  const played = imperializeQuestion(raw);
+  assert.equal(played.unit, 'acres');
+  assert.equal(scoreNumberGuess(played.answer, 0).base, scoreNumberGuess(raw.answer, 0).base);
+});
+
+test('every scheduled area question keeps its zero-guess score after imperializing', () => {
+  const { areaUnit } = require('../../static/units.js');
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  let checked = 0;
+  for (const [day, questions] of Object.entries(calendar)) {
+    for (const raw of questions) {
+      if (raw.type === 'map' || !areaUnit(raw.unit)) continue;
+      const played = imperializeQuestion(raw);
+      assert.equal(scoreNumberGuess(played.answer, 0).base, scoreNumberGuess(raw.answer, 0).base, `${day} ${raw.id}: zero-guess score changed by conversion`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 50, `only ${checked} area questions checked`);
+});
+
+test('every scheduled measurement question is asked in imperial with a working picker', () => {
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  const IMPERIAL = new Set(['feet', 'miles', 'inches', 'square feet', 'square miles', 'acres']);
+  let checked = 0;
+  for (const [day, questions] of Object.entries(calendar)) {
+    for (const raw of questions) {
+      if (raw.type === 'map' || !measureUnit(raw.unit)) continue;
+      const q = imperializeQuestion(raw);
+      assert.ok(IMPERIAL.has(q.unit), `${day} ${raw.id}: asked in "${q.unit}", not imperial`);
+      const table = unitTableFor(q.unit);
+      assert.ok(table && Object.keys(table).length >= 2, `${day} ${raw.id}: no unit picker for "${q.unit}"`);
+      checked++;
+    }
+  }
+  assert.ok(checked > 100, `only ${checked} measurement questions checked`);
+});
+
 // MB-006: the exact answer is always a card; fillers are distinct, non-negative,
 // and rounded to the answer's own precision.
 const fs = require('node:fs');
