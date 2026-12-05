@@ -1,5 +1,6 @@
 """Tests for tools/calendar_check.py (MB-071), the question-calendar validator."""
 import copy
+import re
 import json
 import subprocess
 import sys
@@ -73,12 +74,41 @@ def test_catches_missing_fields():
     assert any("missing field" in e for e in _errors(cal))
 
 
-def test_choice_cards_match_engine_examples():
-    # The worked example in static/engine.js: 26.2 -> 13.1 / 21 / 34.1.
-    assert cc.number_choices(26.2) == [13.1, 21.0, 26.2, 34.1]
-    for answer in [1, 2, 7, 88, 0.5, 1e9]:
-        cards = cc.number_choices(answer)
-        assert len(cards) == 4 and answer in cards and len(set(cards)) == 4, answer
+def test_choice_cards_come_from_the_engine():
+    # Worked example in static/engine.js, plus the two cases Copilot flagged
+    # on PR #58 where a Python copy diverged from JavaScript number strings:
+    # JSON 1.0 is the integer 1 in JS, and 0.000001 keeps six decimals.
+    cases = {26.2: [13.1, 21, 26.2, 34.1], 1.0: [0, 1, 2, 3], 0.000001: [0, 0.000001, 0.000002, 0.000003]}
+    qs = [{"id": "x", "type": "number", "title": "t", "prompt": "p?", "unit": "things", "answer": a, "explanation": "e"} for a in cases]
+    for (answer, expected), res in zip(cases.items(), cc.run_engine(qs)):
+        assert sorted(res["choices"]) == expected, (answer, res["choices"])
+
+
+def test_invalid_string_fields_are_reported_not_crashed_on():
+    for field in ["explanation", "unit", "prompt", "title"]:
+        cal = copy.deepcopy(LIVE)
+        cal[_first_day(cal)][2][field] = None
+        errs = _errors(cal)
+        assert any("must be non-empty string" in e and field in e for e in errs), field
+
+
+def test_rejects_non_canonical_date_keys():
+    # date.fromisoformat accepts these, but /api/daily looks up day.isoformat().
+    for odd in ["20261022", "2026-W43-4"]:
+        cal = copy.deepcopy(LIVE)
+        first = _first_day(cal)
+        cal = {(odd if k == first else k): v for k, v in cal.items()}
+        assert any("must be written YYYY-MM-DD" in e for e in _errors(cal)), odd
+
+
+def test_preview_shows_the_question_as_played(capsys):
+    # A metric question is asked in imperial units (imperializeQuestion);
+    # the preview must show that, not the authored text.
+    day = next(d for d, qs in LIVE.items() if any(q["type"] == "number" and q["unit"] == "kilometers" for q in qs))
+    assert cc.preview(LIVE, day, None) == 0
+    out = capsys.readouterr().out
+    assert "authored as:" in out and " kilometers" in out
+    assert re.search(r"answer: [\d,.]+ (miles|feet)", out)
 
 
 def test_warns_on_near_duplicates_and_silent_explanations():

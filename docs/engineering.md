@@ -70,11 +70,11 @@ it before opening a calendar PR; CI runs the same command and fails on errors.
 ```sh
 python tools/calendar_check.py                      # validate
 python tools/calendar_check.py --strict             # warnings fail too
-python tools/calendar_check.py preview 2027-04-20   # read a round with answers + choice cards
+python tools/calendar_check.py preview 2027-04-20   # a round as players see it: answers + choice cards
 python tools/calendar_check.py preview 2027-04-20 2027-04-26
 ```
 
-**Errors** (fail CI): a missing or out-of-order day; a day without exactly
+**Errors** (fail CI): a date key not written YYYY-MM-DD; a missing or out-of-order day; a day without exactly
 five questions in the order number, number, number, number, map; missing or
 empty fields; an id that is not `<key date + 1 day>-<slot>` (the one-day
 offset is historic and kept because results cite ids — a wrong id usually
@@ -84,9 +84,11 @@ answer that is not `{lat, lng}` in range, or a map unit other than `km`.
 
 **Warnings** (printed, fail only with `--strict`): near-duplicate prompts
 (same question, different wording); an explanation that never states the
-answer; an answer below 1 in a unit the engine does not convert; two pins
+answer; an answer that plays below 1 after unit conversion; two pins
 within 1 km of each other.
 
-The choice-card check is a Python port of `numberChoices()` in
-`static/engine.js`; `tests/test_calendar_check.py` pins it to the engine's
-worked example. If you change the card rules in the engine, change the port.
+Choice cards and unit conversion are not re-implemented in Python: the
+checker runs each question through `static/engine.js` with node
+(`tools/engine_eval.cjs`), the same `imperializeQuestion()` and
+`defaultChoices()` the daily client uses. Change the engine and the checker
+and preview follow automatically. Node is required (CI already has it).
