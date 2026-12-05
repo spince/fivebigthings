@@ -8,7 +8,8 @@ on `main` without a pull request and green checks**, and every merge to
 
 1. Branch from `main`, open a PR. (Muse assigns Spencer to every PR.)
 2. CI runs on the PR (`.github/workflows/ci.yml`):
-   - **tests** — pytest route/API/calendar tests + `node --check` on all JS.
+   - **tests** — pytest route/API/calendar tests + `node --check` on all JS,
+     then `tools/calendar_check.py` validates `data/question-calendar.json`.
    - **prek** — the hooks in `.pre-commit-config.yaml` (hygiene + ruff),
      the same checks you can run locally.
 3. Merge when green. Merging triggers **Deploy to staging**
@@ -60,3 +61,32 @@ Do this **after** the CI workflow has run once, so the check names exist to sele
 Until the staging variable/secret exist, the staging workflow runs on every
 merge, reports what is missing, and skips the deploy (green), so turning
 staging on later is just filling in those two values.
+
+## Authoring the question calendar (MB-071)
+
+`tools/calendar_check.py` is the gate for `data/question-calendar.json`. Run
+it before opening a calendar PR; CI runs the same command and fails on errors.
+
+```sh
+python tools/calendar_check.py                      # validate
+python tools/calendar_check.py --strict             # warnings fail too
+python tools/calendar_check.py preview 2027-04-20   # read a round with answers + choice cards
+python tools/calendar_check.py preview 2027-04-20 2027-04-26
+```
+
+**Errors** (fail CI): a missing or out-of-order day; a day without exactly
+five questions in the order number, number, number, number, map; missing or
+empty fields; an id that is not `<key date + 1 day>-<slot>` (the one-day
+offset is historic and kept because results cite ids — a wrong id usually
+means a pasted question); duplicate ids or prompts; a number answer that is
+not a positive number or cannot produce four MB-006 choice cards; a map
+answer that is not `{lat, lng}` in range, or a map unit other than `km`.
+
+**Warnings** (printed, fail only with `--strict`): near-duplicate prompts
+(same question, different wording); an explanation that never states the
+answer; an answer below 1 in a unit the engine does not convert; two pins
+within 1 km of each other.
+
+The choice-card check is a Python port of `numberChoices()` in
+`static/engine.js`; `tests/test_calendar_check.py` pins it to the engine's
+worked example. If you change the card rules in the engine, change the port.

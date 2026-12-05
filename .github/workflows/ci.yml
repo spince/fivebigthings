@@ -24,6 +24,8 @@ jobs:
           pip install -r requirements.txt -r requirements-dev.txt
       - name: Run tests
         run: python -m pytest -q
+      - name: Validate question calendar
+        run: python tools/calendar_check.py
       - name: Syntax-check JavaScript
         run: |
           for f in static/*.js; do node --check "$f"; done
