@@ -38,6 +38,9 @@ ENGINE_BRIDGE = ROOT / "tools" / "engine_eval.cjs"
 # (x1 x1 x2 x3 x3) and the daily screen both assume this order.
 SLOTS = ["q1", "q2", "q3", "q4", "map"]
 SLOT_TYPES = ["number", "number", "number", "number", "map"]
+# The daily client shows MB-006 choice cards for the first two slots and a
+# typed number box for slots 3 and 4 (static/app.js: session.index < 2).
+CARD_SLOTS = 2
 REQUIRED = ["id", "type", "title", "prompt", "unit", "answer", "explanation"]
 STRING_FIELDS = ["id", "type", "title", "prompt", "unit", "explanation"]
 
@@ -162,12 +165,15 @@ def check_with_engine(items: list[tuple[str, int, dict]], rep: Report) -> None:
         if "error" in res:
             rep.error(where, f"engine.js could not prepare this question: {res['error']}")
             continue
-        played, cards = res["played"], res["choices"]
+        played = res["played"]
+        cards = res["choices"] if pos < CARD_SLOTS else []
         # JSON turns Infinity/NaN into null, so check every value is a real number.
         if not _is_number(played.get("answer")) or not all(_is_number(c) for c in cards):
             rep.error(where, f"engine produced a non-finite answer or card: {played.get('answer')} / {cards}")
             continue
-        if len(cards) != 4 or len(set(cards)) != 4 or played["answer"] not in cards:
+        if pos >= CARD_SLOTS:
+            pass
+        elif len(cards) != 4 or len(set(cards)) != 4 or played["answer"] not in cards:
             rep.error(where, f"MB-006 choice cards are broken for answer {played['answer']} {played['unit']}: {cards}")
         elif len(set(res["labels"])) != 4:
             # Values can differ while their on-screen text (toLocaleString,
@@ -280,7 +286,10 @@ def preview(calendar: dict, start: str, end: str | None) -> int:
                 print(f"     answer: {_fmt(a)} {p.get('unit', '')}")
                 if p.get("unit") != q.get("unit"):
                     print(f"     authored as: {_fmt(q.get('answer'))} {q.get('unit')}")
-                print(f"     cards:  {' / '.join(res['labels'])}")
+                if pos < CARD_SLOTS:
+                    print(f"     cards:  {' / '.join(res['labels'])}")
+                else:
+                    print("     input:  typed number")
             print(f"     why:    {p.get('explanation')}")
     return 0 if shown else 1
 

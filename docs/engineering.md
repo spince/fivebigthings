@@ -79,7 +79,7 @@ five questions in the order number, number, number, number, map; missing or
 empty fields; an id that is not `<key date + 1 day>-<slot>` (the one-day
 offset is historic and kept because results cite ids — a wrong id usually
 means a pasted question); duplicate ids or prompts; a number answer that is
-not a positive number or cannot produce four MB-006 choice cards; a map
+not a positive number or cannot produce four distinct MB-006 choice cards (slots 1–2, the ones shown as cards); a map
 answer that is not `{lat, lng}` in range, or a map unit other than `km`.
 
 **Warnings** (printed, fail only with `--strict`): near-duplicate prompts
