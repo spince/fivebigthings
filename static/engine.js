@@ -84,6 +84,24 @@ function kmOutside(pt, polys, graceKm = 0) {
 
 function scoreQuestion(q, value) { return q.type === 'map' ? scorePinGuess(q.answer, value) : scoreNumberGuess(q.answer, value); }
 
+// Junior country pins: the Globe trainer's border law (PR #41) brought
+// to Junior. A "drop a pin on the country" question names its country
+// by GLOBE_BORDERS id (q.country), and any pin inside the outline — or
+// within the grace band below, since the simplified Natural Earth
+// borders sit off the real coast — earns full marks with distanceKm 0.
+// A pin outside falls back to the ordinary distance-to-center curve
+// unchanged, so near misses still score like pins do. Borders are
+// passed in (not read from a global) so this stays node-testable;
+// callers without the border data get the plain distance law.
+const COUNTRY_BORDER_GRACE_KM = 15;
+function scoreJuniorQuestion(q, value, borders) {
+  if (q.type === 'map' && value && q.country && borders && borders[q.country]
+      && kmOutside(value, borders[q.country], COUNTRY_BORDER_GRACE_KM) === 0) {
+    return { base: 100, distanceKm: 0 };
+  }
+  return scoreQuestion(q, value);
+}
+
 // Default choice cards for number/percent questions (MB-006). The 1x card
 // is the exact answer, decimals and all, so it can always be picked. The
 // fillers are 0.5x / 0.8x / 1.3x, rounded to the answer's own precision
@@ -211,4 +229,4 @@ function imperializeQuestion(q) {
   return { ...q, answer, unit: to, title: swapUnit(q.title), prompt: swapUnit(q.prompt), explanation };
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { multiplierFor, maxPointsFor, haversineKm, inPolygons, kmToPolygons, kmOutside, scoreNumberGuess, scorePinGuess, scoreQuestion, defaultChoices, numberChoices, createSession, imperializeQuestion, isAntipode };
+if (typeof module !== 'undefined' && module.exports) module.exports = { multiplierFor, maxPointsFor, haversineKm, inPolygons, kmToPolygons, kmOutside, scoreNumberGuess, scorePinGuess, scoreQuestion, scoreJuniorQuestion, COUNTRY_BORDER_GRACE_KM, defaultChoices, numberChoices, createSession, imperializeQuestion, isAntipode };

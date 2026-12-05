@@ -89,6 +89,7 @@
         "lat": -25.27,
         "lng": 133.77
       },
+      "country": "aus",
       "explanation": "Kangaroos live in Australia — the big island country in Oceania. There are more kangaroos there than people!",
       "hint": "Look for the big island country below Asia.",
       "id": "jr-kangaroo",
@@ -205,6 +206,7 @@
         "lat": 35.0,
         "lng": 105.0
       },
+      "country": "chn",
       "hint": "Look for the big country in eastern Asia.",
       "explanation": "Giant pandas live wild only in the mountains of central China.",
       "junior": {

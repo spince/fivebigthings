@@ -90,6 +90,7 @@ const JUNIOR_SAMPLE = {
     "lat": -25.27,
     "lng": 133.77
    },
+   "country": "aus",
    "explanation": "Kangaroos live in Australia — the big island country in Oceania. There are more kangaroos there than people!",
    "hint": "Look for the big island country below Asia.",
    "id": "jr-kangaroo",

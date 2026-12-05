@@ -1,6 +1,9 @@
 // Five Big Things Junior — same game, kid-sized help.
-// Flow and scoring run on the shared core (engine.js) — the scoring is
-// the main game's, and helpers are free and never reduce points. The
+// Flow and scoring run on the shared core (engine.js) — the main game's
+// scoring, plus the Globe trainer's border law for country pins: a pin
+// anywhere inside the country earns full marks (engine.js
+// scoreJuniorQuestion, borders from globe-borders.js). Helpers are
+// free and never reduce points. The
 // question widgets come from the shared presentation layer
 // (question-view.js): choice cards, the typed guess box (comma
 // formatting on, unit picker off — simpler for kids), and the flat map.
@@ -8,7 +11,9 @@
 // helpers (read to me, hint ladder, make it easier), stars, and data.
 // Production data comes from GET /api/junior.
 const $ = (s) => document.querySelector(s);
-const session = createSession();
+// Country-pin display names, keyed by GLOBE_BORDERS id (q.country).
+const COUNTRY_NAMES = { aus: 'Australia', chn: 'China' };
+const session = createSession({ score: (q, value) => scoreJuniorQuestion(q, value, typeof GLOBE_BORDERS !== 'undefined' ? GLOBE_BORDERS : null) });
 const state = { hintLevel: 0, easierUsed: false };
 const EARTH = 'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x5400x2700.jpg';
 let view = null; // the mounted question presenter for the current question
@@ -120,7 +125,10 @@ function submitAnswer() {
   if (!entry) { showHint('Make a guess first — any guess is a good guess!'); return; }
   const ratio = entry.points / entry.maxPoints;
   const cheers = ratio >= 0.75 ? '🎉 Amazing guessing!' : ratio >= 0.4 ? '👏 Good thinking!' : '🌱 Great guessing — every guess teaches you something!';
-  const reveal = q.type === 'map' ? `You were ${Math.round(entry.distanceKm).toLocaleString()} km away.` : `The answer: <strong>${q.answer.toLocaleString()} ${q.unit}</strong>.`;
+  const insideCountry = q.type === 'map' && q.country && entry.distanceKm === 0;
+  const reveal = q.type !== 'map' ? `The answer: <strong>${q.answer.toLocaleString()} ${q.unit}</strong>.`
+    : insideCountry ? `Your pin is inside <strong>${COUNTRY_NAMES[q.country] || 'the country'}</strong> — you found the whole country!`
+    : `You were ${Math.round(entry.distanceKm).toLocaleString()} km away.`;
   const fb = $('#answer-feedback');
   fb.innerHTML = `${cheers}<br>${reveal} You earned <strong>${entry.points} of ${entry.maxPoints} points</strong>.<br>${q.explanation}`;
   fb.classList.remove('hidden');
