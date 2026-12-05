@@ -92,7 +92,13 @@ function renderStep() {
       <h2 class="step-prompt">What continent is this country in?</h2>
       <p class="step-sub">The globe is turned to the country and zoomed in. Where in the world are we?</p>
       <div id="choice-area"></div>`;
-    mapView = mountMap($('#map-area'), { texture: EARTH, caption: 'Study the globe — it is zoomed in on one country', interactive: false, view: viewFor(s, c), studyTarget: c.center, coordinates: false });
+    // The sub above describes the 3D globe; if the mount falls back
+    // to the flat tier the whole world is shown with the country
+    // marked instead, so the copy follows the tier (the caption bar
+    // already does — enableFlat speaks for the flat study view).
+    const sub0 = qa.querySelector('.step-sub');
+    mapView = mountMap($('#map-area'), { texture: EARTH, caption: 'Study the globe — it is zoomed in on one country', interactive: false, view: viewFor(s, c), studyTarget: c.center, coordinates: false,
+      onTier: (tier) => { if (tier !== 'globe' && sub0) sub0.textContent = 'The country is marked on the map. Where in the world are we?'; } });
     choiceView = mountChoices($('#choice-area'), asChoices(continentChoices(c)));
   } else if (s === 1) {
     qa.innerHTML = `<div id="map-area"></div>
@@ -106,7 +112,11 @@ function renderStep() {
     qa.innerHTML = `<h2 class="step-prompt">Where is ${c.capital.name}?</h2>
       <p class="step-sub">Still zoomed in on ${c.country}. Drop a pin where you think its capital sits.</p>
       <div id="map-area"></div>`;
-    mapView = mountMap($('#map-area'), { texture: EARTH, view: viewFor(s, c), onPin: pinPlaced });
+    // Same tier rule as step 1: on the flat map there is no zoom —
+    // the whole world is shown — so the sub follows the mount.
+    const sub2 = qa.querySelector('.step-sub');
+    mapView = mountMap($('#map-area'), { texture: EARTH, view: viewFor(s, c), onPin: pinPlaced,
+      onTier: (tier) => { if (tier !== 'globe' && sub2) sub2.textContent = `The whole world is on the map — no zoom. Drop a pin in ${c.country} where you think its capital sits.`; } });
   } else if (s === 3) {
     qa.innerHTML = `<h2 class="step-prompt">Now find ${c.country}.</h2>
       <p class="step-sub">Full globe. The zoom is gone — drop a pin on the country itself.</p>

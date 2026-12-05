@@ -200,6 +200,28 @@ def test_globe_mount_falls_back_when_the_globe_never_becomes_ready():
     assert "clearTimeout(readyTimer)" in view, "readiness watch is not stood down on ready/destroy"
 
 
+def test_trainer_copy_follows_the_mounted_tier():
+    # The trainer's step copy is written for the 3D globe ("turned to
+    # the country and zoomed in", "Still zoomed in on …"), but when
+    # the mount falls back to the flat tier the player sees the whole
+    # world with the country marked — the copy must not claim a zoom
+    # that isn't there (verified live Dec 4, 2026, after PR #57 made
+    # the fallback reachable). Contract: mountMap reports the flat
+    # tier through onTier, and the zoom steps rewrite their subs.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "onTier = null" in view, "mountMap has no tier callback"
+    flat = view[view.index("function enableFlat()"):]
+    assert "onTier('flat')" in flat, "the flat fallback does not report its tier"
+    # The caption bar already speaks for the flat study view itself.
+    assert "Study the view — the country is in this region" in flat, "flat study caption regressed"
+    globe = (ROOT / "static" / "globe.js").read_text()
+    assert "The globe is turned to the country and zoomed in" in globe, "globe-tier step 1 copy changed"
+    assert "The country is marked on the map. Where in the world are we?" in globe, "no flat-tier step 1 copy"
+    assert "Still zoomed in on" in globe, "globe-tier step 3 copy changed"
+    assert "The whole world is on the map — no zoom." in globe, "no flat-tier step 3 copy"
+    assert globe.count("onTier: (tier)") == 2, "both zoom steps must follow the mounted tier"
+
+
 def test_question_data_is_not_publicly_downloadable():
     # The calendar holds every future round with its answers; serving it
     # would let anyone skip the /api/daily date window and read ahead.
