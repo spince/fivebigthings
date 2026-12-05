@@ -4,7 +4,7 @@
 // stdin:  JSON array of questions
 // stdout: JSON array, one entry per question:
 //   { played: <question as the daily client shows it, after imperializeQuestion>,
-//     choices: [values] }   // defaultChoices of the played question; [] for map
+//     choices: [values], labels: [card text players see] }   // [] for map
 const engine = require('../static/engine.js');
 
 let raw = '';
@@ -14,8 +14,8 @@ process.stdin.on('end', () => {
   const out = JSON.parse(raw).map((q) => {
     try {
       const played = engine.imperializeQuestion(q);
-      const choices = played.type === 'map' ? [] : engine.defaultChoices(played).map((c) => c.value);
-      return { played, choices };
+      const cards = played.type === 'map' ? [] : engine.defaultChoices(played);
+      return { played, choices: cards.map((c) => c.value), labels: cards.map((c) => c.label) };
     } catch (err) {
       return { error: String(err && err.message || err) };
     }

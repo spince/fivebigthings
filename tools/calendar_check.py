@@ -169,6 +169,10 @@ def check_with_engine(items: list[tuple[str, int, dict]], rep: Report) -> None:
             continue
         if len(cards) != 4 or len(set(cards)) != 4 or played["answer"] not in cards:
             rep.error(where, f"MB-006 choice cards are broken for answer {played['answer']} {played['unit']}: {cards}")
+        elif len(set(res["labels"])) != 4:
+            # Values can differ while their on-screen text (toLocaleString,
+            # 3 decimals max) reads the same, e.g. 0.0000011 vs 0.000001.
+            rep.error(where, f"choice cards look identical on screen: {res['labels']}")
         if played["answer"] < 1:
             rep.warn(where, f"plays as {played['answer']} {played['unit']}, below 1; scoring floors the error denominator at 1, so this plays easy — consider a smaller unit")
 
@@ -276,7 +280,7 @@ def preview(calendar: dict, start: str, end: str | None) -> int:
                 print(f"     answer: {_fmt(a)} {p.get('unit', '')}")
                 if p.get("unit") != q.get("unit"):
                     print(f"     authored as: {_fmt(q.get('answer'))} {q.get('unit')}")
-                print(f"     cards:  {' / '.join(_fmt(c) for c in res['choices'])}")
+                print(f"     cards:  {' / '.join(res['labels'])}")
             print(f"     why:    {p.get('explanation')}")
     return 0 if shown else 1
 

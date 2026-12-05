@@ -87,6 +87,13 @@ def test_rejects_non_finite_cards():
     assert any("non-finite" in e for e in _errors(cal))
 
 
+def test_rejects_cards_that_read_the_same_on_screen():
+    cal = copy.deepcopy(LIVE)
+    q = cal[_first_day(cal)][0]
+    q["answer"], q["unit"], q["explanation"] = 0.000001, "things", "About 0.000001 things."
+    assert any("look identical on screen" in e for e in _errors(cal))
+
+
 def test_catches_missing_fields():
     cal = copy.deepcopy(LIVE)
     del cal[_first_day(cal)][2]["explanation"]
@@ -127,6 +134,7 @@ def test_preview_shows_the_question_as_played(capsys):
     assert cc.preview(LIVE, day, None) == 0
     out = capsys.readouterr().out
     assert "authored as:" in out and " kilometers" in out
+    assert re.search(r"cards:  [\d,.]+ (miles|feet) / ", out), "cards should be the on-screen labels"
     assert re.search(r"answer: [\d,.]+ (miles|feet)", out)
 
 
