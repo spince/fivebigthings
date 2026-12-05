@@ -330,3 +330,30 @@ test('junior country pins: outside pins and borderless play keep the distance la
   const regular = scoreQuestion(kangaroo, interior);
   assert.ok(regular.distanceKm > 100 && regular.base < 100, `regular scored ${JSON.stringify(regular)}`);
 });
+
+test('country borders: antimeridian-safe projection (Copilot, PR #61)', () => {
+  const { inPolygons, kmOutside, scoreJuniorQuestion } = require('../../static/engine.js');
+  const borders = loadBorders();
+  const junior = juniorQuestions();
+  const kangaroo = junior.daily.find((q) => q.id === 'jr-kangaroo');
+  const panda = junior.practice.find((q) => q.id === 'jr-panda');
+  // The two pins Copilot showed scoring a false 100: independently
+  // wrapped vertices streaked the far country's outline through them.
+  const atlantic = { lat: -33.7, lng: -45 }; // South Atlantic, for Australia
+  assert.ok(kmOutside(atlantic, borders.aus, 15) > 1000, `aus from Atlantic: ${kmOutside(atlantic, borders.aus, 15)}`);
+  assert.notDeepEqual(scoreJuniorQuestion(kangaroo, atlantic, borders), { base: 100, distanceKm: 0 });
+  const bahamas = { lat: 23, lng: -75 }; // near the Bahamas, for China
+  assert.ok(kmOutside(bahamas, borders.chn, 15) > 1000, `chn from Bahamas: ${kmOutside(bahamas, borders.chn, 15)}`);
+  assert.notDeepEqual(scoreJuniorQuestion(panda, bahamas, borders), { base: 100, distanceKm: 0 });
+  // A ring stored across the antimeridian stays one piece: pins just
+  // either side of the dateline are inside it, a pin half a world
+  // away is thousands of km from it, not zero.
+  const dateline = [[[[170, 0], [-170, 0], [-170, 10], [170, 10], [170, 0]]]];
+  assert.equal(inPolygons({ lat: 5, lng: 179 }, dateline), true);
+  assert.equal(inPolygons({ lat: 5, lng: -179 }, dateline), true);
+  assert.equal(kmOutside({ lat: 5, lng: 180 }, dateline, 15), 0);
+  assert.ok(kmOutside({ lat: 5, lng: 0 }, dateline, 15) > 5000);
+  // Sanity across the strait: just off Alaska is close to the USA outline.
+  const bering = kmOutside({ lat: 64, lng: -170 }, borders.usa, 15);
+  assert.ok(bering > 0 && bering < 200, `usa from Bering Strait: ${bering}`);
+});
