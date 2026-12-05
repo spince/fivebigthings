@@ -149,10 +149,52 @@ function answerFeedback(q, a) {
   return `${reveal} You earned <strong>${a.points} of ${a.maxPoints} points.</strong><br>${q.explanation}`;
 }
 
+// Structural check for a saved daily result: every field the lock
+// screen, Share and Review actually read, with the review arrays
+// present, nonempty and the same length as each other. A save that
+// only parses as JSON but is shaped wrong (empty questions/answers,
+// mismatched arrays, a missing answer value) would otherwise lock
+// the round and then throw in Review — treat it as no save at all.
+function isValidSavedDaily(saved) {
+  const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+  const isPin = (v) => !!v && typeof v === 'object' && isNum(v.lat) && isNum(v.lng);
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return false;
+  if (typeof saved.date !== 'string' || !saved.date) return false;
+  if (!isNum(saved.score)) return false;
+  const { questions, answers, breakdown } = saved;
+  if (!Array.isArray(questions) || questions.length === 0) return false;
+  if (!Array.isArray(answers) || answers.length !== questions.length) return false;
+  if (!Array.isArray(breakdown) || breakdown.length !== questions.length) return false;
+  const validQuestion = (q) => {
+    if (!q || typeof q !== 'object') return false;
+    if (typeof q.title !== 'string' || typeof q.prompt !== 'string' || typeof q.explanation !== 'string') return false;
+    if (q.type === 'map') return isPin(q.answer);
+    return isNum(q.answer) && typeof q.unit === 'string';
+  };
+  const validAnswer = (a, q) => {
+    if (!a || typeof a !== 'object') return false;
+    if (!isNum(a.points) || !isNum(a.maxPoints)) return false;
+    if (q.type === 'map') {
+      if (!isPin(a.value) || !isNum(a.distanceKm)) return false;
+    } else if (!isNum(a.value)) return false;
+    if (a.entered != null) {
+      if (typeof a.entered !== 'object' || !isNum(a.entered.amount) || typeof a.entered.unit !== 'string') return false;
+    }
+    return true;
+  };
+  const validBreakdown = (b) => !!b && typeof b === 'object' && typeof b.title === 'string' && isNum(b.points) && isNum(b.maxPoints);
+  return questions.every(validQuestion)
+    && answers.every((a, i) => validAnswer(a, questions[i]))
+    && breakdown.every(validBreakdown);
+}
+
 // The saved daily result, or null when there is none or it can't be read
 // (an older format, or storage edited by hand) — never a broken screen.
 function readSavedDaily() {
-  try { return JSON.parse(localStorage.getItem(localKey) || 'null'); } catch { return null; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(localKey) || 'null');
+    return isValidSavedDaily(saved) ? saved : null;
+  } catch { return null; }
 }
 
 // ---------- review: click through today's round, answers pre-filled ----------
