@@ -214,11 +214,17 @@ def test_trainer_copy_follows_the_mounted_tier():
     assert "onTier('flat')" in flat, "the flat fallback does not report its tier"
     # The caption bar already speaks for the flat study view itself.
     assert "Study the view — the country is in this region" in flat, "flat study caption regressed"
+    # One tier further down (Copilot review): if the map image itself
+    # fails, enableCoordinates hides the flat map — it must report
+    # that too, or the flat wording claims a map that isn't there.
+    coords = view[view.index("function enableCoordinates()"):]
+    assert "onTier('coords')" in coords, "the coordinate fallback does not report its tier"
     globe = (ROOT / "static" / "globe.js").read_text()
     assert "The globe is turned to the country and zoomed in" in globe, "globe-tier step 1 copy changed"
     assert "The country is marked on the map. Where in the world are we?" in globe, "no flat-tier step 1 copy"
     assert "Still zoomed in on" in globe, "globe-tier step 3 copy changed"
     assert "The whole world is on the map — no zoom." in globe, "no flat-tier step 3 copy"
+    assert "The map won't load on this device — enter the coordinates of" in globe, "no coordinate-tier step 3 copy"
     assert globe.count("onTier: (tier)") == 2, "both zoom steps must follow the mounted tier"
 
 

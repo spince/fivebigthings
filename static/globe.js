@@ -98,7 +98,7 @@ function renderStep() {
     // already does — enableFlat speaks for the flat study view).
     const sub0 = qa.querySelector('.step-sub');
     mapView = mountMap($('#map-area'), { texture: EARTH, caption: 'Study the globe — it is zoomed in on one country', interactive: false, view: viewFor(s, c), studyTarget: c.center, coordinates: false,
-      onTier: (tier) => { if (tier !== 'globe' && sub0) sub0.textContent = 'The country is marked on the map. Where in the world are we?'; } });
+      onTier: (tier) => { if (tier === 'flat' && sub0) sub0.textContent = 'The country is marked on the map. Where in the world are we?'; } });
     choiceView = mountChoices($('#choice-area'), asChoices(continentChoices(c)));
   } else if (s === 1) {
     qa.innerHTML = `<div id="map-area"></div>
@@ -113,10 +113,14 @@ function renderStep() {
       <p class="step-sub">Still zoomed in on ${c.country}. Drop a pin where you think its capital sits.</p>
       <div id="map-area"></div>`;
     // Same tier rule as step 1: on the flat map there is no zoom —
-    // the whole world is shown — so the sub follows the mount.
+    // the whole world is shown — so the sub follows the mount. One
+    // tier further down, if the map image itself fails, only the
+    // coordinate fields are shown and the sub must say so.
     const sub2 = qa.querySelector('.step-sub');
     mapView = mountMap($('#map-area'), { texture: EARTH, view: viewFor(s, c), onPin: pinPlaced,
-      onTier: (tier) => { if (tier !== 'globe' && sub2) sub2.textContent = `The whole world is on the map — no zoom. Drop a pin in ${c.country} where you think its capital sits.`; } });
+      onTier: (tier) => { if (!sub2) return;
+        if (tier === 'flat') sub2.textContent = `The whole world is on the map — no zoom. Drop a pin in ${c.country} where you think its capital sits.`;
+        else if (tier === 'coords') sub2.textContent = `The map won't load on this device — enter the coordinates of ${c.capital.name} instead.`; } });
   } else if (s === 3) {
     qa.innerHTML = `<h2 class="step-prompt">Now find ${c.country}.</h2>
       <p class="step-sub">Full globe. The zoom is gone — drop a pin on the country itself.</p>

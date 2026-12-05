@@ -113,9 +113,10 @@ function mapVariantForDate(dateStr) {
 //   coordinates  offer the coordinate-entry tier (default true)
 //   studyTarget  coords marked on the flat map in study views
 //   onPin        (coords) => {} when the player places/moves the pin
-//   onTier       (tier) => {} when the flat tier engages — callers
-//                whose copy describes the view (e.g. "zoomed in")
-//                use it to follow the tier that actually mounted
+//   onTier       (tier) => {} when a fallback tier engages ('flat',
+//                then possibly 'coords') — callers whose copy
+//                describes the view (e.g. "zoomed in") use it to
+//                follow the tier that actually mounted
 // Handle: read() → pin coords or null; reveal(guess, answer, opts);
 // setInstruction(text); lock(); flatImage(); destroy().
 function mountMap(root, {
@@ -194,6 +195,7 @@ function mountMap(root, {
 
   function enableCoordinates() {
     tier = 'coords';
+    if (onTier) onTier('coords');
     canvasEl.classList.add('hidden'); flatEl.classList.add('hidden');
     if (coordsEl) coordsEl.classList.remove('hidden');
     setInstruction('Enter a latitude and longitude');
