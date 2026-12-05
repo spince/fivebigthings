@@ -150,9 +150,13 @@ def test_service_worker_version_tracks_the_shell(monkeypatch):
 
 
 def test_question_calendar_is_complete():
+    # Contiguous from launch day with five questions a day. The length is a
+    # floor, not an exact count, so banking the next runway (Apr 20, 2027 on)
+    # does not break this test; the calendar may grow but never shrink below
+    # the 180 days banked through 2027-04-19.
     calendar = json.loads((ROOT / "data" / "question-calendar.json").read_text())
     days = sorted(calendar)
-    assert len(days) == 180
+    assert len(days) >= 180, f"calendar shrank to {len(days)} days"
     start = date(2026, 10, 22)
     for i, day in enumerate(days):
         expected = (start + timedelta(days=i)).isoformat()
@@ -160,8 +164,8 @@ def test_question_calendar_is_complete():
     for day in days:
         assert len(calendar[day]) == 5, f"{day} does not have 5 questions"
     prompts = [q["prompt"] for day in days for q in calendar[day]]
-    assert len(prompts) == 900
-    assert len(set(prompts)) == 900, "duplicate questions in the calendar"
+    assert len(prompts) == 5 * len(days)
+    assert len(set(prompts)) == len(prompts), "duplicate questions in the calendar"
 
 
 def test_map_variant_note_is_cornered_and_dismissible():
