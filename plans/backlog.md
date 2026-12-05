@@ -1,5 +1,17 @@
 # fivebigthings.app — backlog & enhancement plan
-As of 2026-10-23. GitHub: spince/fivebigthings.
+Written 2026-10-23; status refreshed 2026-12-04. GitHub: spince/fivebigthings.
+
+> **Status, 2026-12-04.** The GitHub issues #2–#21 referenced below are no
+> longer open; work is now tracked by MB-numbered items. Since this plan was
+> written: PR #1 (PWA, `/junior`, `/globe`) shipped; the calendar runs to
+> **2027-04-19** (180 days); the calendar validator + preview (NEXT-4,
+> MB-071) and route/API tests in CI (NEXT-5) are done; staging deploys on
+> every merge and production deploys are manual with an approval gate
+> (docs/engineering.md). The backend is all-in on Fastly (MB-089).
+> Still open from this plan: practice serves one fixed set of five, Junior
+> serves one fixed daily set (NEXT-2), and the next calendar block should
+> be authored by about February 2027. The sections below are kept as the
+> original narrative.
 **Backlog is now tracked as GitHub Issues #2–#21** (created 2026-10-23 from this doc):
 NOW #2 ship PR #1 · #3 PNG icons · #4 content runway — NEXT #5 native v1 · #6 junior pipeline ·
 #7 globe deck · #8 calendar tooling · #9 CI tests · #17 Faces mode · #18 globe photo steps ·

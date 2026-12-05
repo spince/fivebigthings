@@ -29,7 +29,7 @@ function renderQuestion() {
   $('#mode-label').textContent = state.mode === 'daily' ? 'DAILY ROUND' : 'PRACTICE';
   $('#progress-label').textContent = `QUESTION ${String(session.index + 1).padStart(2, '0')} OF ${String(session.questions.length).padStart(2, '0')}`;
   $('#progress-fill').style.width = `${((session.index + 1) / session.questions.length) * 100}%`;
-  const title = `<div class="question-heading"><span class="question-title">${q.title}</span><span class="q-number">${String(session.index + 1).padStart(2, '0')} / 05</span></div><h2 class="question-prompt">${q.prompt}</h2>`;
+  const title = questionHeader(q, session.index, session.questions.length);
   $('#question-area').innerHTML = title + `<div id="answer-area"></div><div class="hint-row"><span id="hint-text"></span></div>`;
   $('#answer-feedback').classList.add('hidden');
   $('#submit-button').textContent = session.index === session.questions.length - 1 ? 'See my score ↗' : 'Lock in guess ↗';
@@ -71,13 +71,7 @@ function submitAnswer() {
   const entry = session.submit(value); if (!entry) return;
   state.entered[session.index] = entered;
   const feedback = $('#answer-feedback'); feedback.classList.remove('hidden');
-  let reveal;
-  if (q.type === 'map') reveal = mapReveal(entry.distanceKm);
-  else {
-    reveal = `The answer: <strong>${q.answer.toLocaleString()} ${q.unit}</strong>.`;
-    if (entered) reveal += ` Your ${entered.amount.toLocaleString()} ${entered.unit} = ${Math.round(value).toLocaleString()} ${q.unit}.`;
-  }
-  feedback.innerHTML = `${reveal} You earned <strong>${entry.points} of ${entry.maxPoints} points.</strong><br>${q.explanation}`;
+  feedback.innerHTML = answerFeedback(q, { ...entry, entered });
   if (q.type === 'map') { view.lock(); view.reveal(value, q.answer, { arc: true }); }
   $('#submit-button').textContent = session.index === session.questions.length - 1 ? 'Finish round ↗' : 'Next question ↗';
   $('#submit-button').onclick = nextQuestion;
@@ -137,6 +131,30 @@ function mapReveal(distanceKm) {
     : `You were ${km} km away.`;
 }
 
+function questionHeader(q, i, total) {
+  const n = (k) => String(k).padStart(2, '0');
+  return `<div class="question-heading"><span class="question-title">${q.title}</span><span class="q-number">${n(i + 1)} / ${n(total)}</span></div><h2 class="question-prompt">${q.prompt}</h2>`;
+}
+
+// The feedback line under a locked-in answer, shared by the live round
+// and the review: the answer, the player's own-unit guess if they used
+// one, the points, and the story behind the number.
+function answerFeedback(q, a) {
+  let reveal;
+  if (q.type === 'map') reveal = mapReveal(a.distanceKm);
+  else {
+    reveal = `The answer: <strong>${q.answer.toLocaleString()} ${q.unit}</strong>.`;
+    if (a.entered) reveal += ` Your ${a.entered.amount.toLocaleString()} ${a.entered.unit} = ${Math.round(a.value).toLocaleString()} ${q.unit}.`;
+  }
+  return `${reveal} You earned <strong>${a.points} of ${a.maxPoints} points.</strong><br>${q.explanation}`;
+}
+
+// The saved daily result, or null when there is none or it can't be read
+// (an older format, or storage edited by hand) — never a broken screen.
+function readSavedDaily() {
+  try { return JSON.parse(localStorage.getItem(localKey) || 'null'); } catch { return null; }
+}
+
 // ---------- review: click through today's round, answers pre-filled ----------
 let review = null;
 function startReview(saved) {
@@ -150,18 +168,12 @@ function renderReview() {
   if (view && view.destroy) view.destroy();
   view = null;
   $('#mode-label').textContent = 'REVIEW';
-  $('#progress-label').textContent = `QUESTION ${String(i + 1).padStart(2, '0')} OF 05 · YOUR ANSWERS`;
+  $('#progress-label').textContent = `QUESTION ${String(i + 1).padStart(2, '0')} OF ${String(data.questions.length).padStart(2, '0')} · YOUR ANSWERS`;
   $('#progress-fill').style.width = `${((i + 1) / data.questions.length) * 100}%`;
-  const title = `<div class="question-heading"><span class="question-title">${q.title}</span><span class="q-number">${String(i + 1).padStart(2, '0')} / 05</span></div><h2 class="question-prompt">${q.prompt}</h2>`;
+  const title = questionHeader(q, i, data.questions.length);
   $('#question-area').innerHTML = title + `<div id="answer-area"></div><div class="hint-row"><span id="hint-text"></span>${i > 0 ? '<button class="hint-button" id="review-back" type="button">← Back</button>' : ''}</div>`;
   const feedback = $('#answer-feedback'); feedback.classList.remove('hidden');
-  let reveal;
-  if (q.type === 'map') reveal = mapReveal(a.distanceKm);
-  else {
-    reveal = `The answer: <strong>${q.answer.toLocaleString()} ${q.unit}</strong>.`;
-    if (a.entered) reveal += ` Your ${a.entered.amount.toLocaleString()} ${a.entered.unit} = ${Math.round(a.value).toLocaleString()} ${q.unit}.`;
-  }
-  feedback.innerHTML = `${reveal} You earned <strong>${a.points} of ${a.maxPoints} points.</strong><br>${q.explanation}`;
+  feedback.innerHTML = answerFeedback(q, a);
   $('#points-note').innerHTML = `Question ${i + 1}: you earned <b>${a.points} of ${a.maxPoints} points</b>`;
   const area = $('#answer-area');
   if (q.type === 'map') {
@@ -191,7 +203,7 @@ async function loadMode(mode) {
   document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   if (mode === 'daily') {
     const today = localDateText();
-    const saved = JSON.parse(localStorage.getItem(localKey) || 'null');
+    const saved = readSavedDaily();
     if (saved?.date === today) {
       // Clear whatever the last screen left behind (a review, or the
       // round just finished): its mounted view, feedback and button.
