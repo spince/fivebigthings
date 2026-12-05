@@ -104,6 +104,7 @@ def _answer_strings(a: float) -> set[str]:
 def _km(a: dict, b: dict) -> float:
     r = math.radians
     h = math.sin(r(a["lat"] - b["lat"]) / 2) ** 2 + math.cos(r(a["lat"])) * math.cos(r(b["lat"])) * math.sin(r(a["lng"] - b["lng"]) / 2) ** 2
+    h = min(1.0, max(0.0, h))  # antipodal pins can round to 1.0000000000000002
     return 6371 * 2 * math.atan2(math.sqrt(h), math.sqrt(1 - h))
 
 
@@ -162,6 +163,10 @@ def check_with_engine(items: list[tuple[str, int, dict]], rep: Report) -> None:
             rep.error(where, f"engine.js could not prepare this question: {res['error']}")
             continue
         played, cards = res["played"], res["choices"]
+        # JSON turns Infinity/NaN into null, so check every value is a real number.
+        if not _is_number(played.get("answer")) or not all(_is_number(c) for c in cards):
+            rep.error(where, f"engine produced a non-finite answer or card: {played.get('answer')} / {cards}")
+            continue
         if len(cards) != 4 or len(set(cards)) != 4 or played["answer"] not in cards:
             rep.error(where, f"MB-006 choice cards are broken for answer {played['answer']} {played['unit']}: {cards}")
         if played["answer"] < 1:
@@ -220,7 +225,8 @@ def validate(calendar: dict) -> Report:
                 prompts.setdefault(prompt, day)
                 loose[_normalize_prompt(prompt)].append(day)
             ans = q.get("answer")
-            if q.get("type") == "map" and isinstance(ans, dict) and _is_number(ans.get("lat")) and _is_number(ans.get("lng")):
+            if (q.get("type") == "map" and isinstance(ans, dict) and _is_number(ans.get("lat")) and _is_number(ans.get("lng"))
+                    and -90 <= ans["lat"] <= 90 and -180 <= ans["lng"] <= 180):
                 pins.append((day, ans, prompt if isinstance(prompt, str) else ""))
 
     check_with_engine(for_engine, rep)

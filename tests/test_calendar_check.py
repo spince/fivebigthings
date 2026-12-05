@@ -68,6 +68,25 @@ def test_catches_bad_map_answers():
         assert any("map answer" in e for e in _errors(cal)), bad
 
 
+def test_distance_checks_survive_antipodal_and_out_of_range_pins():
+    cal = copy.deepcopy(LIVE)
+    days = sorted(cal)
+    cal[days[0]][4]["answer"] = {"lat": 8, "lng": 0}
+    cal[days[1]][4]["answer"] = {"lat": -8, "lng": 180}  # exact antipode: h rounds past 1
+    cal[days[2]][4]["answer"] = {"lat": 91, "lng": 0}
+    cal[days[3]][4]["answer"] = {"lat": 89, "lng": 180}
+    errs = _errors(cal)  # must report, not raise
+    assert any("map answer out of range" in e for e in errs)
+
+
+def test_rejects_non_finite_cards():
+    cal = copy.deepcopy(LIVE)
+    q = cal[_first_day(cal)][0]
+    q["answer"], q["unit"] = 1.7e308, "things"  # 1.3x overflows to Infinity in JS
+    q["explanation"] = "About 1.7e+308 things."
+    assert any("non-finite" in e for e in _errors(cal))
+
+
 def test_catches_missing_fields():
     cal = copy.deepcopy(LIVE)
     del cal[_first_day(cal)][2]["explanation"]
