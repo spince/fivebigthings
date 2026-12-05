@@ -357,3 +357,21 @@ test('country borders: antimeridian-safe projection (Copilot, PR #61)', () => {
   const bering = kmOutside({ lat: 64, lng: -170 }, borders.usa, 15);
   assert.ok(bering > 0 && bering < 200, `usa from Bering Strait: ${bering}`);
 });
+
+test('country borders: distance does not depend on the ring starting vertex', () => {
+  const { kmToPolygons, kmOutside } = require('../../static/engine.js');
+  // The dateline rectangle above, measured from {5, -5}: the near edge
+  // is 165° of longitude away (~18,298 km). The unwrapped ring lands on
+  // a different longitude copy depending on which vertex the data
+  // starts at; minimizing across copies must make every rotation of
+  // the same closed ring measure the same.
+  const ring = [[170, 0], [-170, 0], [-170, 10], [170, 10]];
+  const pin = { lat: 5, lng: -5 };
+  const distances = ring.map((_, k) => {
+    const r = ring.slice(k).concat(ring.slice(0, k)); r.push(r[0]);
+    return kmToPolygons(pin, [[r]]);
+  });
+  for (const d of distances) assert.ok(Math.abs(d - 18298) < 5, `rotation measured ${d}`);
+  assert.ok(Math.max(...distances) - Math.min(...distances) < 0.001, `rotations disagree: ${distances}`);
+  assert.ok(kmOutside(pin, [[[...ring, ring[0]]]], 15) > 18000);
+});

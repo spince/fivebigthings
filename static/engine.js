@@ -85,12 +85,20 @@ function kmToPolygons(pt, polys) {
   let best = Infinity;
   for (const poly of polys) for (const ring of poly) {
     const lngs = unwrapRing(ring, pt.lng);
-    for (let i = 1; i < ring.length; i++) {
-      const ax = lngs[i - 1] * kx, ay = (ring[i - 1][1] - pt.lat) * ky;
-      const bx = lngs[i] * kx, by = (ring[i][1] - pt.lat) * ky;
-      const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
-      const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
-      best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+    // The unwrapped ring is one of three neighboring longitude copies;
+    // which copy it lands on depends on the ring's starting vertex, so
+    // measure against all three and keep the nearest — the distance is
+    // then the same however the ring happens to be rotated in the data
+    // (Copilot review, PR #61).
+    for (const shift of [-360, 0, 360]) {
+      const ox = shift * kx;
+      for (let i = 1; i < ring.length; i++) {
+        const ax = lngs[i - 1] * kx + ox, ay = (ring[i - 1][1] - pt.lat) * ky;
+        const bx = lngs[i] * kx + ox, by = (ring[i][1] - pt.lat) * ky;
+        const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+        const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+        best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+      }
     }
   }
   return best;
