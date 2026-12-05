@@ -113,13 +113,17 @@ function mapVariantForDate(dateStr) {
 //   coordinates  offer the coordinate-entry tier (default true)
 //   studyTarget  coords marked on the flat map in study views
 //   onPin        (coords) => {} when the player places/moves the pin
+//   onTier       (tier) => {} when a fallback tier engages ('flat',
+//                then possibly 'coords') — callers whose copy
+//                describes the view (e.g. "zoomed in") use it to
+//                follow the tier that actually mounted
 // Handle: read() → pin coords or null; reveal(guess, answer, opts);
 // setInstruction(text); lock(); flatImage(); destroy().
 function mountMap(root, {
   texture, caption = 'Drag to turn the globe · tap to place your pin',
   interactive = true, view = null, controls = null,
   flatOnly = false, flatFill = false, chrome = true, coordinates = true,
-  studyTarget = null, onPin = null,
+  studyTarget = null, onPin = null, onTier = null,
   flatVariant = MAP_VARIANTS[0], variantLabel = null, initialPin = null, readOnly = false,
 } = {}) {
   root.innerHTML = `<div class="globe-shell${flatFill ? ' flat-fill' : ''}">
@@ -191,12 +195,14 @@ function mountMap(root, {
 
   function enableCoordinates() {
     tier = 'coords';
+    if (onTier) onTier('coords');
     canvasEl.classList.add('hidden'); flatEl.classList.add('hidden');
     if (coordsEl) coordsEl.classList.remove('hidden');
     setInstruction('Enter a latitude and longitude');
   }
   function enableFlat() {
     tier = 'flat';
+    if (onTier) onTier('flat');
     canvasEl.classList.add('hidden');
     flatEl.classList.remove('hidden');
     layoutSurface();
