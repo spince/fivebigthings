@@ -1,6 +1,6 @@
 # Five Big Things
 
-A daily five-question estimation game. The first two questions are multiple choice; the last question is a map pin scored by distance. Scores are weighted to a 1,000-point maximum: 100, 100, 200, 300, and 300. Players can share per-question results and play unlimited free practice rounds. The first version has no accounts, cross-device score history, or paid features.
+A daily five-question estimation game. The first two questions are multiple choice, the next two are typed estimates, and the last question is a map pin scored by distance. Scores are weighted to a 1,000-point maximum: 100, 100, 200, 300, and 300. Players can share per-question results and play unlimited free practice rounds. The first version has no accounts, cross-device score history, or paid features.
 
 ## Run locally
 
@@ -17,14 +17,27 @@ Open http://localhost:8000. A completed daily round is remembered in that browse
 
 ## What's included
 
-- A date-keyed daily calendar with five scheduled questions per day from October 22, 2026 through January 19, 2027. Each round has four number estimates and a final map pin.
-- A drag-to-rotate 3D Earth for the final coordinate guess, with scored pins and a reveal view. The globe uses globe.gl and NASA Blue Marble imagery; without WebGL it falls back to a clickable flat Earth image, then coordinate entry.
-- Free practice rounds, score explanations, distance-based map scoring, and share/copy score actions.
+- A date-keyed daily calendar with five scheduled questions per day from October 22, 2026 through April 19, 2027. Each round has four number estimates and a final map pin. `python tools/calendar_check.py` validates it (see [docs/engineering.md](docs/engineering.md)).
+- A flat world map for the daily pin question (NASA Blue Marble imagery, rotating daily through map projections), with a scored reveal and a review of the finished round.
+- `/globe`: a country trainer on a drag-to-rotate 3D Earth (globe.gl); without WebGL it falls back to the flat map, then coordinate entry.
+- `/junior`: a kid-friendly round with helpers; country pins score by border.
+- Practice rounds (currently one fixed set of five), score explanations, distance-based map scoring, and share/copy score actions.
+- An installable PWA: service worker, manifest, and an offline page.
 - A lightweight Flask app with no database or account data. Static files are read into memory at startup, which also makes them available to Fastly Compute's Python runtime.
 
 The calendar is stored in `data/question-calendar.json` and bundled with the app. It is kept out of `static/` on purpose: everything there is publicly downloadable, and the calendar holds future rounds with their answers. Numeric estimates include an explanatory note; some geographic and historical measurements vary by source or definition.
 
-The globe renderer is pinned to globe.gl 2.46.2 on jsDelivr, and its image is loaded from NASA's Blue Marble collection. No map API key or paid map account is needed. Before launch, bundle these assets locally so the game does not depend on third-party delivery.
+The `/globe` renderer is pinned to globe.gl 2.46.2 on jsDelivr (the daily page does not load it), and map imagery is loaded from NASA's Blue Marble collection; fonts come from Google Fonts. No map API key or paid map account is needed. Before launch, bundle these assets locally so the game does not depend on third-party delivery.
+
+## Tests
+
+```sh
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+for f in tests/js/*.test.mjs; do node --test "$f"; done
+```
+
+Node is required for the JavaScript tests and for the calendar checker's tests. CI runs all of these on every PR.
 
 ## Plans & design docs
 

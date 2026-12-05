@@ -205,9 +205,15 @@ function createSession({ questions = [], score = scoreQuestion } = {}) {
 // relative-error, so converting changes nothing about fairness.
 // Kilometers become feet below 50,000 ft (heights and human-scale
 // distances are quoted in feet — Everest included) and miles above.
-const METERS_PER = { centimeters: 0.01, meters: 1, kilometers: 1000, inches: 0.0254, feet: 0.3048, miles: 1609.344 };
-// Area, in square meters per unit, with each metric unit's imperial ask.
-const SQUARE_METERS_PER = { 'square meters': 1, 'square kilometers': 1000000, hectares: 10000, 'square feet': 0.09290304, 'square miles': 2589988.110336, acres: 4046.8564224 };
+// The conversion factors themselves come from units.js (LENGTH_UNITS in
+// meters, AREA_UNITS in square meters), the one table the unit picker
+// also uses. Resolved at call time: in the browser units.js is loaded
+// before this file on every page that converts; in node it is required.
+function unitTables() {
+  if (typeof module !== 'undefined' && module.exports && typeof require === 'function') return require('./units.js');
+  return { LENGTH_UNITS, AREA_UNITS };
+}
+// Each metric area unit's imperial ask.
 const AREA_IMPERIAL = { 'square kilometers': 'square miles', 'square meters': 'square feet', hectares: 'acres' };
 function roundSig(n, sig = 5) {
   if (n === 0) return 0;
@@ -216,6 +222,7 @@ function roundSig(n, sig = 5) {
 }
 function imperializeQuestion(q) {
   if (!q || q.type === 'map') return q;
+  const { LENGTH_UNITS: METERS_PER, AREA_UNITS: SQUARE_METERS_PER } = unitTables();
   const from = String(q.unit || '').trim().toLowerCase();
   let per = null, to = null;
   if (from in AREA_IMPERIAL) {
