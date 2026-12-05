@@ -150,9 +150,13 @@ def test_service_worker_version_tracks_the_shell(monkeypatch):
 
 
 def test_question_calendar_is_complete():
+    # Contiguous from launch day with five questions a day. The length is a
+    # floor, not an exact count, so banking the next runway (Apr 20, 2027 on)
+    # does not break this test; the calendar may grow but never shrink below
+    # the 180 days banked through 2027-04-19.
     calendar = json.loads((ROOT / "data" / "question-calendar.json").read_text())
     days = sorted(calendar)
-    assert len(days) == 180
+    assert len(days) >= 180, f"calendar shrank to {len(days)} days"
     start = date(2026, 10, 22)
     for i, day in enumerate(days):
         expected = (start + timedelta(days=i)).isoformat()
@@ -160,8 +164,8 @@ def test_question_calendar_is_complete():
     for day in days:
         assert len(calendar[day]) == 5, f"{day} does not have 5 questions"
     prompts = [q["prompt"] for day in days for q in calendar[day]]
-    assert len(prompts) == 900
-    assert len(set(prompts)) == 900, "duplicate questions in the calendar"
+    assert len(prompts) == 5 * len(days)
+    assert len(set(prompts)) == len(prompts), "duplicate questions in the calendar"
 
 
 def test_map_variant_note_is_cornered_and_dismissible():
@@ -198,6 +202,34 @@ def test_globe_mount_falls_back_when_the_globe_never_becomes_ready():
     assert ".onGlobeReady(" in view, "globe readiness is not hooked"
     assert "if (!globeReady" in view and "enableFlat()" in view, "no readiness watchdog falls back to flat"
     assert "clearTimeout(readyTimer)" in view, "readiness watch is not stood down on ready/destroy"
+
+
+def test_trainer_copy_follows_the_mounted_tier():
+    # The trainer's step copy is written for the 3D globe ("turned to
+    # the country and zoomed in", "Still zoomed in on …"), but when
+    # the mount falls back to the flat tier the player sees the whole
+    # world with the country marked — the copy must not claim a zoom
+    # that isn't there (verified live Dec 4, 2026, after PR #57 made
+    # the fallback reachable). Contract: mountMap reports the flat
+    # tier through onTier, and the zoom steps rewrite their subs.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "onTier = null" in view, "mountMap has no tier callback"
+    flat = view[view.index("function enableFlat()"):]
+    assert "onTier('flat')" in flat, "the flat fallback does not report its tier"
+    # The caption bar already speaks for the flat study view itself.
+    assert "Study the view — the country is in this region" in flat, "flat study caption regressed"
+    # One tier further down (Copilot review): if the map image itself
+    # fails, enableCoordinates hides the flat map — it must report
+    # that too, or the flat wording claims a map that isn't there.
+    coords = view[view.index("function enableCoordinates()"):]
+    assert "onTier('coords')" in coords, "the coordinate fallback does not report its tier"
+    globe = (ROOT / "static" / "globe.js").read_text()
+    assert "The globe is turned to the country and zoomed in" in globe, "globe-tier step 1 copy changed"
+    assert "The country is marked on the map. Where in the world are we?" in globe, "no flat-tier step 1 copy"
+    assert "Still zoomed in on" in globe, "globe-tier step 3 copy changed"
+    assert "The whole world is on the map — no zoom." in globe, "no flat-tier step 3 copy"
+    assert "The map won't load on this device — enter the coordinates of" in globe, "no coordinate-tier step 3 copy"
+    assert globe.count("onTier: (tier)") == 2, "both zoom steps must follow the mounted tier"
 
 
 def test_question_data_is_not_publicly_downloadable():
