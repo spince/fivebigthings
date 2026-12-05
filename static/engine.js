@@ -48,11 +48,31 @@ function scorePinGuess(answer, pin) {
 // Geo: is a point inside a country outline, and how far outside is it?
 // polys = [polygon, ...], polygon = [outer ring, ...holes], ring = [[lng, lat], ...]
 // (the shape of GLOBE_BORDERS in globe-borders.js).
-function inRing(pt, ring) { // ray casting
+// A ring's longitudes in a frame centered on frameLng, unwrapped
+// continuously: each vertex shifts by whole turns so its step from
+// the previous vertex stays within ±180°. Wrapping vertices
+// independently instead streaks any ring that crosses the frame's
+// antimeridian into a false edge through the pin — a South Atlantic
+// pin scored "inside Australia" that way (Copilot, PR #61). With the
+// unwrap, a ring stays whole wherever the pin sits.
+function unwrapRing(ring, frameLng) {
+  const rel = (lng) => ((lng - frameLng + 540) % 360) - 180;
+  const out = new Array(ring.length);
+  let prev = null;
+  for (let i = 0; i < ring.length; i++) {
+    let r = rel(ring[i][0]);
+    if (prev !== null) r = prev + (((r - prev + 540) % 360) - 180);
+    out[i] = r;
+    prev = r;
+  }
+  return out;
+}
+function inRing(pt, ring) { // ray casting, in the pin's unwrapped frame (pin at 0)
+  const lngs = unwrapRing(ring, pt.lng);
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
-    if ((yi > pt.lat) !== (yj > pt.lat) && pt.lng < (xj - xi) * (pt.lat - yi) / (yj - yi) + xi) inside = !inside;
+    const xi = lngs[i], yi = ring[i][1], xj = lngs[j], yj = ring[j][1];
+    if ((yi > pt.lat) !== (yj > pt.lat) && 0 < (xj - xi) * (pt.lat - yi) / (yj - yi) + xi) inside = !inside;
   }
   return inside;
 }
@@ -62,14 +82,23 @@ function inPolygons(pt, polys) {
 function kmToPolygons(pt, polys) {
   // Local equirectangular projection around the point: accurate enough for scoring.
   const kx = 111.32 * Math.cos(pt.lat * Math.PI / 180), ky = 110.57;
-  const proj = ([lng, lat]) => [((lng - pt.lng + 540) % 360 - 180) * kx, (lat - pt.lat) * ky];
   let best = Infinity;
   for (const poly of polys) for (const ring of poly) {
-    for (let i = 1; i < ring.length; i++) {
-      const [ax, ay] = proj(ring[i - 1]), [bx, by] = proj(ring[i]);
-      const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
-      const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
-      best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+    const lngs = unwrapRing(ring, pt.lng);
+    // The unwrapped ring is one of three neighboring longitude copies;
+    // which copy it lands on depends on the ring's starting vertex, so
+    // measure against all three and keep the nearest — the distance is
+    // then the same however the ring happens to be rotated in the data
+    // (Copilot review, PR #61).
+    for (const shift of [-360, 0, 360]) {
+      const ox = shift * kx;
+      for (let i = 1; i < ring.length; i++) {
+        const ax = lngs[i - 1] * kx + ox, ay = (ring[i - 1][1] - pt.lat) * ky;
+        const bx = lngs[i] * kx + ox, by = (ring[i][1] - pt.lat) * ky;
+        const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+        const t = len2 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+        best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+      }
     }
   }
   return best;
@@ -83,6 +112,24 @@ function kmOutside(pt, polys, graceKm = 0) {
 }
 
 function scoreQuestion(q, value) { return q.type === 'map' ? scorePinGuess(q.answer, value) : scoreNumberGuess(q.answer, value); }
+
+// Junior country pins: the Globe trainer's border law (PR #41) brought
+// to Junior. A "drop a pin on the country" question names its country
+// by GLOBE_BORDERS id (q.country), and any pin inside the outline — or
+// within the grace band below, since the simplified Natural Earth
+// borders sit off the real coast — earns full marks with distanceKm 0.
+// A pin outside falls back to the ordinary distance-to-center curve
+// unchanged, so near misses still score like pins do. Borders are
+// passed in (not read from a global) so this stays node-testable;
+// callers without the border data get the plain distance law.
+const COUNTRY_BORDER_GRACE_KM = 15;
+function scoreJuniorQuestion(q, value, borders) {
+  if (q.type === 'map' && value && q.country && borders && borders[q.country]
+      && kmOutside(value, borders[q.country], COUNTRY_BORDER_GRACE_KM) === 0) {
+    return { base: 100, distanceKm: 0 };
+  }
+  return scoreQuestion(q, value);
+}
 
 // Default choice cards for number/percent questions (MB-006). The 1x card
 // is the exact answer, decimals and all, so it can always be picked. The
@@ -211,4 +258,4 @@ function imperializeQuestion(q) {
   return { ...q, answer, unit: to, title: swapUnit(q.title), prompt: swapUnit(q.prompt), explanation };
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { multiplierFor, maxPointsFor, haversineKm, inPolygons, kmToPolygons, kmOutside, scoreNumberGuess, scorePinGuess, scoreQuestion, defaultChoices, numberChoices, createSession, imperializeQuestion, isAntipode };
+if (typeof module !== 'undefined' && module.exports) module.exports = { multiplierFor, maxPointsFor, haversineKm, inPolygons, kmToPolygons, kmOutside, scoreNumberGuess, scorePinGuess, scoreQuestion, scoreJuniorQuestion, COUNTRY_BORDER_GRACE_KM, defaultChoices, numberChoices, createSession, imperializeQuestion, isAntipode };

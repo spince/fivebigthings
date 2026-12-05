@@ -269,3 +269,109 @@ test('every junior number question gets four good cards', () => {
     junior[set].forEach((q, i) => { if (q.type !== 'map') assertGoodChoices(q, `junior ${set} #${i + 1} ${q.id}`); });
   }
 });
+
+// Junior country pins: the trainer's border law (PR #41) — a pin
+// anywhere inside the country earns full marks, where the old
+// center-distance law docked an on-country pin (a kangaroo pin on
+// Australia scored 291/300, "343 km away").
+function loadBorders() {
+  return new Function(fs.readFileSync(new URL('../../static/globe-borders.js', import.meta.url), 'utf8') + '; return GLOBE_BORDERS;')();
+}
+function juniorQuestions() {
+  return JSON.parse(fs.readFileSync(new URL('../../data/junior-questions.json', import.meta.url), 'utf8'));
+}
+
+test('junior country pins: anywhere inside the country earns full marks', () => {
+  const { scoreJuniorQuestion, COUNTRY_BORDER_GRACE_KM } = require('../../static/engine.js');
+  const borders = loadBorders();
+  const junior = juniorQuestions();
+  const kangaroo = junior.daily.find((q) => q.id === 'jr-kangaroo');
+  const panda = junior.practice.find((q) => q.id === 'jr-panda');
+  assert.equal(kangaroo.country, 'aus');
+  assert.equal(panda.country, 'chn');
+  assert.equal(COUNTRY_BORDER_GRACE_KM, 15); // the trainer's grace band
+  // Interior Australia (near Alice Springs) and coastal Sydney both
+  // sit inside the outline: base 100, distance 0 — not the old curve.
+  for (const pin of [{ lat: -23.8, lng: 133.88 }, { lat: -33.87, lng: 151.21 }]) {
+    assert.deepEqual(scoreJuniorQuestion(kangaroo, pin, borders), { base: 100, distanceKm: 0 });
+  }
+  // Chengdu, deep inside China, for the panda question.
+  assert.deepEqual(scoreJuniorQuestion(panda, { lat: 30.67, lng: 104.06 }, borders), { base: 100, distanceKm: 0 });
+  // End to end through a session on the Junior strategy: the kangaroo
+  // slot is Q5 (x3), and an in-country pin pays the full 300.
+  const s = createSession({ questions: junior.daily, score: (q, v) => scoreJuniorQuestion(q, v, borders) });
+  for (const q of junior.daily.slice(0, 4)) { s.submit(q.answer); s.advance(); }
+  const entry = s.submit({ lat: -23.8, lng: 133.88 });
+  assert.equal(entry.points, 300);
+  assert.equal(entry.distanceKm, 0);
+});
+
+test('junior country pins: outside pins and borderless play keep the distance law', () => {
+  const { scoreJuniorQuestion, scoreQuestion } = require('../../static/engine.js');
+  const borders = loadBorders();
+  const kangaroo = juniorQuestions().daily.find((q) => q.id === 'jr-kangaroo');
+  // Tasman Sea, ~155 km off the Brisbane coast: outside the grace
+  // band, so the ordinary center-distance curve scores it, untouched.
+  const sea = { lat: -27.5, lng: 155.0 };
+  assert.deepEqual(scoreJuniorQuestion(kangaroo, sea, borders), scorePinGuess(kangaroo.answer, sea));
+  assert.ok(scoreJuniorQuestion(kangaroo, sea, borders).distanceKm > 0);
+  // No border data loaded (e.g. the asset failed): same distance law.
+  const interior = { lat: -23.8, lng: 133.88 };
+  assert.deepEqual(scoreJuniorQuestion(kangaroo, interior, null), scorePinGuess(kangaroo.answer, interior));
+  // A map question with no country keeps distance scoring under Junior.
+  const plain = { type: 'map', answer: { lat: 0, lng: 0 }, unit: 'km' };
+  assert.deepEqual(scoreJuniorQuestion(plain, { lat: 1, lng: 1 }, borders), scorePinGuess(plain.answer, { lat: 1, lng: 1 }));
+  // Number questions pass straight through the Junior strategy.
+  assert.deepEqual(scoreJuniorQuestion({ type: 'number', answer: 8, unit: 'legs' }, 8, borders), scoreNumberGuess(8, 8));
+  // No pin yet is still "no answer yet".
+  assert.equal(scoreJuniorQuestion(kangaroo, null, borders), null);
+  // Regular mode never learned the border law: the same in-country pin
+  // still scores by distance through the default strategy.
+  const regular = scoreQuestion(kangaroo, interior);
+  assert.ok(regular.distanceKm > 100 && regular.base < 100, `regular scored ${JSON.stringify(regular)}`);
+});
+
+test('country borders: antimeridian-safe projection (Copilot, PR #61)', () => {
+  const { inPolygons, kmOutside, scoreJuniorQuestion } = require('../../static/engine.js');
+  const borders = loadBorders();
+  const junior = juniorQuestions();
+  const kangaroo = junior.daily.find((q) => q.id === 'jr-kangaroo');
+  const panda = junior.practice.find((q) => q.id === 'jr-panda');
+  // The two pins Copilot showed scoring a false 100: independently
+  // wrapped vertices streaked the far country's outline through them.
+  const atlantic = { lat: -33.7, lng: -45 }; // South Atlantic, for Australia
+  assert.ok(kmOutside(atlantic, borders.aus, 15) > 1000, `aus from Atlantic: ${kmOutside(atlantic, borders.aus, 15)}`);
+  assert.notDeepEqual(scoreJuniorQuestion(kangaroo, atlantic, borders), { base: 100, distanceKm: 0 });
+  const bahamas = { lat: 23, lng: -75 }; // near the Bahamas, for China
+  assert.ok(kmOutside(bahamas, borders.chn, 15) > 1000, `chn from Bahamas: ${kmOutside(bahamas, borders.chn, 15)}`);
+  assert.notDeepEqual(scoreJuniorQuestion(panda, bahamas, borders), { base: 100, distanceKm: 0 });
+  // A ring stored across the antimeridian stays one piece: pins just
+  // either side of the dateline are inside it, a pin half a world
+  // away is thousands of km from it, not zero.
+  const dateline = [[[[170, 0], [-170, 0], [-170, 10], [170, 10], [170, 0]]]];
+  assert.equal(inPolygons({ lat: 5, lng: 179 }, dateline), true);
+  assert.equal(inPolygons({ lat: 5, lng: -179 }, dateline), true);
+  assert.equal(kmOutside({ lat: 5, lng: 180 }, dateline, 15), 0);
+  assert.ok(kmOutside({ lat: 5, lng: 0 }, dateline, 15) > 5000);
+  // Sanity across the strait: just off Alaska is close to the USA outline.
+  const bering = kmOutside({ lat: 64, lng: -170 }, borders.usa, 15);
+  assert.ok(bering > 0 && bering < 200, `usa from Bering Strait: ${bering}`);
+});
+
+test('country borders: distance does not depend on the ring starting vertex', () => {
+  const { kmToPolygons, kmOutside } = require('../../static/engine.js');
+  // The dateline rectangle above, measured from {5, -5}: the near edge
+  // is 165° of longitude away (~18,298 km). The unwrapped ring lands on
+  // a different longitude copy depending on which vertex the data
+  // starts at; minimizing across copies must make every rotation of
+  // the same closed ring measure the same.
+  const ring = [[170, 0], [-170, 0], [-170, 10], [170, 10]];
+  const pin = { lat: 5, lng: -5 };
+  const distances = ring.map((_, k) => {
+    const r = ring.slice(k).concat(ring.slice(0, k)); r.push(r[0]);
+    return kmToPolygons(pin, [[r]]);
+  });
+  for (const d of distances) assert.ok(Math.abs(d - 18298) < 5, `rotation measured ${d}`);
+  assert.ok(Math.max(...distances) - Math.min(...distances) < 0.001, `rotations disagree: ${distances}`);
+  assert.ok(kmOutside(pin, [[[...ring, ring[0]]]], 15) > 18000);
+});

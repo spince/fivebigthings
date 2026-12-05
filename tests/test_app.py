@@ -111,6 +111,26 @@ def test_practice_and_junior_apis_return_five():
         assert len(resp.get_json()["questions"]) == 5, path
 
 
+def test_junior_country_pins_are_wired():
+    # Junior country pins score by the border, not the center (the Globe
+    # trainer's law, PR #41): the APIs must carry each map question's
+    # GLOBE_BORDERS id, the ids must exist in the shipped border data,
+    # and the Junior page must load the borders before its script scores
+    # with the country-aware strategy.
+    daily = client.get("/api/junior").get_json()["questions"]
+    practice = client.get("/api/junior-practice").get_json()["questions"]
+    by_id = {q["id"]: q for q in daily + practice}
+    assert by_id["jr-kangaroo"]["country"] == "aus"
+    assert by_id["jr-panda"]["country"] == "chn"
+    borders = (ROOT / "static" / "globe-borders.js").read_text()
+    for cid in ("aus", "chn"):
+        assert f'"{cid}"' in borders
+    html = (ROOT / "static" / "junior.html").read_text()
+    assert html.index("/static/globe-borders.js") < html.index("/static/junior.js")
+    junior = (ROOT / "static" / "junior.js").read_text()
+    assert "scoreJuniorQuestion" in junior
+
+
 def test_static_assets_are_immutable():
     resp = client.get("/static/style.css")
     assert resp.status_code == 200
