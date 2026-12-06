@@ -322,3 +322,46 @@ def test_junior_hints_show_only_on_request():
     ladder = js[js.index("const ladder = ["):]
     assert ladder.index("q.junior.comparison") < ladder.index("q.hint"), "comparison is not the first hint"
     assert 'class="hint-box hidden"' in js, "the hint box is visible before a hint is asked for"
+
+
+# ---- MB-099: client bug fixes from Issue #65 Phase 1a ----
+
+def test_share_confirms_on_the_pressed_button():
+    # The lock screen's button is #resume-share; shareScore() used to read
+    # only #share-button, so a successful share threw on null and showed
+    # "Could not share just now". Contract: callers pass the pressed
+    # button, and the fallback lookup includes #resume-share.
+    js = (ROOT / "static" / "app.js").read_text()
+    share = js[js.index("async function shareScore("):js.index("function mapReveal(")]
+    assert "const button = $('#share-button')" not in share, "shareScore reads only #share-button again"
+    assert "$('#resume-share')" in share, "lock-screen button is not a share target"
+    assert "button.textContent" not in share, "share writes to a button that may be null"
+    assert "shareScore(saved.score, saved.breakdown, 'daily', e.currentTarget)" in js, "lock screen does not pass its button"
+
+
+def test_only_mode_buttons_switch_modes():
+    # The Junior/Globe nav links are anchors without data-mode; a listener
+    # on every .nav-link fired loadMode(undefined) and /api/practice.
+    js = (ROOT / "static" / "app.js").read_text()
+    assert "querySelectorAll('button.nav-link[data-mode]').forEach((b) => b.onclick" in js
+    assert "querySelectorAll('.nav-link').forEach((b) => b.onclick" not in js, "nav listener is unscoped again"
+
+
+def test_load_mode_handles_failures_and_stale_responses():
+    # A failed /api/daily or /api/practice left the question area blank,
+    # and a slow response could overwrite a newer mode switch.
+    js = (ROOT / "static" / "app.js").read_text()
+    load = js[js.index("async function loadMode("):]
+    assert "try {" in load and "showLoadError(mode, error)" in load, "no error UI on a failed load"
+    assert "const seq = ++loadSeq" in load and "if (seq !== loadSeq) return" in load, "no stale-response guard"
+    err = js[js.index("function showLoadError("):js.index("async function loadMode(")]
+    assert "onclick = () => loadMode(mode)" in err, "error UI has no retry"
+    assert "textContent = error && error.message" in err, "server error text is not inserted as plain text"
+
+
+def test_enter_submits_a_typed_guess():
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "onEnter = null" in view and "event.key !== 'Enter'" in view and "event.isComposing" in view
+    for page in ("app.js", "junior.js"):
+        js = (ROOT / "static" / page).read_text()
+        assert "onEnter: () => { if (!session.locked) submitAnswer(); }" in js, f"{page} does not submit on Enter"

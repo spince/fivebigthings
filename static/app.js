@@ -16,7 +16,9 @@ function dateText() { return new Intl.DateTimeFormat('en-US', { weekday: 'long',
 // early or late depending on where the player lives.
 function localDateText(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 async function api(path) {
-  const response = await fetch(path);
+  let response;
+  try { response = await fetch(path); }
+  catch (e) { throw new Error("Couldn't reach Five Big Things."); } // network down: the browser's own text ("Failed to fetch") means nothing to a player
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
   return data;
@@ -54,7 +56,7 @@ function renderQuestion() {
   } else if (session.index < 2) {
     view = mountChoices(area, defaultChoices(q), { onPick: (value, label) => { $('#hint-text').textContent = `Selected: ${label}`; } });
   } else {
-    view = mountInput(area, q);
+    view = mountInput(area, q, { onEnter: () => { if (!session.locked) submitAnswer(); } });
   }
 }
 
@@ -89,7 +91,7 @@ function showResults() {
   const rows = breakdown.map((item) => `<div class="result-line"><span>${item.title}</span><b>${item.points} / ${item.maxPoints}</b></div>`).join('');
   panel.innerHTML = `<div class="result-kicker">${state.mode === 'daily' ? 'TODAY, IN NUMBERS' : 'PRACTICE COMPLETE'}</div><div class="result-main"><h2>${total >= 800 ? 'Sharp eyes.' : total >= 500 ? 'Pretty good perspective.' : 'A world of things to learn.'}</h2><div class="result-score">${total}<span style="font:12px var(--mono);color:#c8d5c2"> / 1,000</span></div></div><div class="result-list">${rows}</div><div class="result-actions"><button class="button button-light" id="share-button">Share my score ↗</button>${state.mode === 'practice' ? '<button class="button button-outline" id="again-button">Another practice round</button>' : ''}</div>`;
   panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  $('#share-button').onclick = () => shareScore(total, breakdown, state.mode);
+  $('#share-button').onclick = (e) => shareScore(total, breakdown, state.mode, e.currentTarget);
   if ($('#again-button')) $('#again-button').onclick = () => loadMode('practice');
   if (state.mode === 'daily') {
     // Save the answers and the questions as played (imperialized), so
@@ -99,7 +101,7 @@ function showResults() {
   }
 }
 
-async function shareScore(score, breakdown = session.questions.map((q, i) => ({ title: q.title, points: session.answers[i]?.points || 0, maxPoints: session.answers[i]?.maxPoints || maxPointsFor(i) })), mode = state.mode) {
+async function shareScore(score, breakdown = session.questions.map((q, i) => ({ title: q.title, points: session.answers[i]?.points || 0, maxPoints: session.answers[i]?.maxPoints || maxPointsFor(i) })), mode = state.mode, button = null) {
   const shareDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric' }).format(new Date());
   const marks = breakdown.map((item) => {
     const result = Math.round(100 * item.points / item.maxPoints);
@@ -108,7 +110,11 @@ async function shareScore(score, breakdown = session.questions.map((q, i) => ({ 
   }).join(' ');
   const round = mode === 'daily' ? '' : ' · Practice';
   const text = `${location.origin} ${shareDate}${round}\n${marks}\nFinal score: ${score}/1,000`;
-  const button = $('#share-button');
+  // The confirmation goes on the button that was pressed: #share-button
+  // on the results panel, #resume-share on the same-day lock screen
+  // (MB-099 — the lock screen has no #share-button, so a successful
+  // share threw on null and showed "Could not share just now").
+  const label = (text) => { const b = button || $('#share-button') || $('#resume-share'); if (b) b.textContent = text; };
   // Keep a copy of the full score text available in case a native share target
   // chooses to include only the link. The Web Share API leaves target behavior
   // up to the platform, so this gives every device the same pasteable result.
@@ -116,8 +122,8 @@ async function shareScore(score, breakdown = session.questions.map((q, i) => ({ 
   try {
     if (navigator.share) {
       await navigator.share({ title: 'Five Big Things score', text });
-      if (await copied) button.textContent = 'Score text copied too ✓';
-    } else if (await copied) { button.textContent = 'Copied to clipboard ✓'; }
+      if (await copied) label('Score text copied too ✓');
+    } else if (await copied) { label('Copied to clipboard ✓'); }
     else { throw new Error('Clipboard unavailable'); }
   } catch (e) { if (e.name !== 'AbortError') alert('Could not share just now.'); }
 }
@@ -236,7 +242,29 @@ function renderReview() {
   if ($('#review-back')) $('#review-back').onclick = () => { review.index--; renderReview(); };
 }
 
+// Rapid Today/Practice switching can leave two loads in flight; only the
+// latest may render. Each load takes a ticket and drops its result if a
+// newer one started while it waited (MB-099).
+let loadSeq = 0;
+
+// A failed load (offline, a 503 for an unscheduled day, a 400 for a
+// device clock that's off by more than a day) gets a message and a
+// Retry instead of a blank question area (MB-099).
+function showLoadError(mode, error) {
+  if (view && view.destroy) view.destroy();
+  view = null;
+  $('#answer-feedback').classList.add('hidden');
+  $('#progress-label').textContent = 'COULD NOT LOAD';
+  $('#progress-fill').style.width = '0%';
+  $('#question-area').innerHTML = `<div class="load-error" role="alert" style="padding:30px 0;text-align:center"><div class="question-title">SOMETHING WENT WRONG</div><h2 class="question-prompt" style="margin:16px auto" data-role="load-error-message"></h2><p style="font-size:12px;color:#85897e">${navigator.onLine === false ? 'You appear to be offline. Reconnect and try again.' : 'Check your connection, and that your device\'s date and time are right, then try again.'}</p></div>`;
+  $('[data-role="load-error-message"]').textContent = error && error.message ? error.message : 'Something went wrong. Please try again.';
+  $('#points-note').innerHTML = mode === 'daily' ? 'Round total: <b>1,000 points</b>' : 'Practice: <b>all for fun</b>';
+  $('#submit-button').textContent = 'Try again ↻';
+  $('#submit-button').onclick = () => loadMode(mode);
+}
+
 async function loadMode(mode) {
+  const seq = ++loadSeq;
   state.mode = mode;
   state.entered = [];
   review = null;
@@ -258,25 +286,35 @@ async function loadMode(mode) {
       $('#submit-button').textContent = 'Practice round ↗';
       $('#submit-button').onclick = () => loadMode('practice');
       $('#question-area').innerHTML = `<div style="padding:30px 0;text-align:center"><div class="question-title">TODAY'S ROUND IS IN THE BOOKS</div><h2 class="question-prompt" style="margin:16px auto">You scored ${saved.score} out of 1,000.</h2><p style="font-size:12px;color:#85897e">Come back tomorrow for five fresh questions, or head to practice.</p><button class="button button-primary" style="margin:20px auto 0" id="resume-share">Share today's score ↗</button>${saved.answers && saved.questions ? '<button class="button button-outline" style="margin:10px auto 0" id="resume-review">Review my answers ↺</button>' : ''}</div>`;
-      $('#resume-share').onclick = () => shareScore(saved.score, saved.breakdown, 'daily');
+      $('#resume-share').onclick = (e) => shareScore(saved.score, saved.breakdown, 'daily', e.currentTarget);
       if ($('#resume-review')) $('#resume-review').onclick = () => startReview(saved);
       $('#progress-label').textContent = 'ROUND COMPLETE';
       $('#progress-fill').style.width = '100%';
       return;
     }
-    const data = await api('/api/daily?date=' + today);
-    session.reset(data.questions.map(imperializeQuestion));
+  }
+  let data;
+  try {
+    data = await api(mode === 'daily' ? '/api/daily?date=' + localDateText() : '/api/practice');
+  } catch (error) {
+    if (seq === loadSeq) showLoadError(mode, error);
+    return;
+  }
+  if (seq !== loadSeq) return; // a newer load started while this one waited
+  session.reset(data.questions.map(imperializeQuestion));
+  if (mode === 'daily') {
     state.date = data.date;
     $('#date-label').textContent = new Date(data.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase();
   } else {
-    const data = await api('/api/practice');
-    session.reset(data.questions.map(imperializeQuestion));
     $('#date-label').textContent = 'NO SCOREBOARD · ALL FOR FUN';
   }
   renderQuestion();
 }
 
-document.querySelectorAll('.nav-link').forEach((b) => b.onclick = () => loadMode(b.dataset.mode));
+// Only the mode buttons switch modes; the Junior and Globe nav links are
+// plain anchors and must just navigate (MB-099 — they used to fire
+// loadMode(undefined) and a stray /api/practice request on the way out).
+document.querySelectorAll('button.nav-link[data-mode]').forEach((b) => b.onclick = () => loadMode(b.dataset.mode));
 $('#practice-cta').onclick = () => loadMode('practice');
 $('#footer-date').textContent = dateText();
 const startMode = new URLSearchParams(location.search).get('mode');
