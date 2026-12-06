@@ -258,6 +258,22 @@ def test_late_globe_ready_does_not_overwrite_flat_instructions():
     assert guard < ready.index("classList.remove('globe-loading')"), "late-ready guard runs after the loading-state update"
 
 
+def test_globe_watch_allows_grace_after_texture_download_completes():
+    # Copilot re-review on PR #63: a resource-timing entry marks
+    # download completion, not decoding or globe initialisation. The
+    # old watch fell back at its first 6 s check if the texture had
+    # finished at 5.9 s, even though onGlobeReady at 6.1 s was a
+    # healthy load. Contract: the watch records when it first sees
+    # the completed download and only falls back once a stall grace
+    # period has elapsed since then (the 25 s hard cap still applies).
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "GLOBE_READY_STALL_MS" in view, "no post-download stall grace period"
+    watch = view[view.index("const watchReady"):]
+    watch = watch[:watch.index("if (!globeReady)")]
+    assert "downloadedAt" in watch, "watch does not record when the download was first seen complete"
+    assert "now - downloadedAt >= GLOBE_READY_STALL_MS) { enableFlat();" in watch, "watch falls back on the first completed-download sample, not after the stall grace"
+
+
 def test_trainer_copy_follows_the_mounted_tier():
     # The trainer's step copy is written for the 3D globe ("turned to
     # the country and zoomed in", "Still zoomed in on …"), but when
