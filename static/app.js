@@ -300,6 +300,9 @@ async function loadMode(mode) {
   if (view && view.destroy) view.destroy();
   view = null;
   $('#submit-button').onclick = null;
+  // Clear the old question too: a destroyed map keeps its click listener.
+  $('#question-area').innerHTML = '<div class="question-title" style="padding:30px 0;text-align:center">LOADING…</div>';
+  $('#answer-feedback').classList.add('hidden');
   $('#result-panel').classList.add('hidden');
   document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   if (mode === 'daily') {

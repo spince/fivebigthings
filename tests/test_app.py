@@ -368,6 +368,7 @@ def test_load_mode_handles_failures_and_stale_responses():
     # The previous round's input is dropped before the next one loads.
     assert load.index("view.destroy()") < load.index("await api("), "stale input stays live while loading"
     assert load.index("$('#submit-button').onclick = null") < load.index("await api("), "a stale retry stays live while loading"
+    assert load.index("$('#question-area').innerHTML") < load.index("await api("), "the old question stays clickable while loading"
 
 
 def test_enter_submits_a_typed_guess():
