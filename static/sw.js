@@ -67,15 +67,19 @@ self.addEventListener('fetch', (event) => {
   }
 
   // --- Practice APIs: network-first, cache fallback (timeless content) ---
+  // Cached under the bare path: /api/practice carries a changing
+  // ?seen= token (MB-109), and keying on the full URL would pile up an
+  // entry per request and miss them all offline. Offline replays the
+  // last practice round fetched.
   if (sameOrigin && (url.pathname === '/api/practice' || url.pathname === '/api/junior-practice')) {
     event.respondWith(
       fetch(request)
         .then((res) => {
           const copy = res.clone();
-          caches.open(RUNTIME_CACHE).then((c) => c.put(request, copy));
+          if (res.ok) caches.open(RUNTIME_CACHE).then((c) => c.put(url.pathname, copy));
           return res;
         })
-        .catch(() => caches.match(request).then((hit) => hit || new Response(
+        .catch(() => caches.match(url.pathname).then((hit) => hit || new Response(
           JSON.stringify({ error: 'You are offline and no practice round is cached yet.' }),
           { status: 503, headers: { 'Content-Type': 'application/json' } }
         )))
