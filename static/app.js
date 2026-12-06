@@ -274,9 +274,11 @@ async function loadMode(mode) {
   state.entered = [];
   review = null;
   session.reset([]);
-  // Drop the previous round's view now, so its input can't submit while the next one loads.
+  // Drop the previous round's view and button action now, so neither can act
+  // while the next one loads (a stale "Try again" would undo this switch).
   if (view && view.destroy) view.destroy();
   view = null;
+  $('#submit-button').onclick = null;
   $('#result-panel').classList.add('hidden');
   document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   if (mode === 'daily') {
