@@ -197,22 +197,24 @@ function readSavedDaily() {
   } catch { return null; }
 }
 
-// Practice draws whole past daily rounds (MB-109). This browser keeps the
-// dates it has practiced and sends them back as ?exclude= so the next
-// round is a fresh one; the server resets the pool once all are seen.
-const practiceKey = 'fivebigthings-practice-seen-v1';
-const PRACTICE_SEEN_MAX = 60; // matches the server's PRACTICE_EXCLUDE_MAX
-function practiceSeen() {
-  try { const seen = JSON.parse(localStorage.getItem(practiceKey) || '[]'); return Array.isArray(seen) ? seen.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)) : []; } catch { return []; }
+// Practice draws whole past daily rounds (MB-109). The server tracks this
+// browser's current cycle in an opaque token (`seen`); we store it with the
+// round just played and send both back, so every round comes up once before
+// any repeats, and a new cycle never opens with the round just played.
+const practiceKey = 'fivebigthings-practice-v2';
+function practiceState() {
+  try { const s = JSON.parse(localStorage.getItem(practiceKey) || '{}'); return s && typeof s === 'object' ? s : {}; } catch { return {}; }
 }
 function practicePath() {
-  const seen = practiceSeen();
-  return seen.length ? `/api/practice?exclude=${seen.join(',')}` : '/api/practice';
+  const { seen, last } = practiceState(), params = new URLSearchParams();
+  if (typeof seen === 'string' && seen) params.set('seen', seen);
+  if (typeof last === 'string' && last) params.set('last', last);
+  const query = params.toString();
+  return query ? '/api/practice?' + query : '/api/practice';
 }
-function rememberPractice(day) {
-  if (!day) return; // the fixed fallback round has no date
-  const seen = practiceSeen().filter((d) => d !== day).concat(day).slice(-PRACTICE_SEEN_MAX);
-  try { localStorage.setItem(practiceKey, JSON.stringify(seen)); } catch { /* storage full or blocked: repeats are harmless */ }
+function rememberPractice(data) {
+  if (!data.date) return; // the fixed fallback round has no date
+  try { localStorage.setItem(practiceKey, JSON.stringify({ seen: data.seen || '', last: data.date })); } catch { /* storage full or blocked: repeats are harmless */ }
 }
 
 // ---------- review: click through today's round, answers pre-filled ----------
@@ -288,7 +290,7 @@ async function loadMode(mode) {
     $('#date-label').textContent = new Date(data.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase();
   } else {
     const data = await api(practicePath());
-    rememberPractice(data.date);
+    rememberPractice(data);
     session.reset(data.questions.map(imperializeQuestion));
     $('#date-label').textContent = 'NO SCOREBOARD · ALL FOR FUN';
   }

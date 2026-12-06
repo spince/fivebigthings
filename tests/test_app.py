@@ -340,23 +340,46 @@ def test_practice_serves_a_whole_past_round(monkeypatch):
     assert len(seen) > 1, "practice keeps serving the same round"
 
 
+def _practice(seen="", last=""):
+    query = "&".join(f"{k}={v}" for k, v in (("seen", seen), ("last", last)) if v)
+    return client.get("/api/practice" + ("?" + query if query else "")).get_json()
+
+
+def test_practice_seen_token_round_trips():
+    days = {"2026-10-22", "2026-10-29", "2027-04-19"}
+    assert app_module.decode_seen(app_module.encode_seen(days)) == days
+    assert app_module.encode_seen([]) == ""
+    for junk in ("", "!!!", "a", "%%%%"):
+        assert app_module.decode_seen(junk) == set(), junk
+
+
 def test_practice_skips_rounds_already_seen(monkeypatch):
     _pin_today(monkeypatch, 2026, 10, 30)  # eligible: 2026-10-22 .. 2026-10-28
     eligible = app_module.practice_dates(app_module.date.today())
     assert eligible == [f"2026-10-{d}" for d in range(22, 29)]
     keep = "2026-10-25"
-    exclude = ",".join(d for d in eligible if d != keep)
+    token = app_module.encode_seen(d for d in eligible if d != keep)
     for _ in range(10):
-        assert client.get(f"/api/practice?exclude={exclude}").get_json()["date"] == keep
+        assert _practice(token)["date"] == keep
 
 
-def test_practice_restarts_without_repeating_the_last_round(monkeypatch):
-    _pin_today(monkeypatch, 2026, 10, 30)
+def test_practice_plays_every_round_once_per_cycle(monkeypatch):
+    # The full calendar, well past any fixed cap: a whole cycle never
+    # repeats, the next cycle never opens with the round just played, and
+    # the second cycle is just as repeat-free as the first.
+    _pin_today(monkeypatch, 2027, 4, 21)
     eligible = app_module.practice_dates(app_module.date.today())
-    order = [d for d in eligible if d != "2026-10-28"] + ["2026-10-28"]  # 10-28 played last
-    for _ in range(20):
-        day = client.get("/api/practice?exclude=" + ",".join(order)).get_json()["date"]
-        assert day in eligible and day != "2026-10-28"
+    assert len(eligible) > 100
+    seen, last = "", ""
+    for cycle in range(2):
+        played = []
+        for _ in eligible:
+            payload = _practice(seen, last)
+            if played == [] and cycle:
+                assert payload["date"] != last, "a new cycle opened with the round just played"
+            played.append(payload["date"])
+            seen, last = payload["seen"], payload["date"]
+        assert sorted(played) == eligible, f"cycle {cycle} repeated a round before playing them all"
 
 
 def test_practice_falls_back_when_no_round_is_old_enough(monkeypatch):
@@ -366,9 +389,9 @@ def test_practice_falls_back_when_no_round_is_old_enough(monkeypatch):
     assert payload["questions"] == app_module.PRACTICE_QUESTIONS
 
 
-def test_practice_cache_is_keyed_by_path_not_exclude_list():
+def test_practice_cache_is_keyed_by_path_not_query():
     sw = (ROOT / "static" / "sw.js").read_text()
     block = sw[sw.index("// --- Practice APIs"):sw.index("// --- Navigations")]
     assert "c.put(url.pathname, copy)" in block and "caches.match(url.pathname)" in block
     js = (ROOT / "static" / "app.js").read_text()
-    assert "api(practicePath())" in js and "rememberPractice(data.date)" in js
+    assert "api(practicePath())" in js and "rememberPractice(data)" in js

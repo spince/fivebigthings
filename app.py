@@ -1,3 +1,5 @@
+import base64
+import binascii
 import hashlib
 import json
 import mimetypes
@@ -124,7 +126,13 @@ def daily():
 # two days behind. Whole rounds keep the slot structure (four number
 # questions, then a map pin; the first two shown as choice cards).
 PRACTICE_MIN_AGE_DAYS = 2
-PRACTICE_EXCLUDE_MAX = 60  # how many seen dates a client may send back
+# The rounds a browser has played this cycle travel as a compact token: a
+# bitmask of day offsets from PRACTICE_EPOCH, base64url-encoded (about one
+# character per six days of calendar). The server builds it; the client only
+# stores it and sends it back, so the whole cycle is tracked however long the
+# calendar grows.
+PRACTICE_EPOCH = date(2026, 10, 22)  # the calendar's first day; never move it
+PRACTICE_TOKEN_MAX = 4096  # characters: ~24,000 days, far beyond the calendar
 
 
 def practice_dates(today):
@@ -132,20 +140,47 @@ def practice_dates(today):
     return [day for day in QUESTION_CALENDAR if day <= cutoff]
 
 
+def decode_seen(token):
+    token = token[:PRACTICE_TOKEN_MAX]
+    try:
+        raw = base64.urlsafe_b64decode(token + "=" * (-len(token) % 4))
+    except (ValueError, binascii.Error):
+        return set()
+    return {
+        (PRACTICE_EPOCH + timedelta(days=i)).isoformat()
+        for i in range(len(raw) * 8)
+        if raw[i >> 3] >> (i & 7) & 1
+    }
+
+
+def encode_seen(days):
+    offsets = [(date.fromisoformat(day) - PRACTICE_EPOCH).days for day in days]
+    offsets = [i for i in offsets if i >= 0]
+    if not offsets:
+        return ""
+    bits = bytearray(max(offsets) // 8 + 1)
+    for i in offsets:
+        bits[i >> 3] |= 1 << (i & 7)
+    return base64.urlsafe_b64encode(bytes(bits)).decode().rstrip("=")
+
+
 @app.get("/api/practice")
 def practice():
-    # ?exclude=YYYY-MM-DD,... lists past rounds this browser has already
-    # practiced, so the next round is a fresh one. Once every eligible
-    # round has been seen, the pool resets rather than running dry.
-    sent = [day for day in request.args.get("exclude", "").split(",") if day][-PRACTICE_EXCLUDE_MAX:]
-    seen, last = set(sent), (sent[-1] if sent else None)
+    # ?seen=<token> is this browser's current cycle and ?last= the round it
+    # just played. A fresh round comes from the unseen ones; once all are
+    # seen, a new cycle starts (never with the round just played) and the
+    # returned token holds only that round.
     eligible = practice_dates(date.today())
-    # After a full cycle, start over, but never hand back the round just played.
-    pool = [day for day in eligible if day not in seen] or [day for day in eligible if day != last] or eligible
+    seen = decode_seen(request.args.get("seen", "")) & set(eligible)
+    last = request.args.get("last")
+    unseen = [day for day in eligible if day not in seen]
+    pool = unseen or [day for day in eligible if day != last] or eligible
     if not pool:
-        return jsonify({"questions": PRACTICE_QUESTIONS, "date": None})
+        return jsonify({"questions": PRACTICE_QUESTIONS, "date": None, "seen": ""})
     day = random.choice(pool)
-    return jsonify({"questions": QUESTION_CALENDAR[day], "date": day})
+    cycle = (seen if unseen else set()) | {day}
+    return jsonify({"questions": QUESTION_CALENDAR[day], "date": day, "seen": encode_seen(cycle)})
+
 
 @app.get("/junior")
 def junior():

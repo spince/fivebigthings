@@ -68,7 +68,7 @@ self.addEventListener('fetch', (event) => {
 
   // --- Practice APIs: network-first, cache fallback (timeless content) ---
   // Cached under the bare path: /api/practice carries a changing
-  // ?exclude= list (MB-109), and keying on the full URL would pile up an
+  // ?seen= token (MB-109), and keying on the full URL would pile up an
   // entry per request and miss them all offline. Offline replays the
   // last practice round fetched.
   if (sameOrigin && (url.pathname === '/api/practice' || url.pathname === '/api/junior-practice')) {
