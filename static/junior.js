@@ -66,7 +66,7 @@ function renderQuestion() {
   const area = $('#answer-area');
   if (isChoice) view = mountChoices(area, choicesFor(q));
   else if (isMap) view = mountMap(area, { texture: EARTH, flatOnly: true, flatFill: true, chrome: false, coordinates: false });
-  else view = mountInput(area, q, { units: false });
+  else view = mountInput(area, q, { units: false, onEnter: () => { if (!session.locked) submitAnswer(); } });
 
   // --- helpers ---
   $('#btn-read').onclick = () => {
@@ -126,6 +126,7 @@ function showHint(html) { const b = $('#hint-box'); b.innerHTML = html; b.classL
 
 function submitAnswer() {
   const q = session.current(), isChoice = session.index < 2;
+  if (!q || !view) return;
   let value;
   if (q.type === 'map') value = view.read();
   else if (isChoice) { const raw = view.read(); value = raw === null ? null : Number(raw); }

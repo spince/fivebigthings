@@ -79,22 +79,33 @@ function viewFor(step, c) {
   return step <= 2 ? { lat: c.center.lat, lng: c.center.lng, altitude: c.zoomAltitude } : { lat: 18, lng: 8, altitude: 2.5 };
 }
 
+/* ---------- persistent globe slot (MB-101) ---------- */
+// Mount once in the fixed #map-area slot and retarget across steps via
+// mapView.update() — never reparenting the canvas element, which can
+// drop the WebGL context on mobile browsers.
+function syncMap(opts) {
+  if (!mapView) {
+    mapView = mountMap($('#map-area'), { texture: EARTH, coordinates: true, ...opts });
+  } else {
+    mapView.update(opts);
+  }
+}
+
 /* ---------- steps ---------- */
 function renderStep() {
   const c = state.country, s = session.index;
-  if (mapView) mapView.destroy();
-  mapView = null; choiceView = null;
+  choiceView = null;
   $('#mode-label').textContent = `STEP ${String(s + 1).padStart(2, '0')} OF 05`;
   $('#step-label').textContent = STEP_NAMES[s];
   $('#progress-fill').style.width = `${((s + 1) / 5) * 100}%`;
   $('#answer-feedback').classList.add('hidden');
   const btn = $('#submit-button');
   btn.textContent = 'Lock in ↗'; btn.onclick = submitStep;
-  const qa = $('#question-area');
+  const top = $('#prompt-top'), bottom = $('#prompt-bottom');
 
   if (s === 0) {
-    qa.innerHTML = `<div id="map-area"></div>
-      <div style="height:16px"></div>
+    top.innerHTML = '';
+    bottom.innerHTML = `<div style="height:16px"></div>
       <h2 class="step-prompt">What continent is this country in?</h2>
       <p class="step-sub">The globe is turned to the country and zoomed in. Where in the world are we?</p>
       <div id="choice-area"></div>`;
@@ -102,41 +113,41 @@ function renderStep() {
     // to the flat tier the whole world is shown with the country
     // marked instead, so the copy follows the tier (the caption bar
     // already does — enableFlat speaks for the flat study view).
-    const sub0 = qa.querySelector('.step-sub');
-    mapView = mountMap($('#map-area'), { texture: EARTH, caption: 'Study the globe — it is zoomed in on one country', interactive: false, view: viewFor(s, c), studyTarget: c.center, coordinates: false,
+    const sub0 = bottom.querySelector('.step-sub');
+    syncMap({ caption: 'Study the globe — it is zoomed in on one country', interactive: false, view: viewFor(s, c), studyTarget: c.center, onPin: null,
       onTier: (tier) => { if (tier === 'flat' && sub0) sub0.textContent = 'The country is marked on the map. Where in the world are we?'; } });
     choiceView = mountChoices($('#choice-area'), asChoices(continentChoices(c)));
   } else if (s === 1) {
-    qa.innerHTML = `<div id="map-area"></div>
-      <div style="height:16px"></div>
+    top.innerHTML = '';
+    bottom.innerHTML = `<div style="height:16px"></div>
       <h2 class="step-prompt">What is the capital of ${c.country}?</h2>
       <p class="step-sub">Yes — the country is <b>${c.country}</b>, in ${c.continent}. Now name its capital.</p>
       <div id="choice-area"></div>`;
-    mapView = mountMap($('#map-area'), { texture: EARTH, caption: 'Same view — the country from step 1', interactive: false, view: viewFor(s, c), studyTarget: c.center, coordinates: false });
+    syncMap({ caption: 'Same view — the country from step 1', interactive: false, view: viewFor(s, c), studyTarget: c.center, onPin: null, onTier: null });
     choiceView = mountChoices($('#choice-area'), asChoices(capitalChoices(c)));
   } else if (s === 2) {
-    qa.innerHTML = `<h2 class="step-prompt">Where is ${c.capital.name}?</h2>
-      <p class="step-sub">Still zoomed in on ${c.country}. Drop a pin where you think its capital sits.</p>
-      <div id="map-area"></div>`;
+    top.innerHTML = `<h2 class="step-prompt">Where is ${c.capital.name}?</h2>
+      <p class="step-sub">Still zoomed in on ${c.country}. Drop a pin where you think its capital sits.</p>`;
+    bottom.innerHTML = '';
     // Same tier rule as step 1: on the flat map there is no zoom —
     // the whole world is shown — so the sub follows the mount. One
     // tier further down, if the map image itself fails, only the
     // coordinate fields are shown and the sub must say so.
-    const sub2 = qa.querySelector('.step-sub');
-    mapView = mountMap($('#map-area'), { texture: EARTH, view: viewFor(s, c), onPin: pinPlaced,
+    const sub2 = top.querySelector('.step-sub');
+    syncMap({ interactive: true, view: viewFor(s, c), studyTarget: null, onPin: pinPlaced,
       onTier: (tier) => { if (!sub2) return;
         if (tier === 'flat') sub2.textContent = `The whole world is on the map — no zoom. Drop a pin in ${c.country} where you think its capital sits.`;
         else if (tier === 'coords') sub2.textContent = `The map won't load on this device — enter the coordinates of ${c.capital.name} instead.`; } });
   } else if (s === 3) {
-    qa.innerHTML = `<h2 class="step-prompt">Now find ${c.country}.</h2>
-      <p class="step-sub">Full globe. The zoom is gone — drop a pin on the country itself.</p>
-      <div id="map-area"></div>`;
-    mapView = mountMap($('#map-area'), { texture: EARTH, view: viewFor(s, c), onPin: pinPlaced });
+    top.innerHTML = `<h2 class="step-prompt">Now find ${c.country}.</h2>
+      <p class="step-sub">Full globe. The zoom is gone — drop a pin on the country itself.</p>`;
+    bottom.innerHTML = '';
+    syncMap({ interactive: true, view: viewFor(s, c), studyTarget: null, onPin: pinPlaced, onTier: null });
   } else {
     // Step 5 — MapTap style: the city name, and nothing else.
-    qa.innerHTML = `<div class="bare-prompt"><div class="city">${c.secondCity.name}</div><div class="sub">DROP A PIN · NO HINTS</div></div>
-      <div id="map-area"></div>`;
-    mapView = mountMap($('#map-area'), { texture: EARTH, view: viewFor(s, c), onPin: pinPlaced });
+    top.innerHTML = `<div class="bare-prompt"><div class="city">${c.secondCity.name}</div><div class="sub">DROP A PIN · NO HINTS</div></div>`;
+    bottom.innerHTML = '';
+    syncMap({ interactive: true, view: viewFor(s, c), studyTarget: null, onPin: pinPlaced, onTier: null });
   }
   $('#points-note').innerHTML = s === 4 ? `Final step: <b>${STEP_MAX[s]} points</b> — earned the hard way` : `This step: <b>${STEP_MAX[s]} points</b>`;
 }
@@ -236,4 +247,7 @@ function newSession() {
   renderStep();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+window.addEventListener('pagehide', (event) => {
+  if (!event.persisted && mapView) { mapView.destroy(); mapView = null; }
+});
 newSession();
