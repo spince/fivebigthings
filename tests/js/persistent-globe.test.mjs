@@ -169,7 +169,7 @@ function createHarness({ webgl = true } = {}) {
       Globe: webgl ? () => () => makeGlobeInstance() : undefined,
       requestAnimationFrame: requestAnimationFrameFake,
     },
-    document: { createElement: () => ({ getContext: () => (webgl ? {} : null) }) },
+    document: { createElement: () => ({ getContext: () => (webgl ? { getExtension: () => ({ loseContext() {} }) } : null) }) },
     performance: { now: () => 0, getEntriesByName: () => [] },
     Image: FakeImage,
     ResizeObserver: FakeResizeObserver,

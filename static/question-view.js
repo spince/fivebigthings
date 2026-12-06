@@ -35,7 +35,9 @@ function mountChoices(root, choices, { onPick, initialValue = null, readOnly = f
 // question's unit on read). read() returns {value, entered}: value is
 // in the question's unit ('' when blank, NaN when unparseable);
 // entered is {amount, unit} when a different unit was used, else null.
-function mountInput(root, q, { autofocus = true, units = true, initialValue = null, initialUnit = null, readOnly = false } = {}) {
+// onEnter: called when the player presses Enter in the box (the mode
+// decides what that does — lock in the guess).
+function mountInput(root, q, { autofocus = true, units = true, initialValue = null, initialUnit = null, readOnly = false, onEnter = null } = {}) {
   const active = units ? measureUnit(q.unit) : null;
   const picker = active ? `<div class="unit-picker" role="group" aria-label="Answer in your unit">${Object.keys(unitTableFor(q.unit)).map((u) => `<button type="button" class="unit-chip${u === active ? ' active' : ''}" data-unit="${u}">${u}</button>`).join('')}</div>` : '';
   // The input's id/name are unique to this question on purpose:
@@ -50,6 +52,13 @@ function mountInput(root, q, { autofocus = true, units = true, initialValue = nu
   if (initialValue === null || initialValue === undefined) input.value = '';
   let unitChoice = active;
   input.addEventListener('input', () => { const v = formatGuess(input.value); if (v !== input.value) input.value = v; });
+  // Enter locks in the guess (MB-099). Skipped mid-IME-composition, so
+  // confirming a composed character never submits by accident.
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing || readOnly || !onEnter) return;
+    event.preventDefault();
+    onEnter();
+  });
   root.querySelectorAll('.unit-chip').forEach((chip) => chip.addEventListener('click', () => {
     unitChoice = chip.dataset.unit;
     root.querySelectorAll('.unit-chip').forEach((c) => c.classList.toggle('active', c === chip));
@@ -127,6 +136,22 @@ const GLOBE_READY_CAP_MS = 25000;
 // Handle: read() → pin coords or null; reveal(guess, answer, opts);
 // setInstruction(text); lock(); flatImage(); update(opts); destroy().
 const DEFAULT_GLOBE_CAPTION = 'Drag to turn the globe · tap to place your pin';
+// WebGL support is probed once per page, and the probe's context is released
+// at once: /globe mounts a map five times per country, and every unreleased
+// probe context counted against the browser's limit (~8 on iOS Safari) until
+// GC ran (MB-100).
+let webglSupported = null;
+function hasWebGL() {
+  if (webglSupported !== null) return webglSupported;
+  try {
+    const gl = window.WebGLRenderingContext && (() => { const t = document.createElement('canvas'); return t.getContext('webgl') || t.getContext('experimental-webgl'); })();
+    webglSupported = !!gl;
+    const lose = gl && gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+  } catch (e) { webglSupported = false; }
+  return webglSupported;
+}
+
 function mountMap(root, {
   texture, caption = DEFAULT_GLOBE_CAPTION,
   interactive = true, view = null, controls = null,
@@ -407,8 +432,7 @@ function mountMap(root, {
 
   if (flatOnly) enableFlat();
   else {
-    const webgl = (() => { try { const t = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (t.getContext('webgl') || t.getContext('experimental-webgl'))); } catch (e) { return false; } })();
-    if (!webgl || typeof window.Globe !== 'function') { enableFlat(); }
+    if (!hasWebGL() || typeof window.Globe !== 'function') { enableFlat(); }
     else {
       // Skip the CORS image probe — it fails on Safari iOS for cross-origin
       // CDN assets (NASA) and incorrectly forces the flat fallback even when
@@ -416,12 +440,14 @@ function mountMap(root, {
       // Also defer past the current frame so the canvas has non-zero layout
       // dimensions before we query clientWidth/clientHeight (MB-068).
       setInstruction('Loading Earth imagery…');
+      // Both frames bail if the view was destroyed meanwhile, so a destroyed
+      // view never falls back to flat, fires onTier or attaches observers.
       requestAnimationFrame(() => {
-        if (!canvasEl.isConnected) return;
+        if (viewDestroyed || !canvasEl.isConnected) return;
         // If the canvas still has no width the element isn't painted yet —
         // give the browser one more frame (covers iOS WKWebView layout lag).
         if (canvasEl.clientWidth === 0) {
-          requestAnimationFrame(() => { if (canvasEl.isConnected) createGlobe(); else enableFlat(); });
+          requestAnimationFrame(() => { if (viewDestroyed) return; if (canvasEl.isConnected) createGlobe(); else enableFlat(); });
         } else {
           createGlobe();
         }
