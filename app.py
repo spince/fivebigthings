@@ -1,8 +1,9 @@
 import hashlib
-import os
 import json
-import re
 import mimetypes
+import os
+import random
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -116,9 +117,35 @@ def daily():
         return jsonify({"error": "That round is not scheduled yet.", "date": day}), 503
     return jsonify({"date": day, "questions": questions})
 
+# Practice serves whole past daily rounds (MB-109), so it grows by a round
+# a day instead of replaying one fixed set. Only rounds that are past for
+# every player qualify: /api/daily accepts a client date up to a day either
+# side of the server's UTC date, so a round is safely past only once it is
+# two days behind. Whole rounds keep the slot structure (four number
+# questions, then a map pin; the first two shown as choice cards).
+PRACTICE_MIN_AGE_DAYS = 2
+PRACTICE_EXCLUDE_MAX = 60  # how many seen dates a client may send back
+
+
+def practice_dates(today):
+    cutoff = (today - timedelta(days=PRACTICE_MIN_AGE_DAYS)).isoformat()
+    return [day for day in QUESTION_CALENDAR if day <= cutoff]
+
+
 @app.get("/api/practice")
 def practice():
-    return jsonify({"questions": PRACTICE_QUESTIONS})
+    # ?exclude=YYYY-MM-DD,... lists past rounds this browser has already
+    # practiced, so the next round is a fresh one. Once every eligible
+    # round has been seen, the pool resets rather than running dry.
+    sent = [day for day in request.args.get("exclude", "").split(",") if day][-PRACTICE_EXCLUDE_MAX:]
+    seen, last = set(sent), (sent[-1] if sent else None)
+    eligible = practice_dates(date.today())
+    # After a full cycle, start over, but never hand back the round just played.
+    pool = [day for day in eligible if day not in seen] or [day for day in eligible if day != last] or eligible
+    if not pool:
+        return jsonify({"questions": PRACTICE_QUESTIONS, "date": None})
+    day = random.choice(pool)
+    return jsonify({"questions": QUESTION_CALENDAR[day], "date": day})
 
 @app.get("/junior")
 def junior():

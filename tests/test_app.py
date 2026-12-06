@@ -322,3 +322,53 @@ def test_junior_hints_show_only_on_request():
     ladder = js[js.index("const ladder = ["):]
     assert ladder.index("q.junior.comparison") < ladder.index("q.hint"), "comparison is not the first hint"
     assert 'class="hint-box hidden"' in js, "the hint box is visible before a hint is asked for"
+
+
+# ---- MB-109: Practice serves whole past daily rounds ----
+
+def test_practice_serves_a_whole_past_round(monkeypatch):
+    _pin_today(monkeypatch, 2026, 12, 5)
+    seen = set()
+    for _ in range(25):
+        payload = client.get("/api/practice").get_json()
+        day = payload["date"]
+        # past for every timezone: at least two days behind the server's UTC date
+        assert day <= "2026-12-03", day
+        assert payload["questions"] == app_module.QUESTION_CALENDAR[day], "practice altered or mixed a round"
+        assert [q["type"] for q in payload["questions"]][-1] == "map" and len(payload["questions"]) == 5
+        seen.add(day)
+    assert len(seen) > 1, "practice keeps serving the same round"
+
+
+def test_practice_skips_rounds_already_seen(monkeypatch):
+    _pin_today(monkeypatch, 2026, 10, 30)  # eligible: 2026-10-22 .. 2026-10-28
+    eligible = app_module.practice_dates(app_module.date.today())
+    assert eligible == [f"2026-10-{d}" for d in range(22, 29)]
+    keep = "2026-10-25"
+    exclude = ",".join(d for d in eligible if d != keep)
+    for _ in range(10):
+        assert client.get(f"/api/practice?exclude={exclude}").get_json()["date"] == keep
+
+
+def test_practice_restarts_without_repeating_the_last_round(monkeypatch):
+    _pin_today(monkeypatch, 2026, 10, 30)
+    eligible = app_module.practice_dates(app_module.date.today())
+    order = [d for d in eligible if d != "2026-10-28"] + ["2026-10-28"]  # 10-28 played last
+    for _ in range(20):
+        day = client.get("/api/practice?exclude=" + ",".join(order)).get_json()["date"]
+        assert day in eligible and day != "2026-10-28"
+
+
+def test_practice_falls_back_when_no_round_is_old_enough(monkeypatch):
+    _pin_today(monkeypatch, 2026, 10, 23)  # the calendar starts 10-22: nothing two days old yet
+    payload = client.get("/api/practice").get_json()
+    assert payload["date"] is None
+    assert payload["questions"] == app_module.PRACTICE_QUESTIONS
+
+
+def test_practice_cache_is_keyed_by_path_not_exclude_list():
+    sw = (ROOT / "static" / "sw.js").read_text()
+    block = sw[sw.index("// --- Practice APIs"):sw.index("// --- Navigations")]
+    assert "c.put(url.pathname, copy)" in block and "caches.match(url.pathname)" in block
+    js = (ROOT / "static" / "app.js").read_text()
+    assert "api(practicePath())" in js and "rememberPractice(data.date)" in js
