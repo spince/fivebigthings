@@ -100,9 +100,12 @@ function mapVariantForDate(dateStr) {
 }
 
 // ---------- globe / map ----------
-// The globe's readiness watch: the first check after creation, and the
-// longest it waits on a texture that is still downloading (see createGlobe).
+// The globe's readiness watch: the first check after creation, the
+// grace it allows for decoding/initialisation after the texture's
+// download completes, and the longest it waits on a texture that is
+// still downloading (see createGlobe).
 const GLOBE_READY_GRACE_MS = 6000;
+const GLOBE_READY_STALL_MS = 3000;
 const GLOBE_READY_CAP_MS = 25000;
 // One presenter, three tiers: WebGL globe → flat map → coordinate
 // entry, falling back automatically. Options:
@@ -253,6 +256,11 @@ function mountMap(root, {
         // throws and used to force the flat fallback everywhere (MB-067)
         .enablePointerInteraction(interactive)
         .onGlobeReady(() => {
+          // A late readiness signal must not overwrite the fallback:
+          // if the readiness watch already dropped to flat (25 s cap)
+          // or the view was destroyed, the globe is hidden — its
+          // caption would contradict the tier actually on screen.
+          if (viewDestroyed || tier !== 'globe') return;
           globeReady = true;
           if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
           shellEl.classList.remove('globe-loading');
@@ -300,16 +308,26 @@ function mountMap(root, {
       // tier draws the same image, so it gains nothing while the bytes
       // are still on the way. So: once the texture's download has
       // finished (a resource-timing entry exists) and the globe still
-      // isn't ready, it's stalled — fall back. While it is still
-      // downloading, keep waiting, up to a hard cap.
+      // isn't ready after a further grace period, it's stalled — fall
+      // back. A resource-timing entry marks download completion, not
+      // decoding or globe initialisation, so the first completed-
+      // download sample alone is not a stall: a texture finishing at
+      // 5.9 s with onGlobeReady at 6.1 s is a healthy load. While it
+      // is still downloading, keep waiting, up to a hard cap.
       const startedAt = performance.now();
+      let downloadedAt = null;
       const textureDownloaded = () => { try { return performance.getEntriesByName(texture).length > 0; } catch (e) { return true; } };
       const watchReady = (delay) => {
         readyTimer = setTimeout(() => {
           readyTimer = null;
           if (globeReady || viewDestroyed || tier !== 'globe' || !canvasEl.isConnected) return;
-          if (textureDownloaded() || performance.now() - startedAt >= GLOBE_READY_CAP_MS) enableFlat();
-          else watchReady(1000);
+          const now = performance.now();
+          if (now - startedAt >= GLOBE_READY_CAP_MS) { enableFlat(); return; }
+          if (textureDownloaded()) {
+            if (downloadedAt === null) downloadedAt = now;
+            if (now - downloadedAt >= GLOBE_READY_STALL_MS) { enableFlat(); return; }
+            watchReady(500);
+          } else watchReady(1000);
         }, delay);
       };
       if (!globeReady) watchReady(GLOBE_READY_GRACE_MS);
