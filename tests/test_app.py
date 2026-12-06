@@ -416,3 +416,12 @@ def test_globe_releases_its_webgl_context():
     create = create[:create.index("\n  }\n")]
     assert "globe = window.Globe()(canvasEl);" in create, "createGlobe configures before keeping the instance"
     assert "globe = null" not in create, "createGlobe clears the globe before the fallback can dispose it"
+    # The WebGL probe runs once per page and releases its own context.
+    probe = view[view.index("function hasWebGL()"):view.index("function mountMap(")]
+    assert "if (webglSupported !== null) return webglSupported" in probe, "WebGL is probed on every mount"
+    assert "loseContext()" in probe, "the WebGL probe keeps its context"
+    assert view.count("getContext('webgl')") == 1, "a second, unreleased WebGL probe exists"
+    # A view destroyed before its deferred frames run must stay quiet.
+    mount = view[view.index("setInstruction('Loading Earth imagery"):]
+    mount = mount[:mount.index("return {")]
+    assert mount.count("if (viewDestroyed") == 2, "a deferred frame can act after destroy()"
