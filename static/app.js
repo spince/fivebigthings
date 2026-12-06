@@ -279,6 +279,7 @@ function showLoadError(mode, error) {
   if (view && view.destroy) view.destroy();
   view = null;
   $('#answer-feedback').classList.add('hidden');
+  $('#mode-label').textContent = mode === 'daily' ? 'DAILY ROUND' : 'PRACTICE';
   $('#progress-label').textContent = 'COULD NOT LOAD';
   $('#progress-fill').style.width = '0%';
   $('#question-area').innerHTML = `<div class="load-error" role="alert" style="padding:30px 0;text-align:center"><div class="question-title">SOMETHING WENT WRONG</div><h2 class="question-prompt" style="margin:16px auto" data-role="load-error-message"></h2><p style="font-size:12px;color:#85897e">${navigator.onLine === false ? 'You appear to be offline. Reconnect and try again.' : 'Check your connection, and that your device\'s date and time are right, then try again.'}</p></div>`;
@@ -333,8 +334,10 @@ async function loadMode(mode) {
   }
   if (seq !== loadSeq) return; // a newer load started while this one waited
   session.reset(data.questions.map(imperializeQuestion));
+  // The round's own date picks its map variant, so a past round keeps its
+  // presentation in Practice (null for the fixed fallback round).
+  state.date = data.date || null;
   if (mode === 'daily') {
-    state.date = data.date;
     $('#date-label').textContent = new Date(data.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }).toUpperCase();
   } else {
     rememberPractice(data);

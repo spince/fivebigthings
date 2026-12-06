@@ -356,6 +356,10 @@ def test_load_mode_handles_failures_and_stale_responses():
     err = js[js.index("function showLoadError("):js.index("async function loadMode(")]
     assert "onclick = () => loadMode(mode)" in err, "error UI has no retry"
     assert "textContent = error && error.message" in err, "server error text is not inserted as plain text"
+    assert "$('#mode-label').textContent" in err, "the error screen keeps the previous mode's header"
+    # Practice keeps a past round's map variant: the round's own date reaches state.date.
+    after = load[load.index("if (seq !== loadSeq) return"):]
+    assert after.index("state.date = data.date") < after.index("if (mode === 'daily')"), "practice rounds inherit the last Daily's date"
     # A body that fails to decode, or decodes without questions, must hit the same error UI.
     api = js[js.index("async function api("):js.index("function renderQuestion(")]
     assert "response.json().catch" not in api, "api() swallows body-read failures"
