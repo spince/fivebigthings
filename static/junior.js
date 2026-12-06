@@ -50,7 +50,6 @@ function renderQuestion() {
   $('#question-area').innerHTML = `
     <div class="emoji-big">${q.junior.emoji}</div>
     <h2 class="question-prompt">${q.prompt}</h2>
-    <div class="compare-card"><span style="font-size:22px">🤔</span><span><b>Think of it like this:</b> ${q.junior.comparison}</span></div>
     <div id="answer-area"></div>
     ${isMap ? '<p style="font-size:14px;color:#9a9d93;text-align:center;margin:10px 0 0">Tap the map to drop your pin 📍</p>' : ''}
     <div class="helpers">
@@ -75,14 +74,25 @@ function renderQuestion() {
     if (isChoice) t += ' Your choices are: ' + choicesFor(q).map((c) => c.label).join(', ') + '.';
     speak(t);
   };
-  $('#btn-hint').onclick = () => {
-    const box = $('#hint-box');
-    state.hintLevel = Math.min(3, state.hintLevel + 1);
-    const texts = [null, `💡 <b>Nudge:</b> ${q.hint}`, `💡💡 <b>Bigger hint:</b> ${q.junior.hint2}`, `🌟 <b>Super hint:</b> ${q.junior.superHint}`];
-    box.innerHTML = texts[state.hintLevel];
-    box.classList.remove('hidden');
-    $('#btn-hint').textContent = state.hintLevel === 1 ? '💡 Bigger hint' : state.hintLevel === 2 ? '🌟 Super hint' : '🌟 Super hint used';
-    if (state.hintLevel === 3) $('#btn-hint').disabled = true;
+  // Hints show only when asked for. The comparison ("Think of it like
+  // this") used to sit under every prompt and often gave the answer
+  // away ("as many legs as two dogs"), so it is now the first rung of
+  // the ladder, mildest first. Each press shows the next rung, and the
+  // button is relabeled with the rung that comes after it.
+  const ladder = [
+    { label: '💡 Hint', text: q.junior.comparison && `🤔 <b>Think of it like this:</b> ${q.junior.comparison}` },
+    { label: '💡 Another hint', text: q.hint && `💡 <b>Nudge:</b> ${q.hint}` },
+    { label: '💡💡 Bigger hint', text: q.junior.hint2 && `💡💡 <b>Bigger hint:</b> ${q.junior.hint2}` },
+    { label: '🌟 Super hint', text: q.junior.superHint && `🌟 <b>Super hint:</b> ${q.junior.superHint}` },
+  ].filter((rung) => rung.text);
+  if (!ladder.length) $('#btn-hint').remove();
+  else $('#btn-hint').onclick = () => {
+    if (state.hintLevel >= ladder.length) return;
+    showHint(ladder[state.hintLevel].text);
+    state.hintLevel += 1;
+    const next = ladder[state.hintLevel];
+    $('#btn-hint').textContent = next ? next.label : '🌟 All hints used';
+    $('#btn-hint').disabled = !next;
     $('#btn-hint').classList.add('used');
   };
   $('#btn-easier').onclick = () => {

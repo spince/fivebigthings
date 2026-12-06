@@ -309,3 +309,16 @@ def test_question_data_is_not_publicly_downloadable():
         assert client.get(path).status_code == 404, path
     for key in app_module.ASSETS:
         assert not key.endswith(("question-calendar.json", "junior-questions.json")), key
+
+
+def test_junior_hints_show_only_on_request():
+    # The "Think of it like this" comparison used to render under every
+    # Junior prompt and often gave the answer away; hints now appear
+    # only from the Hint button. Contract: the question markup carries
+    # no comparison, and the comparison is the first rung of the ladder.
+    js = (ROOT / "static" / "junior.js").read_text()
+    render = js[js.index("$('#question-area').innerHTML"):js.index("const area = $('#answer-area')")]
+    assert "comparison" not in render, "the comparison renders with the question again"
+    ladder = js[js.index("const ladder = ["):]
+    assert ladder.index("q.junior.comparison") < ladder.index("q.hint"), "comparison is not the first hint"
+    assert 'class="hint-box hidden"' in js, "the hint box is visible before a hint is asked for"
