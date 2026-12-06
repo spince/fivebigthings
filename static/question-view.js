@@ -135,6 +135,22 @@ const GLOBE_READY_CAP_MS = 25000;
 //                follow the tier that actually mounted
 // Handle: read() → pin coords or null; reveal(guess, answer, opts);
 // setInstruction(text); lock(); flatImage(); destroy().
+// WebGL support is probed once per page, and the probe's context is released
+// at once: /globe mounts a map five times per country, and every unreleased
+// probe context counted against the browser's limit (~8 on iOS Safari) until
+// GC ran (MB-100).
+let webglSupported = null;
+function hasWebGL() {
+  if (webglSupported !== null) return webglSupported;
+  try {
+    const gl = window.WebGLRenderingContext && (() => { const t = document.createElement('canvas'); return t.getContext('webgl') || t.getContext('experimental-webgl'); })();
+    webglSupported = !!gl;
+    const lose = gl && gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+  } catch (e) { webglSupported = false; }
+  return webglSupported;
+}
+
 function mountMap(root, {
   texture, caption = 'Drag to turn the globe · tap to place your pin',
   interactive = true, view = null, controls = null,
@@ -375,8 +391,7 @@ function mountMap(root, {
 
   if (flatOnly) enableFlat();
   else {
-    const webgl = (() => { try { const t = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (t.getContext('webgl') || t.getContext('experimental-webgl'))); } catch (e) { return false; } })();
-    if (!webgl || typeof window.Globe !== 'function') { enableFlat(); }
+    if (!hasWebGL() || typeof window.Globe !== 'function') { enableFlat(); }
     else {
       // Skip the CORS image probe — it fails on Safari iOS for cross-origin
       // CDN assets (NASA) and incorrectly forces the flat fallback even when
@@ -384,12 +399,14 @@ function mountMap(root, {
       // Also defer past the current frame so the canvas has non-zero layout
       // dimensions before we query clientWidth/clientHeight (MB-068).
       setInstruction('Loading Earth imagery…');
+      // Both frames bail if the view was destroyed meanwhile, so a destroyed
+      // view never falls back to flat, fires onTier or attaches observers.
       requestAnimationFrame(() => {
-        if (!canvasEl.isConnected) return;
+        if (viewDestroyed || !canvasEl.isConnected) return;
         // If the canvas still has no width the element isn't painted yet —
         // give the browser one more frame (covers iOS WKWebView layout lag).
         if (canvasEl.clientWidth === 0) {
-          requestAnimationFrame(() => { if (canvasEl.isConnected) createGlobe(); else enableFlat(); });
+          requestAnimationFrame(() => { if (viewDestroyed) return; if (canvasEl.isConnected) createGlobe(); else enableFlat(); });
         } else {
           createGlobe();
         }
