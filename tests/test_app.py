@@ -224,6 +224,24 @@ def test_globe_mount_falls_back_when_the_globe_never_becomes_ready():
     assert "clearTimeout(readyTimer)" in view, "readiness watch is not stood down on ready/destroy"
 
 
+
+def test_slow_globe_texture_waits_instead_of_going_flat():
+    # Dec 5, 2026: on a cold cache the multi-MB NASA texture took longer
+    # than the readiness watch, so trainer step 1 dropped to the flat
+    # map while steps 3 and 5 (warm cache) got the globe. The flat tier
+    # draws the same image, so falling back mid-download gains nothing.
+    # Contract: fall back only once the texture has downloaded (a
+    # resource-timing entry) or a hard cap passes; show a loading state
+    # meanwhile; and preload the texture on the trainer page.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "performance.getEntriesByName(texture)" in view, "watch no longer checks whether the texture is still downloading"
+    assert "GLOBE_READY_CAP_MS" in view, "no hard cap on waiting for the globe"
+    assert "classList.add('globe-loading')" in view and "classList.remove('globe-loading')" in view, "no globe loading state"
+    page = (ROOT / "static" / "globe.html").read_text()
+    globe_js = (ROOT / "static" / "globe.js").read_text()
+    texture = re.search(r"const EARTH = '([^']+)'", globe_js).group(1)
+    assert f'rel="preload" as="image" crossorigin="anonymous" href="{texture}"' in page, "trainer page does not preload the globe texture"
+
 def test_trainer_copy_follows_the_mounted_tier():
     # The trainer's step copy is written for the 3D globe ("turned to
     # the country and zoomed in", "Still zoomed in on …"), but when
