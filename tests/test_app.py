@@ -323,6 +323,64 @@ def test_junior_hints_show_only_on_request():
     assert 'class="hint-box hidden"' in js, "the hint box is visible before a hint is asked for"
 
 
+# ---- MB-099: client bug fixes from Issue #65 Phase 1a ----
+
+def test_share_confirms_on_the_pressed_button():
+    # The lock screen's button is #resume-share; shareScore() used to read
+    # only #share-button, so a successful share threw on null and showed
+    # "Could not share just now". Contract: callers pass the pressed
+    # button, and the fallback lookup includes #resume-share.
+    js = (ROOT / "static" / "app.js").read_text()
+    share = js[js.index("async function shareScore("):js.index("function mapReveal(")]
+    assert "const button = $('#share-button')" not in share, "shareScore reads only #share-button again"
+    assert "$('#resume-share')" in share, "lock-screen button is not a share target"
+    assert "button.textContent" not in share, "share writes to a button that may be null"
+    assert "shareScore(saved.score, saved.breakdown, 'daily', e.currentTarget)" in js, "lock screen does not pass its button"
+
+
+def test_only_mode_buttons_switch_modes():
+    # The Junior/Globe nav links are anchors without data-mode; a listener
+    # on every .nav-link fired loadMode(undefined) and /api/practice.
+    js = (ROOT / "static" / "app.js").read_text()
+    assert "querySelectorAll('button.nav-link[data-mode]').forEach((b) => b.onclick" in js
+    assert "querySelectorAll('.nav-link').forEach((b) => b.onclick" not in js, "nav listener is unscoped again"
+
+
+def test_load_mode_handles_failures_and_stale_responses():
+    # A failed /api/daily or /api/practice left the question area blank,
+    # and a slow response could overwrite a newer mode switch.
+    js = (ROOT / "static" / "app.js").read_text()
+    load = js[js.index("async function loadMode("):]
+    assert "try {" in load and "showLoadError(mode, error)" in load, "no error UI on a failed load"
+    assert "const seq = ++loadSeq" in load and "if (seq !== loadSeq) return" in load, "no stale-response guard"
+    err = js[js.index("function showLoadError("):js.index("async function loadMode(")]
+    assert "onclick = () => loadMode(mode)" in err, "error UI has no retry"
+    assert "textContent = error && error.message" in err, "server error text is not inserted as plain text"
+    assert "$('#mode-label').textContent" in err, "the error screen keeps the previous mode's header"
+    # Practice keeps a past round's map variant: the round's own date reaches state.date.
+    after = load[load.index("if (seq !== loadSeq) return"):]
+    assert after.index("state.date = data.date") < after.index("if (mode === 'daily')"), "practice rounds inherit the last Daily's date"
+    # A body that fails to decode, or decodes without questions, must hit the same error UI.
+    api = js[js.index("async function api("):js.index("function renderQuestion(")]
+    assert "response.json().catch" not in api, "api() swallows body-read failures"
+    guarded = load[load.index("try {"):load.index("} catch (error)")]
+    assert "Array.isArray(data.questions)" in guarded, "a body without questions escapes the error UI"
+    # The previous round's input is dropped before the next one loads.
+    assert load.index("view.destroy()") < load.index("await api("), "stale input stays live while loading"
+    assert load.index("$('#submit-button').onclick = null") < load.index("await api("), "a stale retry stays live while loading"
+    assert load.index("$('#question-area').innerHTML") < load.index("await api("), "the old question stays clickable while loading"
+
+
+def test_enter_submits_a_typed_guess():
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "onEnter = null" in view and "event.key !== 'Enter'" in view and "event.isComposing" in view
+    for page in ("app.js", "junior.js"):
+        js = (ROOT / "static" / page).read_text()
+        assert "onEnter: () => { if (!session.locked) submitAnswer(); }" in js, f"{page} does not submit on Enter"
+        submit = js[js.index("function submitAnswer() {"):]
+        assert "if (!q || !view) return;" in submit[:300], f"{page} submits with no question on screen"
+
+
 # ---- MB-109: Practice serves whole past daily rounds ----
 
 def test_practice_serves_a_whole_past_round(monkeypatch):
@@ -393,7 +451,7 @@ def test_practice_cache_is_keyed_by_path_not_query():
     block = sw[sw.index("// --- Practice APIs"):sw.index("// --- Navigations")]
     assert "c.put(url.pathname, copy)" in block and "caches.match(url.pathname)" in block
     js = (ROOT / "static" / "app.js").read_text()
-    assert "api(practicePath())" in js and "rememberPractice(data)" in js
+    assert "practicePath())" in js and "rememberPractice(data)" in js
 
 
 def test_globe_releases_its_webgl_context():

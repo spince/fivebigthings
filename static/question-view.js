@@ -35,7 +35,9 @@ function mountChoices(root, choices, { onPick, initialValue = null, readOnly = f
 // question's unit on read). read() returns {value, entered}: value is
 // in the question's unit ('' when blank, NaN when unparseable);
 // entered is {amount, unit} when a different unit was used, else null.
-function mountInput(root, q, { autofocus = true, units = true, initialValue = null, initialUnit = null, readOnly = false } = {}) {
+// onEnter: called when the player presses Enter in the box (the mode
+// decides what that does — lock in the guess).
+function mountInput(root, q, { autofocus = true, units = true, initialValue = null, initialUnit = null, readOnly = false, onEnter = null } = {}) {
   const active = units ? measureUnit(q.unit) : null;
   const picker = active ? `<div class="unit-picker" role="group" aria-label="Answer in your unit">${Object.keys(unitTableFor(q.unit)).map((u) => `<button type="button" class="unit-chip${u === active ? ' active' : ''}" data-unit="${u}">${u}</button>`).join('')}</div>` : '';
   // The input's id/name are unique to this question on purpose:
@@ -50,6 +52,13 @@ function mountInput(root, q, { autofocus = true, units = true, initialValue = nu
   if (initialValue === null || initialValue === undefined) input.value = '';
   let unitChoice = active;
   input.addEventListener('input', () => { const v = formatGuess(input.value); if (v !== input.value) input.value = v; });
+  // Enter locks in the guess (MB-099). Skipped mid-IME-composition, so
+  // confirming a composed character never submits by accident.
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing || readOnly || !onEnter) return;
+    event.preventDefault();
+    onEnter();
+  });
   root.querySelectorAll('.unit-chip').forEach((chip) => chip.addEventListener('click', () => {
     unitChoice = chip.dataset.unit;
     root.querySelectorAll('.unit-chip').forEach((c) => c.classList.toggle('active', c === chip));
