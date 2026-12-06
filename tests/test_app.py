@@ -242,6 +242,22 @@ def test_slow_globe_texture_waits_instead_of_going_flat():
     texture = re.search(r"const EARTH = '([^']+)'", globe_js).group(1)
     assert f'rel="preload" as="image" crossorigin="anonymous" href="{texture}"' in page, "trainer page does not preload the globe texture"
 
+def test_late_globe_ready_does_not_overwrite_flat_instructions():
+    # Copilot review on PR #63: if the texture finishes after the
+    # 25-second cap, enableFlat() has already hidden the globe, but
+    # globe.gl can still fire onGlobeReady afterwards — without a
+    # guard that callback replaced the flat instructions with the
+    # globe caption. Contract: the readiness callback returns early
+    # when the view is destroyed or the tier is no longer 'globe',
+    # before any UI update.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    ready = view[view.index(".onGlobeReady("):]
+    ready = ready[:ready.index("});")]
+    guard = ready.index("if (viewDestroyed || tier !== 'globe') return;")
+    assert guard < ready.index("setInstruction(caption)"), "late-ready guard runs after the caption overwrite"
+    assert guard < ready.index("classList.remove('globe-loading')"), "late-ready guard runs after the loading-state update"
+
+
 def test_trainer_copy_follows_the_mounted_tier():
     # The trainer's step copy is written for the 3D globe ("turned to
     # the country and zoomed in", "Still zoomed in on …"), but when

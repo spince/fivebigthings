@@ -253,6 +253,11 @@ function mountMap(root, {
         // throws and used to force the flat fallback everywhere (MB-067)
         .enablePointerInteraction(interactive)
         .onGlobeReady(() => {
+          // A late readiness signal must not overwrite the fallback:
+          // if the readiness watch already dropped to flat (25 s cap)
+          // or the view was destroyed, the globe is hidden — its
+          // caption would contradict the tier actually on screen.
+          if (viewDestroyed || tier !== 'globe') return;
           globeReady = true;
           if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
           shellEl.classList.remove('globe-loading');
