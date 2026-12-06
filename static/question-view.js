@@ -162,7 +162,7 @@ function mountMap(root, {
   root.innerHTML = `<div class="globe-shell${flatFill ? ' flat-fill' : ''}">
     <div class="globe-canvas" data-role="canvas" aria-label="Interactive Earth globe"></div>
     <div class="flat-map hidden" data-role="flat" role="img" aria-label="World map. Click to place your pin"><div class="flat-surface" data-role="surface"><span class="flat-pin guess-pin hidden"></span><span class="flat-pin target-pin hidden"></span></div></div>
-    ${coordinates ? `<div class="coordinate-entry hidden" data-role="coords"><span class="coordinate-title">Map unavailable on this device</span><span class="coordinate-copy">Enter the coordinates of your best guess.</span><div class="coordinate-fields"><label>Latitude<input data-role="lat" type="number" min="-90" max="90" step="any" placeholder="0°"></label><label>Longitude<input data-role="lng" type="number" min="-180" max="180" step="any" placeholder="0°"></label></div><button data-role="coord-submit" class="button button-primary" type="button">Place pin ↗</button></div>` : ''}
+    <div class="coordinate-entry hidden" data-role="coords"><span class="coordinate-title">Map unavailable on this device</span><span class="coordinate-copy">Enter the coordinates of your best guess.</span><div class="coordinate-fields"><label>Latitude<input data-role="lat" type="number" min="-90" max="90" step="any" placeholder="0°"></label><label>Longitude<input data-role="lng" type="number" min="-180" max="180" step="any" placeholder="0°"></label></div><button data-role="coord-submit" class="button button-primary" type="button">Place pin ↗</button></div>
     ${variantLabel ? `<div class="map-variant-note" data-role="variant-note"><span>Today's map: <b>${variantLabel}</b>${flatVariant && flatVariant.southUp ? ' · south at the top' : ''}</span><button type="button" class="map-variant-close" data-role="variant-close" aria-label="Dismiss the map note">×</button></div>` : ''}
     ${chrome ? `<div class="globe-prompt"><span class="globe-live-dot"></span><span data-role="instruction">${caption}</span></div><div class="globe-credit">Earth imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noreferrer">NASA Blue Marble</a></div>` : ''}
   </div>`;
@@ -250,7 +250,7 @@ function mountMap(root, {
     });
   }
   function probeFlatTexture() {
-    if (!coordsEl || textureProbed) return;
+    if (!coordinates || !coordsEl || textureProbed) return;
     textureProbed = true;
     // No <img> anymore — probe the texture plainly (no CORS) just to
     // learn whether the last-resort coordinate tier is needed.
@@ -285,6 +285,7 @@ function mountMap(root, {
   function syncFlatState() {
     if (!initialPin || !pin) hideFlatPins();
     if (!interactive) {
+      tier = 'flat';
       if (coordsEl) coordsEl.classList.add('hidden');
       flatEl.classList.remove('hidden');
       layoutSurface();
@@ -301,12 +302,13 @@ function mountMap(root, {
       enableCoordinates();
       return;
     }
+    tier = 'flat';
     if (coordsEl) coordsEl.classList.add('hidden');
     flatEl.classList.remove('hidden');
     layoutSurface();
     setInstruction('Tap the world map to place your pin');
     bindFlatClick();
-    if (coordinates && coordsEl) probeFlatTexture();
+    probeFlatTexture();
   }
   function createGlobe() {
     try {
@@ -421,9 +423,9 @@ function mountMap(root, {
     try { if (renderer) { renderer.dispose(); renderer.forceContextLoss(); } } catch (e) { /* context already lost */ }
     if (renderer && renderer.domElement && renderer.domElement.parentNode) renderer.domElement.remove();
   }
-  if (coordinates && coordsEl) {
+  if (coordsEl) {
     coordsEl.querySelector('[data-role="coord-submit"]').addEventListener('click', () => {
-      if (locked) return;
+      if (locked || !coordinates) return;
       const lat = Number(coordsEl.querySelector('[data-role="lat"]').value), lng = Number(coordsEl.querySelector('[data-role="lng"]').value);
       if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) { setInstruction('Latitude: −90 to 90 · longitude: −180 to 180'); return; }
       setPin({ lat, lng });

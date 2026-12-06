@@ -369,10 +369,47 @@ test('MB-101: flat texture failure stays flat on study steps and promotes to coo
   assert.equal(root.querySelector('[data-role="lat"]').value, '');
   assert.equal(root.querySelector('[data-role="lng"]').value, '');
 
-  // Next country Step 1 (non-interactive): hides coords form again.
+  // Next country Step 1 (non-interactive): hides coords form and resets tier to flat.
   mv.update({ interactive: false, studyTarget: { lat: 36, lng: 138 }, onTier: null });
+  assert.equal(mv.tier(), 'flat');
   assert.equal(root.querySelector('[data-role="coords"]').classList.contains('hidden'), true);
   assert.equal(root.querySelector('[data-role="flat"]').classList.contains('hidden'), false);
+});
+
+test('MB-101: Copilot review — enabling coordinates after mount works, and disabling coordinates resets tier to flat', () => {
+  const h = createHarness({ webgl: false });
+  const root = createMapRoot();
+  const tiers = [];
+
+  // Mounted with coordinates: false (like a study-only step) — no probe runs yet.
+  const mv = h.mountMap(root, {
+    texture: 'https://example.test/missing.jpg',
+    interactive: false,
+    coordinates: false,
+    studyTarget: { lat: 46, lng: 2 },
+  });
+  assert.equal(h.images.length, 0);
+
+  // Later update enables coordinates: probe starts, failure promotes to coords, and submit works.
+  mv.update({ interactive: true, coordinates: true, studyTarget: null, onTier: (t) => tiers.push(t) });
+  assert.equal(h.images.length, 1);
+  h.images[0].trigger('error');
+  assert.equal(mv.tier(), 'coords');
+  assert.equal(tiers.at(-1), 'coords');
+  root.querySelector('[data-role="lat"]').value = '12.5';
+  root.querySelector('[data-role="lng"]').value = '34.5';
+  root.querySelector('[data-role="coord-submit"]').dispatch('click');
+  assert.deepEqual({ ...mv.read() }, { lat: 12.5, lng: 34.5 });
+
+  // Disabling coordinates returns to flat tier so guess markers and reveals render.
+  mv.update({ interactive: true, coordinates: false, studyTarget: null, onTier: null });
+  assert.equal(mv.tier(), 'flat');
+  assert.equal(root.querySelector('[data-role="flat"]').classList.contains('hidden'), false);
+  const surface = root.querySelector('[data-role="surface"]');
+  surface.dispatch('click', { clientX: 300, clientY: 150 });
+  assert.equal(root.querySelector('.guess-pin').classList.contains('hidden'), false);
+  mv.reveal({ lat: 0, lng: 0 }, { lat: 10, lng: 10 });
+  assert.equal(root.querySelector('.target-pin').classList.contains('hidden'), false);
 });
 
 test('MB-101: globe.html fixes #map-area between #prompt-top and #prompt-bottom (no canvas reparenting)', () => {
