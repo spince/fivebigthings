@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { multiplierFor, maxPointsFor, haversineKm, scoreNumberGuess, scorePinGuess, defaultChoices, createSession, imperializeQuestion, isAntipode } = require('../../static/engine.js');
+const { multiplierFor, maxPointsFor, haversineKm, scoreNumberGuess, scorePinGuess, defaultChoices, createSession, imperializeQuestion, isAntipode, unitLabel, singularUnit } = require('../../static/engine.js');
 
 test('the ladder is x1 x1 x2 x3 x3 = 100/100/200/300/300', () => {
   assert.deepEqual([0, 1, 2, 3, 4].map(multiplierFor), [1, 1, 2, 3, 3]);
@@ -374,4 +374,29 @@ test('country borders: distance does not depend on the ring starting vertex', ()
   for (const d of distances) assert.ok(Math.abs(d - 18298) < 5, `rotation measured ${d}`);
   assert.ok(Math.max(...distances) - Math.min(...distances) < 0.001, `rotations disagree: ${distances}`);
   assert.ok(kmOutside(pin, [[[...ring, ring[0]]]], 15) > 18000);
+});
+
+// "1 island", not "1 islands": a value of exactly 1 takes the singular unit.
+test('unitLabel singularizes the unit for exactly 1', () => {
+  assert.equal(unitLabel(1, 'islands'), '1 island');
+  assert.equal(unitLabel(2, 'islands'), '2 islands');
+  assert.equal(unitLabel(1.5, 'miles'), '1.5 miles');
+  assert.equal(unitLabel(1000, 'feet'), '1,000 feet');
+  assert.equal(unitLabel(1, 'million years'), '1 million years'); // magnitude units stay plural
+});
+
+test('singularUnit handles the units the calendar actually uses', () => {
+  const cases = {
+    feet: 'foot', teeth: 'tooth', people: 'person', vertices: 'vertex', vertebrae: 'vertebra', species: 'species',
+    'miles per hour': 'mile per hour', 'degrees Fahrenheit': 'degree Fahrenheit', 'square miles': 'square mile',
+    'cubic feet': 'cubic foot', 'light-years': 'light-year', 'dwarf planets': 'dwarf planet', 'capital cities': 'capital city',
+    countries: 'country', inches: 'inch', branches: 'branch', toes: 'toe', dominoes: 'domino', muses: 'muse',
+    innings: 'inning', 'times its body length': 'time its body length', 'main keep': 'main keep', moon: 'moon', '%': '%',
+  };
+  for (const [plural, one] of Object.entries(cases)) assert.equal(singularUnit(plural), one, plural);
+});
+
+test('choice cards for a 1 answer read singular', () => {
+  const labels = defaultChoices({ id: 'x-1', type: 'number', unit: 'islands', answer: 2 }).map((c) => c.label);
+  for (const label of labels) assert.ok(!/^1 islands$/.test(label), label);
 });
