@@ -224,6 +224,56 @@ def test_globe_mount_falls_back_when_the_globe_never_becomes_ready():
     assert "clearTimeout(readyTimer)" in view, "readiness watch is not stood down on ready/destroy"
 
 
+
+def test_slow_globe_texture_waits_instead_of_going_flat():
+    # Dec 5, 2026: on a cold cache the multi-MB NASA texture took longer
+    # than the readiness watch, so trainer step 1 dropped to the flat
+    # map while steps 3 and 5 (warm cache) got the globe. The flat tier
+    # draws the same image, so falling back mid-download gains nothing.
+    # Contract: fall back only once the texture has downloaded (a
+    # resource-timing entry) or a hard cap passes; show a loading state
+    # meanwhile; and preload the texture on the trainer page.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "performance.getEntriesByName(texture)" in view, "watch no longer checks whether the texture is still downloading"
+    assert "GLOBE_READY_CAP_MS" in view, "no hard cap on waiting for the globe"
+    assert "classList.add('globe-loading')" in view and "classList.remove('globe-loading')" in view, "no globe loading state"
+    page = (ROOT / "static" / "globe.html").read_text()
+    globe_js = (ROOT / "static" / "globe.js").read_text()
+    texture = re.search(r"const EARTH = '([^']+)'", globe_js).group(1)
+    assert f'rel="preload" as="image" crossorigin="anonymous" href="{texture}"' in page, "trainer page does not preload the globe texture"
+
+def test_late_globe_ready_does_not_overwrite_flat_instructions():
+    # Copilot review on PR #63: if the texture finishes after the
+    # 25-second cap, enableFlat() has already hidden the globe, but
+    # globe.gl can still fire onGlobeReady afterwards — without a
+    # guard that callback replaced the flat instructions with the
+    # globe caption. Contract: the readiness callback returns early
+    # when the view is destroyed or the tier is no longer 'globe',
+    # before any UI update.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    ready = view[view.index(".onGlobeReady("):]
+    ready = ready[:ready.index("});")]
+    guard = ready.index("if (viewDestroyed || tier !== 'globe') return;")
+    assert guard < ready.index("setInstruction(caption)"), "late-ready guard runs after the caption overwrite"
+    assert guard < ready.index("classList.remove('globe-loading')"), "late-ready guard runs after the loading-state update"
+
+
+def test_globe_watch_allows_grace_after_texture_download_completes():
+    # Copilot re-review on PR #63: a resource-timing entry marks
+    # download completion, not decoding or globe initialisation. The
+    # old watch fell back at its first 6 s check if the texture had
+    # finished at 5.9 s, even though onGlobeReady at 6.1 s was a
+    # healthy load. Contract: the watch records when it first sees
+    # the completed download and only falls back once a stall grace
+    # period has elapsed since then (the 25 s hard cap still applies).
+    view = (ROOT / "static" / "question-view.js").read_text()
+    assert "GLOBE_READY_STALL_MS" in view, "no post-download stall grace period"
+    watch = view[view.index("const watchReady"):]
+    watch = watch[:watch.index("if (!globeReady)")]
+    assert "downloadedAt" in watch, "watch does not record when the download was first seen complete"
+    assert "now - downloadedAt >= GLOBE_READY_STALL_MS) { enableFlat();" in watch, "watch falls back on the first completed-download sample, not after the stall grace"
+
+
 def test_trainer_copy_follows_the_mounted_tier():
     # The trainer's step copy is written for the 3D globe ("turned to
     # the country and zoomed in", "Still zoomed in on …"), but when

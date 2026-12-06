@@ -100,6 +100,13 @@ function mapVariantForDate(dateStr) {
 }
 
 // ---------- globe / map ----------
+// The globe's readiness watch: the first check after creation, the
+// grace it allows for decoding/initialisation after the texture's
+// download completes, and the longest it waits on a texture that is
+// still downloading (see createGlobe).
+const GLOBE_READY_GRACE_MS = 6000;
+const GLOBE_READY_STALL_MS = 3000;
+const GLOBE_READY_CAP_MS = 25000;
 // One presenter, three tiers: WebGL globe → flat map → coordinate
 // entry, falling back automatically. Options:
 //   texture      earth image URL (globe texture + flat map)
@@ -133,6 +140,7 @@ function mountMap(root, {
     ${variantLabel ? `<div class="map-variant-note" data-role="variant-note"><span>Today's map: <b>${variantLabel}</b>${flatVariant && flatVariant.southUp ? ' · south at the top' : ''}</span><button type="button" class="map-variant-close" data-role="variant-close" aria-label="Dismiss the map note">×</button></div>` : ''}
     ${chrome ? `<div class="globe-prompt"><span class="globe-live-dot"></span><span data-role="instruction">${caption}</span></div><div class="globe-credit">Earth imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noreferrer">NASA Blue Marble</a></div>` : ''}
   </div>`;
+  const shellEl = root.querySelector('.globe-shell');
   const canvasEl = root.querySelector('[data-role="canvas"]');
   // The variant note sits in a corner and is dismissible: it must
   // never sit on the map the player is aiming at (on the
@@ -202,6 +210,7 @@ function mountMap(root, {
   }
   function enableFlat() {
     tier = 'flat';
+    shellEl.classList.remove('globe-loading');
     if (onTier) onTier('flat');
     canvasEl.classList.add('hidden');
     flatEl.classList.remove('hidden');
@@ -246,12 +255,25 @@ function mountMap(root, {
         // no .rendererConfig() — removed in globe.gl 2.46.x; calling it
         // throws and used to force the flat fallback everywhere (MB-067)
         .enablePointerInteraction(interactive)
-        .onGlobeReady(() => { globeReady = true; if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; } });
+        .onGlobeReady(() => {
+          // A late readiness signal must not overwrite the fallback:
+          // if the readiness watch already dropped to flat (25 s cap)
+          // or the view was destroyed, the globe is hidden — its
+          // caption would contradict the tier actually on screen.
+          if (viewDestroyed || tier !== 'globe') return;
+          globeReady = true;
+          if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
+          shellEl.classList.remove('globe-loading');
+          setInstruction(caption);
+        });
       if (interactive) globe.onGlobeClick(({ lat, lng }) => { if (!locked) setPin({ lat, lng }); });
       globe.pointAltitude('altitude').pointRadius('radius').pointColor('color').pointsMerge(false).pointsData([]);
       globe.ringLat('lat').ringLng('lng').ringColor(() => (t) => `rgba(202,235,139,${1 - t})`).ringMaxRadius(3).ringPropagationSpeed(2).ringRepeatPeriod(1100).ringsData([]);
       globe.arcsData([]).arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng').arcColor(() => ['#caeb8b', '#f4f6ed']).arcStroke(0.45).arcDashLength(0.45).arcDashGap(0.18).arcDashAnimateTime(1300);
       if (view) globe.pointOfView(view, 900);
+      // Study views mark the country on the globe too, the way the flat
+      // tier pins studyTarget, so "the country is marked" holds on both.
+      if (!interactive && studyTarget) globe.ringsData([{ ...studyTarget }]);
       if (controls && globe.controls) {
         const c = globe.controls();
         if (c) {
@@ -265,21 +287,50 @@ function mountMap(root, {
       observer = new ResizeObserver(() => { if (globe && canvasEl.isConnected) globe.width(canvasEl.clientWidth).height(canvasEl.clientHeight); });
       observer.observe(canvasEl);
       window.requestAnimationFrame(() => { if (globe && canvasEl.isConnected) globe.width(canvasEl.clientWidth).height(canvasEl.clientHeight); });
-      setInstruction(caption);
+      // Until the globe reports ready the shell shows a loading state
+      // (the caption arrives with the globe in onGlobeReady), not a
+      // blank dark box under a caption that describes a globe.
+      if (!globeReady) { shellEl.classList.add('globe-loading'); setInstruction('Loading Earth imagery…'); }
       // globe.gl keeps its scene invisible until the globe layer
       // reports ready (its texture loaded and applied). If that
       // signal never arrives — a stalled texture load inside the
       // WebGL path, a context that never paints — nothing throws,
       // so the synchronous fallbacks above never fire and the player
       // is left with an empty dark shell (the Dec 4, 2026 trainer
-      // report: hint pill and credit, no globe). Stand watch: if the
-      // globe hasn't become ready shortly after creation, drop to
-      // the flat tier, which draws the same texture as a CSS
-      // background and answers every step the globe tier does.
-      readyTimer = setTimeout(() => {
-        readyTimer = null;
-        if (!globeReady && !viewDestroyed && tier === 'globe' && canvasEl.isConnected) enableFlat();
-      }, 6000);
+      // report: hint pill and credit, no globe). Stand watch and drop
+      // to the flat tier if the globe never becomes ready.
+      //
+      // But a texture that is merely slow is not stalled. The NASA
+      // image is several MB, and on a cold cache it can take longer
+      // than the first check — falling back then swapped a globe that
+      // was about to appear for the flat map (Dec 5, 2026: step 1 went
+      // flat, steps 3 and 5 on the warm cache got the globe). The flat
+      // tier draws the same image, so it gains nothing while the bytes
+      // are still on the way. So: once the texture's download has
+      // finished (a resource-timing entry exists) and the globe still
+      // isn't ready after a further grace period, it's stalled — fall
+      // back. A resource-timing entry marks download completion, not
+      // decoding or globe initialisation, so the first completed-
+      // download sample alone is not a stall: a texture finishing at
+      // 5.9 s with onGlobeReady at 6.1 s is a healthy load. While it
+      // is still downloading, keep waiting, up to a hard cap.
+      const startedAt = performance.now();
+      let downloadedAt = null;
+      const textureDownloaded = () => { try { return performance.getEntriesByName(texture).length > 0; } catch (e) { return true; } };
+      const watchReady = (delay) => {
+        readyTimer = setTimeout(() => {
+          readyTimer = null;
+          if (globeReady || viewDestroyed || tier !== 'globe' || !canvasEl.isConnected) return;
+          const now = performance.now();
+          if (now - startedAt >= GLOBE_READY_CAP_MS) { enableFlat(); return; }
+          if (textureDownloaded()) {
+            if (downloadedAt === null) downloadedAt = now;
+            if (now - downloadedAt >= GLOBE_READY_STALL_MS) { enableFlat(); return; }
+            watchReady(500);
+          } else watchReady(1000);
+        }, delay);
+      };
+      if (!globeReady) watchReady(GLOBE_READY_GRACE_MS);
     } catch (error) { globe = null; enableFlat(); }
   }
 

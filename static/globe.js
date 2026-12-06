@@ -7,14 +7,20 @@
 //
 // Flow runs on the shared core (engine.js) with a trainer score
 // strategy — choices are right-or-wrong, pins decay on per-step scales
-// instead of the main game's 900 km curve — and the globe and choice
+// instead of the main game's 10,000 km curve — and the globe and choice
 // widgets come from the shared presentation layer (question-view.js).
 // This file owns the country deck, the step script, and the results.
 const $ = (s) => document.querySelector(s);
 const EARTH = 'https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/january/world.200401.3x5400x2700.jpg';
 const CONTINENTS = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania'];
 const STEP_NAMES = ['WHAT CONTINENT?', 'WHAT IS ITS CAPITAL?', 'WHERE IS THE CAPITAL?', 'FIND THE COUNTRY', 'FIND THE CITY'];
-const PIN_SCALES = { 3: 500, 5: 700 }; // step 4 scale is per-country (countryScale)
+// Pin decay scales, km: base = 100 * e^(-km / scale). Recalibrated
+// 2026-12-05: at 700 km a 785 km miss on step 5 scored 98 of 300 —
+// a city in the country you just studied, in the right region, read
+// as a near-total miss. Step 5 now reads 300 km → 258, 785 km → 203,
+// 2,000 km → 110. Step 3 (capital, globe turned to the country) stays
+// the stricter of the two: 300 km → 148, 785 km → 91 of 200.
+const PIN_SCALES = { 3: 1000, 5: 2000 }; // step 4 scale is per-country (countryScale)
 const STEP_MAX = [100, 100, 200, 300, 300]; // = the engine ladder, maxPointsFor(0..4)
 
 const state = { country: null };

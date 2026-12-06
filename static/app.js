@@ -143,8 +143,8 @@ function answerFeedback(q, a) {
   let reveal;
   if (q.type === 'map') reveal = mapReveal(a.distanceKm);
   else {
-    reveal = `The answer: <strong>${q.answer.toLocaleString()} ${q.unit}</strong>.`;
-    if (a.entered) reveal += ` Your ${a.entered.amount.toLocaleString()} ${a.entered.unit} = ${Math.round(a.value).toLocaleString()} ${q.unit}.`;
+    reveal = `The answer: <strong>${unitLabel(q.answer, q.unit)}</strong>.`;
+    if (a.entered) reveal += ` Your ${unitLabel(a.entered.amount, a.entered.unit)} = ${unitLabel(Math.round(a.value), q.unit)}.`;
   }
   return `${reveal} You earned <strong>${a.points} of ${a.maxPoints} points.</strong><br>${q.explanation}`;
 }

@@ -163,7 +163,39 @@ function numberChoices(q) {
 }
 
 function defaultChoices(q) {
-  return numberChoices(q).map((value, i) => ({ value, label: `${value.toLocaleString()} ${q.unit}`, marker: String.fromCharCode(65 + i) }));
+  return numberChoices(q).map((value, i) => ({ value, label: unitLabel(value, q.unit), marker: String.fromCharCode(65 + i) }));
+}
+
+// "1 island", not "1 islands". Units are authored plural; a value of
+// exactly 1 takes the singular. The plural word is the first one that
+// has a singular form — "miles per hour" -> "mile per hour", "degrees
+// Fahrenheit" -> "degree Fahrenheit", "square miles" -> "square mile",
+// "light-years" -> "light-year" — and a unit led by a magnitude
+// ("1 million years") stays plural, as English has it.
+const SINGULAR = { feet: 'foot', teeth: 'tooth', people: 'person', men: 'man', women: 'woman', children: 'child', mice: 'mouse', geese: 'goose', vertices: 'vertex', vertebrae: 'vertebra', dominoes: 'domino', volcanoes: 'volcano', tornadoes: 'tornado', potatoes: 'potato', tomatoes: 'tomato', heroes: 'hero', echoes: 'echo', species: 'species', series: 'series', aircraft: 'aircraft', sheep: 'sheep', fish: 'fish', deer: 'deer' };
+const MAGNITUDES = new Set(['hundred', 'thousand', 'million', 'billion', 'trillion', 'quadrillion']);
+function singularWord(word) {
+  const lower = word.toLowerCase();
+  if (lower in SINGULAR) return SINGULAR[lower] === lower ? null : word.slice(0, 1) + SINGULAR[lower].slice(1);
+  const hyphen = word.lastIndexOf('-');
+  if (hyphen > 0) { const tail = singularWord(word.slice(hyphen + 1)); return tail ? word.slice(0, hyphen + 1) + tail : null; }
+  if (word.length < 3 || !/s$/i.test(word) || /(ss|us|is)$/i.test(word)) return null;
+  if (/[^aeiou]ies$/i.test(word)) return word.slice(0, -3) + 'y';
+  if (/(ch|sh|x|z)es$/i.test(word)) return word.slice(0, -2); // -oes plurals are listed above: toes -> toe, not to
+  return word.slice(0, -1);
+}
+function singularUnit(unit) {
+  const words = String(unit || '').split(' ');
+  if (MAGNITUDES.has(words[0].toLowerCase())) return unit;
+  for (let i = 0; i < words.length; i++) {
+    const one = singularWord(words[i]);
+    if (one) { words[i] = one; return words.join(' '); }
+  }
+  return unit;
+}
+function unitLabel(value, unit) {
+  const n = Number(value);
+  return `${Number.isFinite(n) ? n.toLocaleString() : value} ${n === 1 ? singularUnit(unit) : unit}`;
 }
 
 // The session state machine. score(q, value, index) must return
@@ -265,4 +297,4 @@ function imperializeQuestion(q) {
   return { ...q, answer, unit: to, title: swapUnit(q.title), prompt: swapUnit(q.prompt), explanation };
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { multiplierFor, maxPointsFor, haversineKm, inPolygons, kmToPolygons, kmOutside, scoreNumberGuess, scorePinGuess, scoreQuestion, scoreJuniorQuestion, COUNTRY_BORDER_GRACE_KM, defaultChoices, numberChoices, createSession, imperializeQuestion, isAntipode };
+if (typeof module !== 'undefined' && module.exports) module.exports = { multiplierFor, maxPointsFor, haversineKm, inPolygons, kmToPolygons, kmOutside, scoreNumberGuess, scorePinGuess, scoreQuestion, scoreJuniorQuestion, COUNTRY_BORDER_GRACE_KM, defaultChoices, numberChoices, unitLabel, singularUnit, createSession, imperializeQuestion, isAntipode };

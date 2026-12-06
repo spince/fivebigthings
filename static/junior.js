@@ -21,7 +21,7 @@ let view = null; // the mounted question presenter for the current question
 // Junior uses the main game's choice values (engine.js numberChoices,
 // MB-006: the exact answer is always a card) with its own labels.
 function choicesFor(q) {
-  return numberChoices(q).map((v, i) => ({ value: v, label: `${v.toLocaleString()} ${q.unit}`, marker: String.fromCharCode(65 + i) }));
+  return numberChoices(q).map((v, i) => ({ value: v, label: unitLabel(v, q.unit), marker: String.fromCharCode(65 + i) }));
 }
 
 function speak(text) {
@@ -126,7 +126,7 @@ function submitAnswer() {
   const ratio = entry.points / entry.maxPoints;
   const cheers = ratio >= 0.75 ? '🎉 Amazing guessing!' : ratio >= 0.4 ? '👏 Good thinking!' : '🌱 Great guessing — every guess teaches you something!';
   const insideCountry = q.type === 'map' && q.country && entry.distanceKm === 0;
-  const reveal = q.type !== 'map' ? `The answer: <strong>${q.answer.toLocaleString()} ${q.unit}</strong>.`
+  const reveal = q.type !== 'map' ? `The answer: <strong>${unitLabel(q.answer, q.unit)}</strong>.`
     : insideCountry ? `Your pin is inside <strong>${COUNTRY_NAMES[q.country] || 'the country'}</strong> — you found the whole country!`
     : `You were ${Math.round(entry.distanceKm).toLocaleString()} km away.`;
   const fb = $('#answer-feedback');
