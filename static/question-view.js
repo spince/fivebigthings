@@ -134,7 +134,8 @@ const GLOBE_READY_CAP_MS = 25000;
 //                describes the view (e.g. "zoomed in") use it to
 //                follow the tier that actually mounted
 // Handle: read() → pin coords or null; reveal(guess, answer, opts);
-// setInstruction(text); lock(); flatImage(); destroy().
+// setInstruction(text); lock(); flatImage(); update(opts); destroy().
+const DEFAULT_GLOBE_CAPTION = 'Drag to turn the globe · tap to place your pin';
 // WebGL support is probed once per page, and the probe's context is released
 // at once: /globe mounts a map five times per country, and every unreleased
 // probe context counted against the browser's limit (~8 on iOS Safari) until
@@ -152,7 +153,7 @@ function hasWebGL() {
 }
 
 function mountMap(root, {
-  texture, caption = 'Drag to turn the globe · tap to place your pin',
+  texture, caption = DEFAULT_GLOBE_CAPTION,
   interactive = true, view = null, controls = null,
   flatOnly = false, flatFill = false, chrome = true, coordinates = true,
   studyTarget = null, onPin = null, onTier = null,
@@ -161,7 +162,7 @@ function mountMap(root, {
   root.innerHTML = `<div class="globe-shell${flatFill ? ' flat-fill' : ''}">
     <div class="globe-canvas" data-role="canvas" aria-label="Interactive Earth globe"></div>
     <div class="flat-map hidden" data-role="flat" role="img" aria-label="World map. Click to place your pin"><div class="flat-surface" data-role="surface"><span class="flat-pin guess-pin hidden"></span><span class="flat-pin target-pin hidden"></span></div></div>
-    ${coordinates ? `<div class="coordinate-entry hidden" data-role="coords"><span class="coordinate-title">Map unavailable on this device</span><span class="coordinate-copy">Enter the coordinates of your best guess.</span><div class="coordinate-fields"><label>Latitude<input data-role="lat" type="number" min="-90" max="90" step="any" placeholder="0°"></label><label>Longitude<input data-role="lng" type="number" min="-180" max="180" step="any" placeholder="0°"></label></div><button data-role="coord-submit" class="button button-primary" type="button">Place pin ↗</button></div>` : ''}
+    <div class="coordinate-entry hidden" data-role="coords"><span class="coordinate-title">Map unavailable on this device</span><span class="coordinate-copy">Enter the coordinates of your best guess.</span><div class="coordinate-fields"><label>Latitude<input data-role="lat" type="number" min="-90" max="90" step="any" placeholder="0°"></label><label>Longitude<input data-role="lng" type="number" min="-180" max="180" step="any" placeholder="0°"></label></div><button data-role="coord-submit" class="button button-primary" type="button">Place pin ↗</button></div>
     ${variantLabel ? `<div class="map-variant-note" data-role="variant-note"><span>Today's map: <b>${variantLabel}</b>${flatVariant && flatVariant.southUp ? ' · south at the top' : ''}</span><button type="button" class="map-variant-close" data-role="variant-close" aria-label="Dismiss the map note">×</button></div>` : ''}
     ${chrome ? `<div class="globe-prompt"><span class="globe-live-dot"></span><span data-role="instruction">${caption}</span></div><div class="globe-credit">Earth imagery: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/" target="_blank" rel="noreferrer">NASA Blue Marble</a></div>` : ''}
   </div>`;
@@ -182,6 +183,7 @@ function mountMap(root, {
   const instructionEl = root.querySelector('[data-role="instruction"]');
   let globe = null, observer = null, flatObserver = null, pin = null, locked = readOnly, tier = 'globe';
   let globeReady = false, readyTimer = null, viewDestroyed = false;
+  let flatClickBound = false, textureProbed = false, flatTextureFailed = false;
 
   const setInstruction = (t) => { if (instructionEl) instructionEl.textContent = t; };
 
@@ -233,6 +235,38 @@ function mountMap(root, {
     if (coordsEl) coordsEl.classList.remove('hidden');
     setInstruction('Enter a latitude and longitude');
   }
+  function bindFlatClick() {
+    if (flatClickBound) return;
+    flatClickBound = true;
+    surfaceEl.addEventListener('click', (event) => {
+      if (!interactive || locked) return;
+      const rect = surfaceEl.getBoundingClientRect();
+      let fx = (event.clientX - rect.left) / rect.width, fy = (event.clientY - rect.top) / rect.height;
+      if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
+      if (flatVariant.southUp) { fx = 1 - fx; fy = 1 - fy; }
+      let lng = flatVariant.center + fx * 360 - 180;
+      lng = ((lng + 540) % 360) - 180;
+      setPin({ lat: 90 - fy * 180, lng });
+    });
+  }
+  function probeFlatTexture() {
+    if (!coordinates || !coordsEl || textureProbed) return;
+    textureProbed = true;
+    // No <img> anymore — probe the texture plainly (no CORS) just to
+    // learn whether the last-resort coordinate tier is needed.
+    const probe = new Image();
+    probe.addEventListener('error', () => {
+      flatTextureFailed = true;
+      if (!viewDestroyed && interactive && coordinates && tier === 'flat') enableCoordinates();
+    }, { once: true });
+    probe.src = texture;
+  }
+  function hideFlatPins() {
+    const guessPin = surfaceEl.querySelector('.guess-pin');
+    const targetPin = surfaceEl.querySelector('.target-pin');
+    if (guessPin) guessPin.classList.add('hidden');
+    if (targetPin) targetPin.classList.add('hidden');
+  }
   function enableFlat() {
     // Falling back hides the globe for good, so release its context too.
     disposeGlobe();
@@ -246,29 +280,35 @@ function mountMap(root, {
     flatObserver = new ResizeObserver(() => layoutSurface());
     flatObserver.observe(flatEl);
     if (initialPin) { pin = initialPin; drawGuess(); }
+    syncFlatState();
+  }
+  function syncFlatState() {
+    if (!initialPin || !pin) hideFlatPins();
     if (!interactive) {
+      tier = 'flat';
+      if (coordsEl) coordsEl.classList.add('hidden');
+      flatEl.classList.remove('hidden');
+      layoutSurface();
       setInstruction('Study the view — the country is in this region');
       if (studyTarget) positionFlatPin('.target-pin', studyTarget);
+      probeFlatTexture();
       return;
     }
-    setInstruction('Tap the world map to place your pin');
-    surfaceEl.addEventListener('click', (event) => {
-      if (locked) return;
-      const rect = surfaceEl.getBoundingClientRect();
-      let fx = (event.clientX - rect.left) / rect.width, fy = (event.clientY - rect.top) / rect.height;
-      if (fx < 0 || fx > 1 || fy < 0 || fy > 1) return;
-      if (flatVariant.southUp) { fx = 1 - fx; fy = 1 - fy; }
-      let lng = flatVariant.center + fx * 360 - 180;
-      lng = ((lng + 540) % 360) - 180;
-      setPin({ lat: 90 - fy * 180, lng });
-    });
-    if (coordinates && coordsEl) {
-      // No <img> anymore — probe the texture plainly (no CORS) just to
-      // learn whether the last-resort coordinate tier is needed.
-      const probe = new Image();
-      probe.addEventListener('error', () => enableCoordinates(), { once: true });
-      probe.src = texture;
+    if (coordinates && coordsEl && (tier === 'coords' || flatTextureFailed)) {
+      const latInput = coordsEl.querySelector('[data-role="lat"]');
+      const lngInput = coordsEl.querySelector('[data-role="lng"]');
+      if (latInput) latInput.value = '';
+      if (lngInput) lngInput.value = '';
+      enableCoordinates();
+      return;
     }
+    tier = 'flat';
+    if (coordsEl) coordsEl.classList.add('hidden');
+    flatEl.classList.remove('hidden');
+    layoutSurface();
+    setInstruction('Tap the world map to place your pin');
+    bindFlatClick();
+    probeFlatTexture();
   }
   function createGlobe() {
     try {
@@ -295,7 +335,10 @@ function mountMap(root, {
           shellEl.classList.remove('globe-loading');
           setInstruction(caption);
         });
-      if (interactive) globe.onGlobeClick(({ lat, lng }) => { if (!locked) setPin({ lat, lng }); });
+      // Always wire the click handler so a persistent globe mounted in a
+      // non-interactive study step can flip interactive on later steps
+      // without rebuilding the WebGL scene (MB-101).
+      globe.onGlobeClick(({ lat, lng }) => { if (interactive && !locked) setPin({ lat, lng }); });
       globe.pointAltitude('altitude').pointRadius('radius').pointColor('color').pointsMerge(false).pointsData([]);
       globe.ringLat('lat').ringLng('lng').ringColor(() => (t) => `rgba(202,235,139,${1 - t})`).ringMaxRadius(3).ringPropagationSpeed(2).ringRepeatPeriod(1100).ringsData([]);
       globe.arcsData([]).arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng').arcColor(() => ['#caeb8b', '#f4f6ed']).arcStroke(0.45).arcDashLength(0.45).arcDashGap(0.18).arcDashAnimateTime(1300);
@@ -380,9 +423,9 @@ function mountMap(root, {
     try { if (renderer) { renderer.dispose(); renderer.forceContextLoss(); } } catch (e) { /* context already lost */ }
     if (renderer && renderer.domElement && renderer.domElement.parentNode) renderer.domElement.remove();
   }
-  if (coordinates && coordsEl) {
+  if (coordsEl) {
     coordsEl.querySelector('[data-role="coord-submit"]').addEventListener('click', () => {
-      if (locked) return;
+      if (locked || !coordinates) return;
       const lat = Number(coordsEl.querySelector('[data-role="lat"]').value), lng = Number(coordsEl.querySelector('[data-role="lng"]').value);
       if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) { setInstruction('Latitude: −90 to 90 · longitude: −180 to 180'); return; }
       setPin({ lat, lng });
@@ -416,9 +459,41 @@ function mountMap(root, {
 
   return {
     read: () => pin,
+    tier: () => tier,
     lock() { locked = true; },
     setInstruction,
     flatImage: () => surfaceEl,
+    // Retarget a mounted map to the next step without recreating its
+    // WebGL context or re-uploading the Earth texture (MB-101). A mount
+    // that already fell back to flat/coords stays on that tier.
+    update(next = {}) {
+      if (viewDestroyed) return;
+      if ('view' in next) view = next.view;
+      if ('interactive' in next) interactive = next.interactive;
+      if ('caption' in next) caption = next.caption;
+      else caption = DEFAULT_GLOBE_CAPTION;
+      if ('studyTarget' in next) studyTarget = next.studyTarget;
+      if ('coordinates' in next) coordinates = next.coordinates;
+      if ('onPin' in next) onPin = next.onPin;
+      if ('onTier' in next) onTier = next.onTier;
+      pin = null;
+      initialPin = null;
+      locked = readOnly;
+      if (tier === 'globe') {
+        if (globe) {
+          globe.enablePointerInteraction(interactive);
+          globe.pointsData([]);
+          globe.arcsData([]);
+          globe.ringsData(!interactive && studyTarget ? [{ ...studyTarget }] : []);
+          if (view) globe.pointOfView(view, 900);
+        }
+        if (globeReady) setInstruction(caption);
+      } else {
+        const enteringCoords = interactive && coordinates && coordsEl && (tier === 'coords' || flatTextureFailed);
+        if (!enteringCoords && onTier) onTier('flat');
+        syncFlatState();
+      }
+    },
     reveal(guess, answer, { arc = false, focus = 'answer', altitude = 1.7 } = {}) {
       setInstruction('Your guess and the correct place');
       if (tier === 'globe' && globe) {
