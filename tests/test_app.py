@@ -357,6 +357,13 @@ def test_load_mode_handles_failures_and_stale_responses():
     err = js[js.index("function showLoadError("):js.index("async function loadMode(")]
     assert "onclick = () => loadMode(mode)" in err, "error UI has no retry"
     assert "textContent = error && error.message" in err, "server error text is not inserted as plain text"
+    # A body that fails to decode, or decodes without questions, must hit the same error UI.
+    api = js[js.index("async function api("):js.index("function renderQuestion(")]
+    assert "response.json().catch" not in api, "api() swallows body-read failures"
+    guarded = load[load.index("try {"):load.index("} catch (error)")]
+    assert "Array.isArray(data.questions)" in guarded, "a body without questions escapes the error UI"
+    # The previous round's input is dropped before the next one loads.
+    assert load.index("view.destroy()") < load.index("await api("), "stale input stays live while loading"
 
 
 def test_enter_submits_a_typed_guess():
@@ -365,3 +372,5 @@ def test_enter_submits_a_typed_guess():
     for page in ("app.js", "junior.js"):
         js = (ROOT / "static" / page).read_text()
         assert "onEnter: () => { if (!session.locked) submitAnswer(); }" in js, f"{page} does not submit on Enter"
+        submit = js[js.index("function submitAnswer() {"):]
+        assert "if (!q || !view) return;" in submit[:300], f"{page} submits with no question on screen"

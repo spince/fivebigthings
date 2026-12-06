@@ -19,8 +19,12 @@ async function api(path) {
   let response;
   try { response = await fetch(path); }
   catch (e) { throw new Error("Couldn't reach Five Big Things."); } // network down: the browser's own text ("Failed to fetch") means nothing to a player
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  // Reading the body can fail too (the connection drops after the headers),
+  // so decode it here where the failure turns into a readable error.
+  let data = null;
+  try { data = await response.json(); } catch (e) { data = null; }
+  if (!response.ok) throw new Error((data && data.error) || 'Something went wrong. Please try again.');
+  if (!data) throw new Error("Couldn't reach Five Big Things.");
   return data;
 }
 
@@ -62,6 +66,7 @@ function renderQuestion() {
 
 function submitAnswer() {
   const q = session.current(), isChoice = session.index < 2;
+  if (!q || !view) return; // nothing on screen yet (a round is still loading)
   let value, entered = null;
   if (q.type === 'map') value = view.read();
   else if (isChoice) { const raw = view.read(); value = raw === null ? null : Number(raw); }
@@ -269,6 +274,9 @@ async function loadMode(mode) {
   state.entered = [];
   review = null;
   session.reset([]);
+  // Drop the previous round's view now, so its input can't submit while the next one loads.
+  if (view && view.destroy) view.destroy();
+  view = null;
   $('#result-panel').classList.add('hidden');
   document.querySelectorAll('.nav-link').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
   if (mode === 'daily') {
@@ -296,6 +304,7 @@ async function loadMode(mode) {
   let data;
   try {
     data = await api(mode === 'daily' ? '/api/daily?date=' + localDateText() : '/api/practice');
+    if (!Array.isArray(data.questions) || !data.questions.length) throw new Error('Something went wrong. Please try again.');
   } catch (error) {
     if (seq === loadSeq) showLoadError(mode, error);
     return;
