@@ -339,3 +339,8 @@ def test_globe_releases_its_webgl_context():
     assert "disposeGlobe();" in destroy[:destroy.index("},")], "destroy() does not release the globe"
     flat = view[view.index("function enableFlat()"):]
     assert "disposeGlobe();" in flat[:flat.index("tier = 'flat'")], "the flat fallback does not release the globe"
+    # A throw while configuring must still leave the instance for disposeGlobe().
+    create = view[view.index("function createGlobe()"):]
+    create = create[:create.index("\n  }\n")]
+    assert "globe = window.Globe()(canvasEl);" in create, "createGlobe configures before keeping the instance"
+    assert "globe = null" not in create, "createGlobe clears the globe before the fallback can dispose it"

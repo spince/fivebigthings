@@ -249,7 +249,9 @@ function mountMap(root, {
     try {
       const w = canvasEl.clientWidth, h = canvasEl.clientHeight;
       if (w === 0 || h === 0) { enableFlat(); return; }
-      globe = window.Globe()(canvasEl)
+      // Keep the instance before configuring it, so a throw mid-setup still lets disposeGlobe() release it.
+      globe = window.Globe()(canvasEl);
+      globe
         .width(w).height(h)
         .globeImageUrl(texture)
         .backgroundColor('rgba(0,0,0,0)')
@@ -333,7 +335,7 @@ function mountMap(root, {
         }, delay);
       };
       if (!globeReady) watchReady(GLOBE_READY_GRACE_MS);
-    } catch (error) { globe = null; enableFlat(); }
+    } catch (error) { enableFlat(); }
   }
 
   // Release the globe's WebGL context (MB-100). Each mount creates a
