@@ -10,3 +10,7 @@ dependencies = [
 
 [tool.fastly-compute]
 entry = "main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["e2e", ".venv", ".git"]

@@ -127,8 +127,9 @@ def test_junior_country_pins_are_wired():
         assert f'"{cid}"' in borders
     html = (ROOT / "static" / "junior.html").read_text()
     assert html.index("/static/globe-borders.js") < html.index("/static/junior.js")
-    junior = (ROOT / "static" / "junior.js").read_text()
-    assert "scoreJuniorQuestion" in junior
+    # Behavioral border scoring ("inside Australia" -> 300/300) is verified
+    # end to end in tests/e2e/test_smoke.py::test_junior_hint_ladder_and_country_pin
+    # and unit-tested in tests/js/engine.test.mjs.
 
 
 def test_static_assets_are_immutable():
@@ -188,117 +189,11 @@ def test_question_calendar_is_complete():
     assert len(set(prompts)) == len(prompts), "duplicate questions in the calendar"
 
 
-def test_map_variant_note_is_cornered_and_dismissible():
-    # The variant pill (PR #53) shipped centered over the flat map —
-    # on the Pacific-centred map it sat on Asia, where pins land —
-    # with no way to move it. Contract: the note lives in a corner,
-    # never intercepts taps itself, and carries a wired dismiss button.
-    view = (ROOT / "static" / "question-view.js").read_text()
-    assert 'data-role="variant-close"' in view, "variant note has no dismiss button"
-    assert "variantNoteEl.remove()" in view, "dismiss button is not wired to remove the note"
-    css = (ROOT / "static" / "globe.css").read_text()
-    note_rule = re.search(r"\.map-variant-note\{([^}]*)\}", css).group(1)
-    assert "left:50%" not in note_rule and "translateX(-50%)" not in note_rule, "variant note is centered over the map again"
-    assert "pointer-events:none" in note_rule, "variant note would intercept pin taps"
-    close_rule = re.search(r"\.map-variant-close\{([^}]*)\}", css).group(1)
-    assert "pointer-events:auto" in close_rule, "dismiss button cannot be tapped"
-    # On narrow phones the note wraps to nearly full width; it must sit
-    # on its own row above the NASA credit (bottom:8px), not cover it.
-    mobile = css[css.index("@media"):]
-    mobile_note = re.search(r"\.map-variant-note\{([^}]*)\}", mobile).group(1)
-    bottom = int(re.search(r"bottom:(\d+)px", mobile_note).group(1))
-    assert bottom >= 24, "mobile variant note would cover the NASA credit"
-
-
-def test_globe_mount_falls_back_when_the_globe_never_becomes_ready():
-    # globe.gl keeps its scene invisible until the globe layer reports
-    # ready (texture loaded). When that signal never arrives, nothing
-    # throws, so the mount's synchronous fallbacks (no WebGL, no Globe
-    # global, zero-size canvas) never fire and the player gets an
-    # empty dark shell — the Dec 4, 2026 trainer report. Contract:
-    # mountMap hooks the readiness signal and stands a timed watch
-    # that drops to the flat tier if readiness never comes.
-    view = (ROOT / "static" / "question-view.js").read_text()
-    assert ".onGlobeReady(" in view, "globe readiness is not hooked"
-    assert "if (!globeReady" in view and "enableFlat()" in view, "no readiness watchdog falls back to flat"
-    assert "clearTimeout(readyTimer)" in view, "readiness watch is not stood down on ready/destroy"
-
-
-def test_slow_globe_texture_waits_instead_of_going_flat():
-    # Dec 5, 2026: on a cold cache the multi-MB NASA texture took longer
-    # than the readiness watch, so trainer step 1 dropped to the flat
-    # map while steps 3 and 5 (warm cache) got the globe. The flat tier
-    # draws the same image, so falling back mid-download gains nothing.
-    # Contract: fall back only once the texture has downloaded (a
-    # resource-timing entry) or a hard cap passes; show a loading state
-    # meanwhile; and preload the texture on the trainer page.
-    view = (ROOT / "static" / "question-view.js").read_text()
-    assert "performance.getEntriesByName(texture)" in view, "watch no longer checks whether the texture is still downloading"
-    assert "GLOBE_READY_CAP_MS" in view, "no hard cap on waiting for the globe"
-    assert "classList.add('globe-loading')" in view and "classList.remove('globe-loading')" in view, "no globe loading state"
-    page = (ROOT / "static" / "globe.html").read_text()
-    globe_js = (ROOT / "static" / "globe.js").read_text()
-    texture = re.search(r"const EARTH = '([^']+)'", globe_js).group(1)
-    assert f'rel="preload" as="image" crossorigin="anonymous" href="{texture}"' in page, "trainer page does not preload the globe texture"
-
-def test_late_globe_ready_does_not_overwrite_flat_instructions():
-    # Copilot review on PR #63: if the texture finishes after the
-    # 25-second cap, enableFlat() has already hidden the globe, but
-    # globe.gl can still fire onGlobeReady afterwards — without a
-    # guard that callback replaced the flat instructions with the
-    # globe caption. Contract: the readiness callback returns early
-    # when the view is destroyed or the tier is no longer 'globe',
-    # before any UI update.
-    view = (ROOT / "static" / "question-view.js").read_text()
-    ready = view[view.index(".onGlobeReady("):]
-    ready = ready[:ready.index("});")]
-    guard = ready.index("if (viewDestroyed || tier !== 'globe') return;")
-    assert guard < ready.index("setInstruction(caption)"), "late-ready guard runs after the caption overwrite"
-    assert guard < ready.index("classList.remove('globe-loading')"), "late-ready guard runs after the loading-state update"
-
-
-def test_globe_watch_allows_grace_after_texture_download_completes():
-    # Copilot re-review on PR #63: a resource-timing entry marks
-    # download completion, not decoding or globe initialisation. The
-    # old watch fell back at its first 6 s check if the texture had
-    # finished at 5.9 s, even though onGlobeReady at 6.1 s was a
-    # healthy load. Contract: the watch records when it first sees
-    # the completed download and only falls back once a stall grace
-    # period has elapsed since then (the 25 s hard cap still applies).
-    view = (ROOT / "static" / "question-view.js").read_text()
-    assert "GLOBE_READY_STALL_MS" in view, "no post-download stall grace period"
-    watch = view[view.index("const watchReady"):]
-    watch = watch[:watch.index("if (!globeReady)")]
-    assert "downloadedAt" in watch, "watch does not record when the download was first seen complete"
-    assert "now - downloadedAt >= GLOBE_READY_STALL_MS) { enableFlat();" in watch, "watch falls back on the first completed-download sample, not after the stall grace"
-
-
-def test_trainer_copy_follows_the_mounted_tier():
-    # The trainer's step copy is written for the 3D globe ("turned to
-    # the country and zoomed in", "Still zoomed in on …"), but when
-    # the mount falls back to the flat tier the player sees the whole
-    # world with the country marked — the copy must not claim a zoom
-    # that isn't there (verified live Dec 4, 2026, after PR #57 made
-    # the fallback reachable). Contract: mountMap reports the flat
-    # tier through onTier, and the zoom steps rewrite their subs.
-    view = (ROOT / "static" / "question-view.js").read_text()
-    assert "onTier = null" in view, "mountMap has no tier callback"
-    flat = view[view.index("function enableFlat()"):]
-    assert "onTier('flat')" in flat, "the flat fallback does not report its tier"
-    # The caption bar already speaks for the flat study view itself.
-    assert "Study the view — the country is in this region" in flat, "flat study caption regressed"
-    # One tier further down (Copilot review): if the map image itself
-    # fails, enableCoordinates hides the flat map — it must report
-    # that too, or the flat wording claims a map that isn't there.
-    coords = view[view.index("function enableCoordinates()"):]
-    assert "onTier('coords')" in coords, "the coordinate fallback does not report its tier"
-    globe = (ROOT / "static" / "globe.js").read_text()
-    assert "The globe is turned to the country and zoomed in" in globe, "globe-tier step 1 copy changed"
-    assert "The country is marked on the map. Where in the world are we?" in globe, "no flat-tier step 1 copy"
-    assert "Still zoomed in on" in globe, "globe-tier step 3 copy changed"
-    assert "The whole world is on the map — no zoom." in globe, "no flat-tier step 3 copy"
-    assert "The map won't load on this device — enter the coordinates of" in globe, "no coordinate-tier step 3 copy"
-    assert globe.count("onTier: (tier)") == 2, "both zoom steps must follow the mounted tier"
+def test_globe_page_preloads_earth_texture():
+    # /globe preloads the Earth texture with crossorigin="anonymous" so the
+    # browser starts fetching it before globe.gl initializes.
+    html = client.get("/globe").get_data(as_text=True)
+    assert re.search(r'<link\s+rel="preload"\s+as="image"\s+crossorigin="anonymous"\s+href="https?://[^"]+"', html)
 
 
 def test_question_data_is_not_publicly_downloadable():
@@ -310,17 +205,25 @@ def test_question_data_is_not_publicly_downloadable():
         assert not key.endswith(("question-calendar.json", "junior-questions.json")), key
 
 
-def test_junior_hints_show_only_on_request():
-    # The "Think of it like this" comparison used to render under every
-    # Junior prompt and often gave the answer away; hints now appear
-    # only from the Hint button. Contract: the question markup carries
-    # no comparison, and the comparison is the first rung of the ladder.
-    js = (ROOT / "static" / "junior.js").read_text()
-    render = js[js.index("$('#question-area').innerHTML"):js.index("const area = $('#answer-area')")]
-    assert "comparison" not in render, "the comparison renders with the question again"
-    ladder = js[js.index("const ladder = ["):]
-    assert ladder.index("q.junior.comparison") < ladder.index("q.hint"), "comparison is not the first hint"
-    assert 'class="hint-box hidden"' in js, "the hint box is visible before a hint is asked for"
+# Note (MB-107): the client-behavior assertions formerly here as JS/CSS
+# source-text checks were migrated to real behavioral tests:
+# - test_map_variant_note_is_cornered_and_dismissible ->
+#     tests/js/question-view.test.mjs (variant note renders/dismisses) +
+#     tests/e2e/test_smoke.py::test_map_variant_note_layout_and_dismiss
+# - test_globe_mount_falls_back_when_the_globe_never_becomes_ready ->
+#     tests/js/question-view.test.mjs (watchdog stall fallback, ready, destroy)
+# - test_slow_globe_texture_waits_instead_of_going_flat ->
+#     tests/js/question-view.test.mjs (slow texture waits up to hard cap) +
+#     test_globe_page_preloads_earth_texture (above)
+# - test_late_globe_ready_does_not_overwrite_flat_instructions ->
+#     tests/js/question-view.test.mjs (late onGlobeReady after fallback/destroy)
+# - test_globe_watch_allows_grace_after_texture_download_completes ->
+#     tests/js/question-view.test.mjs (5.9s download + 6.1s ready succeeds)
+# - test_trainer_copy_follows_the_mounted_tier ->
+#     tests/js/question-view.test.mjs (flat study + coords tier callbacks) +
+#     tests/e2e/test_smoke.py::test_globe_trainer_forced_flat_and_coords_fallback
+# - test_junior_hints_show_only_on_request ->
+#     tests/e2e/test_smoke.py::test_junior_hint_ladder_and_country_pin
 
 
 # ---- MB-099: client bug fixes from Issue #65 Phase 1a ----
