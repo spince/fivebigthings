@@ -475,16 +475,19 @@ def test_junior_hint_ladder_and_country_pin(live_server, browser):
         assert first_comparison not in question_text
 
         hint_btn = page.locator("#btn-hint")
+        q1 = app_module.JUNIOR_QUESTIONS["daily"][0]
         expected_rungs = [
-            ("Think of it like this:", "Another hint"),
-            ("Nudge:", "Bigger hint"),
-            ("Bigger hint:", "Super hint"),
-            ("Super hint:", "All hints used"),
+            ("Think of it like this:", q1["junior"]["comparison"], "Another hint"),
+            ("Nudge:", q1["hint"], "Bigger hint"),
+            ("Bigger hint:", q1["junior"]["hint2"], "Super hint"),
+            ("Super hint:", q1["junior"]["superHint"], "All hints used"),
         ]
-        for expected_text, expected_next_label in expected_rungs:
+        for expected_label, expected_content, expected_next_label in expected_rungs:
             hint_btn.click()
             hint_box.wait_for(state="visible")
-            assert expected_text in hint_box.inner_text()
+            box_text = hint_box.inner_text()
+            assert expected_label in box_text
+            assert expected_content in box_text
             assert expected_next_label in hint_btn.inner_text()
         assert hint_btn.is_disabled()
 

@@ -504,4 +504,11 @@ test('south-up and centered flat-map variants invert click coordinates accuratel
   // Clicking near the top on a south-up map lands in the southern hemisphere.
   surface.dispatch('click', { clientX: 180, clientY: 45 });
   assert.ok(handle.read().lat < -40, `expected southern hemisphere, got ${handle.read().lat}`);
+  // An off-center click also exercises the longitude reversal: at fx=0.25 the
+  // south-up flip moves the pin to fx=0.75, so lng = 150 + 0.75*360 - 180 = 240
+  // (normalized to -120) and lat = 90 - 0.75*180 = -45. Without the
+  // `fx = 1 - fx` reversal the same click would read lng=+60.
+  surface.dispatch('click', { clientX: 90, clientY: 45 });
+  const offCenter = handle.read();
+  assert.ok(Math.abs(offCenter.lat - -45) < 1e-6 && Math.abs(offCenter.lng - -120) < 1e-6, `got ${JSON.stringify(offCenter)}`);
 });
