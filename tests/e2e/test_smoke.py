@@ -120,7 +120,9 @@ if (!window.WebGLRenderingContext) {
 }
 const _origGetContext = HTMLCanvasElement.prototype.getContext;
 HTMLCanvasElement.prototype.getContext = function(type, ...args) {
-  if (type === 'webgl' || type === 'experimental-webgl') return {};
+  if (type === 'webgl' || type === 'experimental-webgl') {
+    return { getExtension: () => ({ loseContext() {} }) };
+  }
   return _origGetContext.call(this, type, ...args);
 };
 """
@@ -343,12 +345,12 @@ def test_globe_trainer_steps_end_to_end(live_server, browser):
     try:
         page.goto(f"{live_server}/globe", wait_until="domcontentloaded")
 
-        # Verify the preload tag matches the Earth texture referenced by globe.js.
-        preload_href = page.locator('link[rel="preload"][as="image"][crossorigin="anonymous"]').get_attribute("href")
-        assert preload_href and "world.200401" in preload_href
-
         # Step 1: continent choice on zoomed globe
         page.locator(".choice-card").first.wait_for(state="visible")
+        # Verify the preload tag matches the exact runtime Earth texture URL.
+        preload_href = page.locator('link[rel="preload"][as="image"][crossorigin="anonymous"]').get_attribute("href")
+        runtime_earth = page.evaluate("() => EARTH")
+        assert preload_href == runtime_earth
         assert "zoomed in" in page.locator(".step-sub").inner_text()
         page.locator(".choice-card").first.click()
         page.locator("#submit-button").click()
@@ -464,10 +466,13 @@ def test_junior_hint_ladder_and_country_pin(live_server, browser):
         page.goto(f"{live_server}/junior", wait_until="domcontentloaded")
         page.locator(".choice-card").first.wait_for(state="visible")
 
-        # Hints and the comparison must stay hidden until the Hint button is pressed.
+        # Hints and the comparison text must stay hidden until the Hint button is pressed.
+        first_comparison = app_module.JUNIOR_QUESTIONS["daily"][0]["junior"]["comparison"]
         hint_box = page.locator("#hint-box")
         assert not hint_box.is_visible()
-        assert "Think of it like this" not in page.locator("#question-area").inner_text()
+        question_text = page.locator("#question-area").inner_text()
+        assert "Think of it like this" not in question_text
+        assert first_comparison not in question_text
 
         hint_btn = page.locator("#btn-hint")
         expected_rungs = [

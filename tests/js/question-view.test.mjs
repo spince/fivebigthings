@@ -222,7 +222,7 @@ function createHarness({ webgl = true, withGlobe = true, textureDownloadedInitia
   const sandbox = {
     window: windowObj,
     document: {
-      createElement: () => ({ getContext: () => (webgl ? {} : null) }),
+      createElement: () => ({ getContext: () => (webgl ? { getExtension: () => ({ loseContext() {} }) } : null) }),
     },
     performance: {
       now: () => now,
@@ -380,12 +380,12 @@ test('slow texture still downloading waits past grace period and falls back at h
     onTier: (t) => tiers.push(t),
   });
   h.flushRaf();
-  // Still downloading past grace + stall — must remain in globe-loading state.
-  h.advanceBy(h.GLOBE_READY_GRACE_MS + h.GLOBE_READY_STALL_MS + 2000);
+  // Still downloading right up to the 25-second contract cap — must remain loading.
+  h.advanceBy(24999);
   assert.deepEqual(tiers, []);
   assert.equal(root.querySelector('.globe-shell').classList.contains('globe-loading'), true);
-  // Once the hard cap elapses, fall back to flat.
-  h.advanceBy(h.GLOBE_READY_CAP_MS);
+  // At 25,000 ms the hard cap fires and drops to flat.
+  h.advanceBy(1);
   assert.deepEqual(tiers, ['flat']);
   assert.equal(root.querySelector('.globe-shell').classList.contains('globe-loading'), false);
 });
