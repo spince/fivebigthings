@@ -209,6 +209,8 @@ function mountMap(root, {
     setInstruction('Enter a latitude and longitude');
   }
   function enableFlat() {
+    // Falling back hides the globe for good, so release its context too.
+    disposeGlobe();
     tier = 'flat';
     shellEl.classList.remove('globe-loading');
     if (onTier) onTier('flat');
@@ -247,7 +249,9 @@ function mountMap(root, {
     try {
       const w = canvasEl.clientWidth, h = canvasEl.clientHeight;
       if (w === 0 || h === 0) { enableFlat(); return; }
-      globe = window.Globe()(canvasEl)
+      // Keep the instance before configuring it, so a throw mid-setup still lets disposeGlobe() release it.
+      globe = window.Globe()(canvasEl);
+      globe
         .width(w).height(h)
         .globeImageUrl(texture)
         .backgroundColor('rgba(0,0,0,0)')
@@ -331,9 +335,26 @@ function mountMap(root, {
         }, delay);
       };
       if (!globeReady) watchReady(GLOBE_READY_GRACE_MS);
-    } catch (error) { globe = null; enableFlat(); }
+    } catch (error) { enableFlat(); }
   }
 
+  // Release the globe's WebGL context (MB-100). Each mount creates a
+  // Three.js renderer, and /globe mounts one per step — five per
+  // country. Without this, contexts piled up until the browser's limit
+  // (~8 on iOS Safari) evicted them and later steps fell to the flat
+  // map. _destructor stops globe.gl's animation loop and controls;
+  // dispose() frees GPU resources; forceContextLoss() hands the
+  // context back now instead of whenever garbage collection runs.
+  function disposeGlobe() {
+    if (!globe) return;
+    const g = globe;
+    globe = null;
+    let renderer = null;
+    try { renderer = g.renderer && g.renderer(); } catch (e) { renderer = null; }
+    try { if (g._destructor) g._destructor(); } catch (e) { /* already torn down */ }
+    try { if (renderer) { renderer.dispose(); renderer.forceContextLoss(); } } catch (e) { /* context already lost */ }
+    if (renderer && renderer.domElement && renderer.domElement.parentNode) renderer.domElement.remove();
+  }
   if (coordinates && coordsEl) {
     coordsEl.querySelector('[data-role="coord-submit"]').addEventListener('click', () => {
       if (locked) return;
@@ -387,6 +408,12 @@ function mountMap(root, {
         positionFlatPin('.target-pin', answer);
       }
     },
-    destroy() { viewDestroyed = true; if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; } if (observer) observer.disconnect(); if (flatObserver) flatObserver.disconnect(); },
+    destroy() {
+      viewDestroyed = true;
+      if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
+      if (observer) observer.disconnect();
+      if (flatObserver) flatObserver.disconnect();
+      disposeGlobe();
+    },
   };
 }

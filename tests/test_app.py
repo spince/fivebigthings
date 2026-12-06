@@ -224,7 +224,6 @@ def test_globe_mount_falls_back_when_the_globe_never_becomes_ready():
     assert "clearTimeout(readyTimer)" in view, "readiness watch is not stood down on ready/destroy"
 
 
-
 def test_slow_globe_texture_waits_instead_of_going_flat():
     # Dec 5, 2026: on a cold cache the multi-MB NASA texture took longer
     # than the readiness watch, so trainer step 1 dropped to the flat
@@ -395,3 +394,25 @@ def test_practice_cache_is_keyed_by_path_not_query():
     assert "c.put(url.pathname, copy)" in block and "caches.match(url.pathname)" in block
     js = (ROOT / "static" / "app.js").read_text()
     assert "api(practicePath())" in js and "rememberPractice(data)" in js
+
+
+def test_globe_releases_its_webgl_context():
+    # MB-100: /globe mounts a new globe per step (five per country) and
+    # destroy() never released the renderer, so contexts piled up until
+    # the browser's limit pushed later steps onto the flat map.
+    # Contract: destroy() and the flat fallback both dispose the globe —
+    # globe.gl teardown, renderer dispose, and an immediate context loss.
+    view = (ROOT / "static" / "question-view.js").read_text()
+    dispose = view[view.index("function disposeGlobe()"):]
+    dispose = dispose[:dispose.index("\n  }\n") + 4]
+    for call in ("g._destructor()", "renderer.dispose()", "renderer.forceContextLoss()"):
+        assert call in dispose, f"disposeGlobe no longer calls {call}"
+    destroy = view[view.index("destroy() {"):]
+    assert "disposeGlobe();" in destroy[:destroy.index("},")], "destroy() does not release the globe"
+    flat = view[view.index("function enableFlat()"):]
+    assert "disposeGlobe();" in flat[:flat.index("tier = 'flat'")], "the flat fallback does not release the globe"
+    # A throw while configuring must still leave the instance for disposeGlobe().
+    create = view[view.index("function createGlobe()"):]
+    create = create[:create.index("\n  }\n")]
+    assert "globe = window.Globe()(canvasEl);" in create, "createGlobe configures before keeping the instance"
+    assert "globe = null" not in create, "createGlobe clears the globe before the fallback can dispose it"
