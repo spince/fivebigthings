@@ -2303,11 +2303,11 @@
     {
       "id": "20261208-q1",
       "type": "number",
-      "title": "Countries share the Amazon rainforest",
-      "prompt": "How many countries share the Amazon rainforest?",
+      "title": "Countries or territories share the Amazon rainforest",
+      "prompt": "How many countries or territories share the Amazon rainforest, counting French Guiana?",
       "unit": "countries",
       "answer": 9,
-      "explanation": "The standard reference count is 9 countries."
+      "explanation": "Eight sovereign countries plus French Guiana, an overseas territory of France — 9 in all."
     },
     {
       "id": "20261208-q2",
@@ -2653,11 +2653,11 @@
     {
       "id": "20261215-q1",
       "type": "number",
-      "title": "Temples are in the central ceremonial area of Tikal",
-      "prompt": "How many temples are in the central ceremonial area of Tikal?",
+      "title": "Major temple-pyramids are at Tikal",
+      "prompt": "How many major temple-pyramids are at Tikal?",
       "unit": "major temples",
       "answer": 6,
-      "explanation": "The standard reference count is 6 major temples."
+      "explanation": "Tikal’s six great temple-pyramids are designated Temples I through VI."
     },
     {
       "id": "20261215-q2",
@@ -2806,8 +2806,8 @@
       "title": "Geyser basins are in Yellowstone National Park",
       "prompt": "How many geyser basins are in Yellowstone National Park?",
       "unit": "major basins",
-      "answer": 5,
-      "explanation": "The standard reference count is 5 major basins."
+      "answer": 9,
+      "explanation": "Yellowstone’s geysers are distributed among 9 geyser basins."
     },
     {
       "id": "20261218-q2",
@@ -2821,11 +2821,11 @@
     {
       "id": "20261218-q3",
       "type": "number",
-      "title": "Feet wide is Old Faithful’s cone",
-      "prompt": "About how many feet wide is Old Faithful’s cone?",
+      "title": "Feet high is Old Faithful’s cone",
+      "prompt": "About how many feet high is Old Faithful’s cone?",
       "unit": "feet",
       "answer": 12,
-      "explanation": "A commonly cited estimate is about 12 feet."
+      "explanation": "The Hayden Survey measured Old Faithful’s mound rising 11 feet 11 inches — about 12 feet high."
     },
     {
       "id": "20261218-q4",
@@ -2903,11 +2903,11 @@
     {
       "id": "20261220-q1",
       "type": "number",
-      "title": "Major waterfalls are in Yosemite Valley",
-      "prompt": "How many major waterfalls are in Yosemite Valley?",
+      "title": "Separate falls make up Yosemite Falls",
+      "prompt": "How many separate falls make up Yosemite Falls?",
       "unit": "waterfalls",
       "answer": 3,
-      "explanation": "The standard reference count is 3 waterfalls."
+      "explanation": "Yosemite Falls is made up of three separate falls: Upper Yosemite Fall, the middle cascades, and Lower Yosemite Fall."
     },
     {
       "id": "20261220-q2",
