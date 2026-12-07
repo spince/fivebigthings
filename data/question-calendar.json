@@ -2305,7 +2305,7 @@
       "type": "number",
       "title": "Countries or territories share the Amazon rainforest",
       "prompt": "How many countries or territories share the Amazon rainforest, counting French Guiana?",
-      "unit": "countries",
+      "unit": "countries or territories",
       "answer": 9,
       "explanation": "Eight sovereign countries plus French Guiana, an overseas territory of France — 9 in all."
     },
