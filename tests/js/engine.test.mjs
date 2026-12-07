@@ -396,6 +396,18 @@ test('singularUnit handles the units the calendar actually uses', () => {
   for (const [plural, one] of Object.entries(cases)) assert.equal(singularUnit(plural), one, plural);
 });
 
+test('Amazon question labels read countries or territories, not just countries (PR #72)', () => {
+  // Copilot review, PR #72: the prompt was broadened to count French Guiana,
+  // but unit stayed "countries", so choice cards and the answer reveal still
+  // displayed "9 countries", contradicting the explanation.
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  const q = Object.values(calendar).flat().find((entry) => entry.id === '20261208-q1');
+  assert.ok(q, '20261208-q1 exists');
+  assert.equal(q.unit, 'countries or territories');
+  assert.equal(unitLabel(q.answer, q.unit), '9 countries or territories');
+  for (const c of defaultChoices(q)) assert.ok(c.label.endsWith('countries or territories'), c.label);
+});
+
 test('choice cards for a 1 answer read singular', () => {
   const labels = defaultChoices({ id: 'x-1', type: 'number', unit: 'islands', answer: 2 }).map((c) => c.label);
   for (const label of labels) assert.ok(!/^1 islands$/.test(label), label);
