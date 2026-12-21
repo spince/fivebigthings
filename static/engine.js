@@ -147,7 +147,10 @@ function decimalsOf(n) {
 function numberChoices(q) {
   const answer = Number(q.answer);
   const dp = decimalsOf(answer), step = Math.pow(10, -dp);
-  const max = q.type === 'percent' ? 100 : Infinity;
+  // Calendar percentage questions are authored as type 'number' with
+  // unit 'percent' (not type 'percent'), so cap on the unit as well.
+  const unit = String(q.unit || '').trim().toLowerCase();
+  const max = q.type === 'percent' || unit === 'percent' || unit === '%' ? 100 : Infinity;
   const fix = (v) => Number(Math.min(max, Math.max(0, v)).toFixed(dp));
   const values = [answer];
   const add = (v) => { if (v >= 0 && v <= max && !values.includes(v)) values.push(v); };
