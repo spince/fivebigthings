@@ -448,6 +448,27 @@ test('Dec 14 sweep fixes hold: two REDs and five YELLOWs stay corrected', () => 
   assert.ok(!allPrompts.some((p) => p.includes('courtyards are in the Alhambra')), 'Alhambra courtyards prompt is gone');
 });
 
+test('extension sets are published through 2027-05-17 with convention-shaped days', () => {
+  // The 1,000-day program's first published block: Chunk 0 (Apr 20–May 1)
+  // plus the Dec 14 Set Builder block (May 2–17), appended 2026-12-21.
+  // The set files originally named map slots -q5; the calendar convention
+  // is -map, and the Apr 29 pin was swapped from Chichén Itzá (a repeat of
+  // the Oct 31 pin) to Ulaanbaatar to fit the Borders & neighbours theme.
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  const days = Object.keys(calendar).sort();
+  assert.equal(days[days.length - 1], '2027-05-17');
+  assert.ok(days.length >= 208, `calendar has ${days.length} days`);
+  for (const day of days.filter((d) => d >= '2027-04-20')) {
+    const qs = calendar[day];
+    assert.equal(qs.length, 5, day);
+    assert.deepEqual(qs.map((q) => q.type), ['number', 'number', 'number', 'number', 'map'], day);
+    assert.ok(qs[4].id.endsWith('-map'), `${day} map id ${qs[4].id}`);
+  }
+  const apr29 = calendar['2027-04-29'];
+  assert.equal(apr29[4].prompt, 'Drop a pin on Ulaanbaatar, Mongolia.');
+  assert.deepEqual(apr29[4].answer, { lat: 47.922, lng: 106.915 });
+});
+
 test('choice cards for a 1 answer read singular', () => {
   const labels = defaultChoices({ id: 'x-1', type: 'number', unit: 'islands', answer: 2 }).map((c) => c.label);
   for (const label of labels) assert.ok(!/^1 islands$/.test(label), label);

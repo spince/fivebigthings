@@ -8998,5 +8998,1405 @@
       "type": "map",
       "unit": "km"
     }
+  ],
+  "2027-04-20": [
+    {
+      "answer": 32,
+      "explanation": "The London Eye has 32 capsules, one for each London borough. They are numbered 1 to 33 because number 13 is skipped for luck.",
+      "id": "20270421-q1",
+      "prompt": "How many passenger capsules are on the London Eye?",
+      "title": "Capsules are on the London Eye",
+      "type": "number",
+      "unit": "capsules"
+    },
+    {
+      "answer": 775,
+      "explanation": "Buckingham Palace has 775 rooms, including 19 state rooms, 52 royal and guest bedrooms, 188 staff bedrooms, 92 offices and 78 bathrooms.",
+      "id": "20270421-q2",
+      "prompt": "How many rooms are in Buckingham Palace?",
+      "title": "Rooms are in Buckingham Palace",
+      "type": "number",
+      "unit": "rooms"
+    },
+    {
+      "answer": 1595,
+      "explanation": "The Brooklyn Bridge's main span between its two towers is 1,595 feet (486 meters). When it opened in 1883, that was the longest suspension span in the world.",
+      "id": "20270421-q3",
+      "prompt": "About how many feet long is the Brooklyn Bridge's main span?",
+      "title": "Feet long is the Brooklyn Bridge's main span",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 1665,
+      "explanation": "The Eiffel Tower has 1,665 steps from the ground to the top, though visitors may climb only the first 674, up to the second floor.",
+      "id": "20270421-q4",
+      "prompt": "How many steps are there in the Eiffel Tower in total, from the ground to the top?",
+      "title": "Steps are in the Eiffel Tower in total, from the ground to the top",
+      "type": "number",
+      "unit": "steps"
+    },
+    {
+      "answer": {
+        "lat": 57.3,
+        "lng": -4.45
+      },
+      "explanation": "Loch Ness, the deep freshwater lake in the Scottish Highlands southwest of Inverness, lies at about 57.300°, -4.450°.",
+      "id": "20270421-map",
+      "prompt": "Drop a pin on Loch Ness, Scotland.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-21": [
+    {
+      "answer": 82,
+      "explanation": "At its narrowest, the Bering Strait is about 82 km wide, separating Cape Dezhnev in Russia from Cape Prince of Wales in Alaska — the closest approach of Asia and North America.",
+      "id": "20270422-q1",
+      "prompt": "About how many kilometers wide is the Bering Strait at its narrowest point?",
+      "title": "Kilometers wide is the Bering Strait at its narrowest point",
+      "type": "number",
+      "unit": "kilometers"
+    },
+    {
+      "answer": 193,
+      "explanation": "The canal runs about 193 km from Port Said to Suez including its dredged access channels; the canal itself is about 162 km of that total.",
+      "id": "20270422-q2",
+      "prompt": "About how many kilometers long is the Suez Canal, including its access channels?",
+      "title": "Kilometers long is the Suez Canal, including its access channels",
+      "type": "number",
+      "unit": "kilometers"
+    },
+    {
+      "answer": 1230,
+      "explanation": "The Rhine flows about 1,230 km from the Swiss Alps to the North Sea — a 2010 remeasurement that replaced the long-repeated 1,320 km figure.",
+      "id": "20270422-q3",
+      "prompt": "About how many kilometers long is the Rhine River?",
+      "title": "Kilometers long is the Rhine River",
+      "type": "number",
+      "unit": "kilometers"
+    },
+    {
+      "answer": 2341,
+      "explanation": "The Missouri River runs 2,341 miles from Three Forks, Montana, to its confluence with the Mississippi near St. Louis, making it the longest river in the United States. Measured to its farthest headwater spring, the figure is longer, about 2,639 miles.",
+      "id": "20270422-q4",
+      "prompt": "About how many miles long is the Missouri River, from Three Forks, Montana, to where it joins the Mississippi River?",
+      "title": "Miles long is the Missouri River",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": {
+        "lat": 5.1433,
+        "lng": -60.7625
+      },
+      "explanation": "Mount Roraima, the flat-topped tepui where Venezuela, Brazil, and Guyana meet, stands at about 5.1433°, -60.7625°. Its sheer cliffs and isolated summit helped inspire Conan Doyle's 'The Lost World.'",
+      "id": "20270422-map",
+      "prompt": "Drop a pin on Mount Roraima, Venezuela–Brazil–Guyana border.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-22": [
+    {
+      "answer": 2.5,
+      "explanation": "Only about 2.5% of Earth's water is fresh water; the oceans alone hold about 96.5%, and most of the fresh share is locked in ice or underground.",
+      "id": "20270423-q1",
+      "prompt": "About what percent of all Earth's water is fresh water?",
+      "title": "Percent of all Earth's water is fresh water",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 20,
+      "explanation": "Lake Baikal holds about 23,600 cubic kilometres of water — roughly a fifth of the world's fresh surface water, more than all the North American Great Lakes combined; published estimates run about 20–23%.",
+      "id": "20270423-q2",
+      "prompt": "About what percent of the world's fresh surface water is in Lake Baikal?",
+      "title": "Percent of the world's fresh surface water is in Lake Baikal",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 50,
+      "explanation": "NOAA estimates about 50 percent of Earth's oxygen production comes from the ocean, mostly from plankton that photosynthesize. Marine life consumes about the same amount, so this is a share of production, not of the air we breathe.",
+      "id": "20270423-q3",
+      "prompt": "About what percent of Earth's oxygen production comes from the ocean?",
+      "title": "Percent of Earth's oxygen production comes from the ocean",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 68.7,
+      "explanation": "About 68.7 percent of Earth's fresh water is locked in glaciers and ice caps; most of the rest, about 30 percent, is groundwater.",
+      "id": "20270423-q4",
+      "prompt": "About what percent of Earth's fresh water is held in glaciers and ice caps?",
+      "title": "Percent of Earth's fresh water is held in glaciers and ice caps",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": {
+        "lat": 7.9569,
+        "lng": 80.7597
+      },
+      "explanation": "Sigiriya, the ancient rock fortress in Sri Lanka's Central Province, stands at about 7.9569°, 80.7597°.",
+      "id": "20270423-map",
+      "prompt": "Drop a pin on Sigiriya (Lion Rock), Sri Lanka.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-23": [
+    {
+      "answer": 14,
+      "explanation": "A traditional sonnet has 14 lines in iambic pentameter — a Petrarchan sonnet splits them 8 and 6, a Shakespearean sonnet into three quatrains and a couplet.",
+      "id": "20270424-q1",
+      "prompt": "How many lines are in a traditional sonnet?",
+      "title": "Lines are in a traditional sonnet",
+      "type": "number",
+      "unit": "lines"
+    },
+    {
+      "answer": 24,
+      "explanation": "The surviving Canterbury Tales contains 24 stories told by pilgrims travelling to Canterbury; Chaucer planned roughly 120 but died in 1400 with the work unfinished.",
+      "id": "20270424-q2",
+      "prompt": "How many stories make up Geoffrey Chaucer's The Canterbury Tales as it survives?",
+      "title": "Stories make up The Canterbury Tales as it survives",
+      "type": "number",
+      "unit": "stories"
+    },
+    {
+      "answer": 66,
+      "explanation": "The Protestant Bible has 66 books: 39 in the Old Testament and 27 in the New Testament. Catholic Bibles add seven deuterocanonical books for 73, which is why the question specifies Protestant.",
+      "id": "20270424-q3",
+      "prompt": "How many books are in the Protestant Bible?",
+      "title": "Books are in the Protestant Bible",
+      "type": "number",
+      "unit": "books"
+    },
+    {
+      "answer": 154,
+      "explanation": "The 1609 quarto Shake-speare's Sonnets contains 154 sonnets. Shakespeare also tucked a few extra sonnets into his plays, which is why the question anchors on the 1609 collection.",
+      "id": "20270424-q4",
+      "prompt": "How many sonnets are in the collection of Shakespeare's sonnets first published together in 1609?",
+      "title": "Sonnets are in Shakespeare's 1609 sonnet collection",
+      "type": "number",
+      "unit": "sonnets"
+    },
+    {
+      "answer": {
+        "lat": 48.8531,
+        "lng": 2.35
+      },
+      "explanation": "Notre-Dame Cathedral is located at about 48.8531°, 2.3500°.",
+      "id": "20270424-map",
+      "prompt": "Drop a pin on Notre-Dame Cathedral, Paris, France.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-24": [
+    {
+      "answer": 12,
+      "explanation": "In standard American checkers each player starts with 12 pieces on the dark squares nearest them; the international game on a 10-by-10 board uses 20 each.",
+      "id": "20270425-q1",
+      "prompt": "How many pieces does each player start with in standard American checkers, played on an 8-by-8 board?",
+      "title": "Pieces each player starts with in standard American checkers",
+      "type": "number",
+      "unit": "pieces"
+    },
+    {
+      "answer": 28,
+      "explanation": "The board's 40 spaces include 28 buyable properties: 22 streets, 4 railroads, and 2 utilities, each with its own title deed card.",
+      "id": "20270425-q2",
+      "prompt": "How many properties are on a standard U.S. Monopoly board?",
+      "title": "Properties are on a standard U.S. Monopoly board",
+      "type": "number",
+      "unit": "properties"
+    },
+    {
+      "answer": 22,
+      "explanation": "A standard snooker game uses 22 balls: 15 reds, six colours (yellow, green, brown, blue, pink, and black), and the white cue ball.",
+      "id": "20270425-q3",
+      "prompt": "How many balls are used in a standard game of snooker, including the cue ball?",
+      "title": "Balls are used in a standard game of snooker, including the cue ball",
+      "type": "number",
+      "unit": "balls"
+    },
+    {
+      "answer": 100,
+      "explanation": "An English-language Scrabble set has 100 tiles: 98 lettered tiles plus 2 blanks that can stand for any letter.",
+      "id": "20270425-q4",
+      "prompt": "How many letter tiles are in a standard English-language Scrabble set?",
+      "title": "Letter tiles are in a standard English-language Scrabble set",
+      "type": "number",
+      "unit": "tiles"
+    },
+    {
+      "answer": {
+        "lat": 42.64,
+        "lng": 18.108
+      },
+      "explanation": "Dubrovnik, the walled Adriatic city in southern Croatia, lies at about 42.640°, 18.108°.",
+      "id": "20270425-map",
+      "prompt": "Drop a pin on Dubrovnik, Croatia.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-25": [
+    {
+      "answer": 5,
+      "explanation": "There are five recognised species of kiwi: North Island brown kiwi, tokoeka, rowi, great spotted kiwi and little spotted kiwi.",
+      "id": "20270426-q1",
+      "prompt": "How many recognised species of kiwi are there?",
+      "title": "Recognised species of kiwi are there",
+      "type": "number",
+      "unit": "species"
+    },
+    {
+      "answer": 348,
+      "explanation": "Uluru rises 348 metres (1,142 feet) above the surrounding desert plain, reaching 863 metres above sea level, with most of its bulk below the ground.",
+      "id": "20270426-q2",
+      "prompt": "How many meters does Uluru rise above the surrounding desert plain?",
+      "title": "Meters Uluru rises above the surrounding desert plain",
+      "type": "number",
+      "unit": "meters"
+    },
+    {
+      "answer": 425,
+      "explanation": "The Waikato River, New Zealand's longest river, runs for 425 kilometres (264 miles) through the North Island to the Tasman Sea.",
+      "id": "20270426-q3",
+      "prompt": "How many kilometers long is the Waikato River, New Zealand's longest river?",
+      "title": "Kilometers long is the Waikato River, New Zealand's longest river",
+      "type": "number",
+      "unit": "kilometers"
+    },
+    {
+      "answer": 1056006,
+      "explanation": "The Sydney Opera House roof shells are covered with 1,056,006 ceramic 'Sydney tiles', 120mm square, set in chevron patterns of glossy white and matte cream.",
+      "id": "20270426-q4",
+      "prompt": "How many tiles cover the roof shells of the Sydney Opera House?",
+      "title": "Tiles cover the roof shells of the Sydney Opera House",
+      "type": "number",
+      "unit": "tiles"
+    },
+    {
+      "answer": {
+        "lat": -41.287,
+        "lng": 174.776
+      },
+      "explanation": "Wellington, New Zealand's capital at the southern tip of the North Island and the world's southernmost capital of a sovereign state, lies at about -41.287°, 174.776°.",
+      "id": "20270426-map",
+      "prompt": "Drop a pin on Wellington, New Zealand.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-26": [
+    {
+      "answer": 30,
+      "explanation": "An adult cat has 30 permanent teeth — 12 incisors, 4 canines, 10 premolars and 4 molars — replacing the 26 baby teeth it starts with.",
+      "id": "20270427-q1",
+      "prompt": "How many permanent teeth does an adult domestic cat have?",
+      "title": "Permanent teeth an adult domestic cat has",
+      "type": "number",
+      "unit": "teeth"
+    },
+    {
+      "answer": 3,
+      "explanation": "A male narwhal's spiralled tusk — really an elongated left canine tooth — grows to about 3 meters long.",
+      "id": "20270427-q2",
+      "prompt": "Up to about how many meters long can a male narwhal's tusk grow?",
+      "title": "Meters long a male narwhal's tusk can grow",
+      "type": "number",
+      "unit": "meters"
+    },
+    {
+      "answer": 78,
+      "explanation": "A domestic dog's body cells carry 78 chromosomes in 39 pairs — far more than a human's 46 — while its sperm and egg cells carry half that, 39.",
+      "id": "20270427-q3",
+      "prompt": "How many chromosomes does a domestic dog have in a typical body cell?",
+      "title": "Chromosomes a domestic dog has in a typical body cell",
+      "type": "number",
+      "unit": "chromosomes"
+    },
+    {
+      "answer": 3.7,
+      "explanation": "The Japanese spider crab has the largest leg span of any arthropod, reaching up to about 3.7 meters from claw to claw, though its body is only about 40 cm wide.",
+      "id": "20270427-q4",
+      "prompt": "Up to about how many meters across is a Japanese spider crab's leg span, claw to claw?",
+      "title": "Meters across is a Japanese spider crab's leg span, claw to claw",
+      "type": "number",
+      "unit": "meters"
+    },
+    {
+      "answer": {
+        "lat": 61.218,
+        "lng": -149.9
+      },
+      "explanation": "Anchorage, Alaska's largest city, on Cook Inlet in south-central Alaska, lies at about 61.218°, -149.900°.",
+      "id": "20270427-map",
+      "prompt": "Drop a pin on Anchorage, Alaska, USA.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-27": [
+    {
+      "answer": 46,
+      "explanation": "A typical human body cell carries 23 pairs of chromosomes — 22 pairs of autosomes plus one pair of sex chromosomes — for a total of 46. Egg and sperm cells are the exception, with 23 each.",
+      "id": "20270428-q1",
+      "prompt": "How many chromosomes are in a typical human body cell?",
+      "title": "Chromosomes are in a typical human body cell",
+      "type": "number",
+      "unit": "chromosomes"
+    },
+    {
+      "answer": 5,
+      "explanation": "Blood runs about 65–70 milliliters per kilogram of body weight, so an average adult carries roughly 4.5 to 5.5 liters — about 5 liters is the standard textbook figure.",
+      "id": "20270428-q2",
+      "prompt": "About how many liters of blood are in an average adult human body?",
+      "title": "Liters of blood are in an average adult human body",
+      "type": "number",
+      "unit": "liters"
+    },
+    {
+      "answer": 18,
+      "explanation": "Carbon makes up about 18% of the human body by mass (some tables give 18.5%), second only to oxygen at about 65%. By atom count the share is much lower, about 12%, which is why the question specifies mass.",
+      "id": "20270428-q3",
+      "prompt": "About what percent of the human body's mass is carbon?",
+      "title": "Percent of the human body's mass is carbon",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 60,
+      "explanation": "Up to about 60% of an adult man's body is water; the share is about 55% for adult women, because fat tissue holds less water than lean tissue.",
+      "id": "20270428-q4",
+      "prompt": "About what percent of an adult man's body is water?",
+      "title": "Percent of an adult man's body is water",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": {
+        "lat": 27.4919,
+        "lng": 89.3635
+      },
+      "explanation": "Paro Taktsang, the Tiger's Nest Monastery, clings to a cliff above Bhutan's Paro valley at about 27.4919°, 89.3635°.",
+      "id": "20270428-map",
+      "prompt": "Drop a pin on Paro Taktsang (Tiger's Nest Monastery), Bhutan.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-28": [
+    {
+      "answer": 22,
+      "explanation": "Olympus Mons, the solar system's tallest volcano, rises about 21.9 km (roughly 22 km) above the Martian datum — about two and a half times Everest's height above sea level. Measured as local relief from the surrounding plains, the figure is higher still, about 26 km.",
+      "id": "20270429-q1",
+      "prompt": "About how many kilometers high is Olympus Mons on Mars, above the Martian datum (Mars's sea-level equivalent)?",
+      "title": "Kilometers high is Olympus Mons on Mars, above the Martian datum",
+      "type": "number",
+      "unit": "kilometers"
+    },
+    {
+      "answer": 73,
+      "explanation": "By mass the Sun is about 73% hydrogen and about 25% helium, with roughly 2% heavier elements. Counted by number of atoms, hydrogen is about 91% — which is why the question specifies mass.",
+      "id": "20270429-q2",
+      "prompt": "About what percent of the Sun's mass is hydrogen?",
+      "title": "Percent of the Sun's mass is hydrogen",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 98,
+      "explanation": "Uranus rolls around the Sun nearly on its side: its axis is tilted about 98 degrees, the most extreme tilt of any planet.",
+      "id": "20270429-q3",
+      "prompt": "About how many degrees is Uranus's axis tilted?",
+      "title": "Degrees Uranus's axis is tilted",
+      "type": "number",
+      "unit": "degrees"
+    },
+    {
+      "answer": 99.8,
+      "explanation": "The Sun holds about 99.8% of the solar system's mass; every planet, moon, asteroid and comet combined makes up the remaining 0.2%.",
+      "id": "20270429-q4",
+      "prompt": "About what percent of the solar system's total mass is the Sun?",
+      "title": "Percent of the solar system's mass is the Sun",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": {
+        "lat": 64.146,
+        "lng": -21.943
+      },
+      "explanation": "Reykjavik, Iceland's capital and the world's northernmost capital of a sovereign state, lies at about 64.146°, -21.943°.",
+      "id": "20270429-map",
+      "prompt": "Drop a pin on Reykjavik, Iceland.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-29": [
+    {
+      "answer": 4,
+      "explanation": "Four U.S. states border Mexico, west to east: California, Arizona, New Mexico, and Texas.",
+      "id": "20270430-q1",
+      "prompt": "How many U.S. states border Mexico?",
+      "title": "U.S. states border Mexico",
+      "type": "number",
+      "unit": "states"
+    },
+    {
+      "answer": 5,
+      "explanation": "Five U.S. states have a Gulf of Mexico shoreline, west to east: Texas, Louisiana, Mississippi, Alabama, and Florida — the Gulf States.",
+      "id": "20270430-q2",
+      "prompt": "How many U.S. states border the Gulf of Mexico?",
+      "title": "U.S. states border the Gulf of Mexico",
+      "type": "number",
+      "unit": "states"
+    },
+    {
+      "answer": 12,
+      "explanation": "South America has 12 sovereign countries, from Argentina and Brazil to Uruguay and Venezuela; French Guiana and the Falkland Islands are territories, not sovereign countries.",
+      "id": "20270430-q3",
+      "prompt": "How many sovereign countries are in South America?",
+      "title": "Sovereign countries are in South America",
+      "type": "number",
+      "unit": "countries"
+    },
+    {
+      "answer": 14,
+      "explanation": "China shares land borders with 14 countries, from Russia and Mongolia in the north to Vietnam and India in the south — tied with Russia for the most land neighbours of any country.",
+      "id": "20270430-q4",
+      "prompt": "How many countries share a land border with China?",
+      "title": "Countries share a land border with China",
+      "type": "number",
+      "unit": "countries"
+    },
+    {
+      "answer": {
+        "lat": 47.922,
+        "lng": 106.915
+      },
+      "explanation": "Ulaanbaatar, Mongolia, is located at about 47.922°N, 106.915°E.",
+      "id": "20270430-map",
+      "prompt": "Drop a pin on Ulaanbaatar, Mongolia.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-04-30": [
+    {
+      "answer": 31,
+      "explanation": "Forests cover about 31% of the world's land area — just over 4 billion hectares, according to the FAO's Global Forest Resources Assessment.",
+      "id": "20270501-q1",
+      "prompt": "About what percent of Earth's land area is forest?",
+      "title": "Percent of Earth's land area is forest",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 60,
+      "explanation": "About 60% of the Amazon rainforest lies within Brazil — Peru is next with about 13% and Colombia about 10%; detailed basin accounting puts Brazil's share at 58.4%, which rounds to the same 'about 60'.",
+      "id": "20270501-q2",
+      "prompt": "About what percent of the Amazon rainforest is in Brazil?",
+      "title": "Percent of the Amazon rainforest is in Brazil",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 275,
+      "explanation": "The General Sherman Tree, a giant sequoia in California's Sequoia National Park and the largest living single-stem tree on Earth by volume, stands about 275 feet (274.9 feet, 83.8 meters) tall, according to the National Park Service.",
+      "id": "20270501-q3",
+      "prompt": "About how many feet tall is the General Sherman Tree?",
+      "title": "Feet tall is the General Sherman Tree",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 3812,
+      "explanation": "Lake Titicaca sits 3,812 meters above sea level on the Peru–Bolivia border, making it the world's highest lake navigable by large vessels.",
+      "id": "20270501-q4",
+      "prompt": "About how many meters above sea level is Lake Titicaca?",
+      "title": "Meters above sea level is Lake Titicaca",
+      "type": "number",
+      "unit": "meters"
+    },
+    {
+      "answer": {
+        "lat": -35.293,
+        "lng": 149.127
+      },
+      "explanation": "Canberra, Australia's planned capital in the Australian Capital Territory, lies at about -35.293°, 149.127°.",
+      "id": "20270501-map",
+      "prompt": "Drop a pin on Canberra, Australia.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-01": [
+    {
+      "answer": 3,
+      "explanation": "The ITF Rules of Tennis set the net at 3 feet (0.914 m) at the center, where a strap holds it down. At the posts it stands higher, 3 feet 6 inches.",
+      "id": "20270502-q1",
+      "prompt": "How many feet high is a tennis net at its center?",
+      "title": "Feet high is a tennis net at its center",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 21,
+      "explanation": "At the Strait of Dover the Channel narrows to a minimum of about 21 miles (34 km), separating Dover from Cap Gris Nez in France. At its western mouth it is about 112 miles wide.",
+      "id": "20270502-q2",
+      "prompt": "About how many miles wide is the English Channel at its narrowest point?",
+      "title": "Miles wide is the English Channel at its narrowest point",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": 1760,
+      "explanation": "A statute mile is 5,280 feet, and at 3 feet to the yard that is exactly 1,760 yards — a figure fixed by English statute in the 1590s.",
+      "id": "20270502-q3",
+      "prompt": "How many yards are in a statute mile?",
+      "title": "Yards are in a statute mile",
+      "type": "number",
+      "unit": "yards"
+    },
+    {
+      "answer": 10080,
+      "explanation": "A week is 7 days × 24 hours × 60 minutes, which multiplies out to 10,080 minutes.",
+      "id": "20270502-q4",
+      "prompt": "How many minutes are in a week?",
+      "title": "Minutes are in a week",
+      "type": "number",
+      "unit": "minutes"
+    },
+    {
+      "answer": {
+        "lat": 40.8214,
+        "lng": 14.4261
+      },
+      "explanation": "Mount Vesuvius, the volcano east of Naples in Italy whose eruption buried Pompeii in 79 CE, stands at about 40.8214°, 14.4261°.",
+      "id": "20270502-map",
+      "prompt": "Drop a pin on Mount Vesuvius, Italy.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-02": [
+    {
+      "answer": 5,
+      "explanation": "A honeybee has five eyes: two large compound eyes on the sides of its head and three small simple eyes, called ocelli, in a triangle on top.",
+      "id": "20270503-q1",
+      "prompt": "How many eyes does a honeybee have?",
+      "title": "Eyes does a honeybee have",
+      "type": "number",
+      "unit": "eyes"
+    },
+    {
+      "answer": 7,
+      "explanation": "The seven are the green, hawksbill, loggerhead, olive ridley, Kemp's ridley, leatherback, and flatback. Six of them live in U.S. waters.",
+      "id": "20270503-q2",
+      "prompt": "How many species of sea turtle are there in the world?",
+      "title": "Species of sea turtle there are in the world",
+      "type": "number",
+      "unit": "species"
+    },
+    {
+      "answer": 8,
+      "explanation": "Most spiders have eight simple eyes in patterns that vary by family; a few groups manage with six, two, or — for some cave species — none at all.",
+      "id": "20270503-q3",
+      "prompt": "How many eyes do most spiders have?",
+      "title": "Eyes most spiders have",
+      "type": "number",
+      "unit": "eyes"
+    },
+    {
+      "answer": 270,
+      "explanation": "Many owls can rotate their heads by as much as 270 degrees in either direction. Adaptations in their neck bones and blood vessels help keep blood flowing to the brain.",
+      "id": "20270503-q4",
+      "prompt": "About how many degrees can many owls rotate their heads in either direction, at most?",
+      "title": "Degrees can many owls rotate their heads in either direction",
+      "type": "number",
+      "unit": "degrees"
+    },
+    {
+      "answer": {
+        "lat": -42.881,
+        "lng": 147.325
+      },
+      "explanation": "Hobart, Tasmania's capital, is located at about -42.881°, 147.325°.",
+      "id": "20270503-map",
+      "prompt": "Drop a pin on Hobart, Tasmania, Australia.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-03": [
+    {
+      "answer": 7,
+      "explanation": "A senior team puts seven in the water at once: six field players and one goalkeeper, with up to six substitutes on the bench.",
+      "id": "20270504-q1",
+      "prompt": "How many players per team are in the water at once in a senior water polo match?",
+      "title": "Players per team are in the water at once in a senior water polo match",
+      "type": "number",
+      "unit": "players"
+    },
+    {
+      "answer": 10,
+      "explanation": "Men's field lacrosse is 10-a-side: a goalkeeper, three defenders, three midfielders, and three attackers. The women's field game uses 12 per team, and box lacrosse and sixes use six.",
+      "id": "20270504-q2",
+      "prompt": "How many players per team are on the field in men's field lacrosse?",
+      "title": "Players per team are on the field in men's field lacrosse",
+      "type": "number",
+      "unit": "players"
+    },
+    {
+      "answer": 16,
+      "explanation": "The Laws of Badminton require a feathered shuttle to have exactly 16 feathers fixed into its cork base, each 62 to 70 mm long. Synthetic shuttles replace the feathers with a moulded skirt.",
+      "id": "20270504-q3",
+      "prompt": "How many feathers are in a feathered badminton shuttlecock?",
+      "title": "Feathers are in a feathered badminton shuttlecock",
+      "type": "number",
+      "unit": "feathers"
+    },
+    {
+      "answer": 48,
+      "explanation": "An NBA game is four 12-minute quarters — 48 minutes of regulation play; overtime periods of 5 minutes are extra and not counted.",
+      "id": "20270504-q4",
+      "prompt": "How many minutes are in a regulation NBA game?",
+      "title": "Minutes are in a regulation NBA game",
+      "type": "number",
+      "unit": "minutes"
+    },
+    {
+      "answer": {
+        "lat": 59.913,
+        "lng": 10.739
+      },
+      "explanation": "Oslo, Norway's capital, is located at about 59.913°, 10.739°, at the head of the Oslofjord.",
+      "id": "20270504-map",
+      "prompt": "Drop a pin on Oslo, Norway.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-04": [
+    {
+      "answer": 10,
+      "explanation": "Tenpin bowling sets up 10 pins in four rows — 1, 2, 3, and 4 — forming a triangle at the end of the lane.",
+      "id": "20270505-q1",
+      "prompt": "How many pins are set up in tenpin bowling?",
+      "title": "Pins are set up in tenpin bowling",
+      "type": "number",
+      "unit": "pins"
+    },
+    {
+      "answer": 32,
+      "explanation": "A traditional soccer ball has 32 panels: 12 pentagons and 20 hexagons, the shape mathematicians call a truncated icosahedron. Modern match balls often use fewer panels, which is why the question says traditional.",
+      "id": "20270505-q2",
+      "prompt": "How many panels are on a traditional soccer ball?",
+      "title": "Panels are on a traditional soccer ball",
+      "type": "number",
+      "unit": "panels"
+    },
+    {
+      "answer": 60,
+      "explanation": "A tenpin lane runs 60 feet from the foul line to the center of the head pin. The pin deck continues almost three feet farther behind it.",
+      "id": "20270505-q3",
+      "prompt": "How many feet is it from the foul line to the center of the head pin in tenpin bowling?",
+      "title": "Feet from the foul line to the center of the head pin in tenpin bowling",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 78,
+      "explanation": "A standard full-size tennis court is 78 feet long from baseline to baseline. The net divides it equally, leaving 39 feet on each side.",
+      "id": "20270505-q4",
+      "prompt": "How many feet long is a standard full-size tennis court, from baseline to baseline?",
+      "title": "Feet long is a standard full-size tennis court",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": {
+        "lat": 59.329,
+        "lng": 18.069
+      },
+      "explanation": "Stockholm, Sweden, is located at about 59.329°N, 18.069°E.",
+      "id": "20270505-map",
+      "prompt": "Drop a pin on Stockholm, Sweden.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-05": [
+    {
+      "answer": 20,
+      "explanation": "A standard dartboard is divided into 20 sectors worth 1 to 20 points. The numbers are arranged out of order, so high scores sit next to low ones.",
+      "id": "20270506-q1",
+      "prompt": "How many numbered sectors are on a standard dartboard?",
+      "title": "Numbered sectors are on a standard dartboard",
+      "type": "number",
+      "unit": "sectors"
+    },
+    {
+      "answer": 54,
+      "explanation": "Classic Jenga includes 54 hardwood blocks. Stacked three to a layer, they make an 18-layer starting tower.",
+      "id": "20270506-q2",
+      "prompt": "How many hardwood blocks are in a classic Jenga game?",
+      "title": "Hardwood blocks are in a classic Jenga game",
+      "type": "number",
+      "unit": "blocks"
+    },
+    {
+      "answer": 54,
+      "explanation": "Each of the six faces is a 3-by-3 grid of nine squares. Six faces times nine makes 54 colored squares in all.",
+      "id": "20270506-q3",
+      "prompt": "How many colored squares are on a standard 3-by-3 Rubik's Cube, counting all six faces?",
+      "title": "Colored squares are on a standard 3-by-3 Rubik's Cube",
+      "type": "number",
+      "unit": "squares"
+    },
+    {
+      "answer": 108,
+      "explanation": "The classic deck has 25 cards in each of four colors, plus four Wild and four Wild Draw Four cards, for 108 total. Some newer sets add four special Wild cards.",
+      "id": "20270506-q4",
+      "prompt": "How many cards are in a traditional classic UNO deck, not counting the extra Wild cards added to some newer sets?",
+      "title": "Cards are in a traditional classic UNO deck",
+      "type": "number",
+      "unit": "cards"
+    },
+    {
+      "answer": {
+        "lat": 50.088,
+        "lng": 14.421
+      },
+      "explanation": "Prague, the Czech capital, sits on the Vltava River in the northwest of the country. Its coordinates are about 50.088°N, 14.421°E.",
+      "id": "20270506-map",
+      "prompt": "Drop a pin on Prague, Czech Republic.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-06": [
+    {
+      "answer": 3,
+      "explanation": "A standard modern trumpet has three piston valves, each adding tubing to lower the pitch. Piccolo trumpets are the exception, with a fourth valve.",
+      "id": "20270507-q1",
+      "prompt": "How many valves are on a standard modern trumpet?",
+      "title": "Valves are on a standard modern trumpet",
+      "type": "number",
+      "unit": "valves"
+    },
+    {
+      "answer": 5,
+      "explanation": "The standard banjo has five strings. Four run the full length of the neck, and the fifth is a shorter drone string that starts partway up the neck.",
+      "id": "20270507-q2",
+      "prompt": "How many strings does a standard banjo have?",
+      "title": "Strings are on a standard banjo",
+      "type": "number",
+      "unit": "strings"
+    },
+    {
+      "answer": 32,
+      "explanation": "Beethoven wrote 32 mature piano sonatas between 1795 and 1822. The count excludes three sonatas written at age 13.",
+      "id": "20270507-q3",
+      "prompt": "How many mature numbered piano sonatas did Ludwig van Beethoven write, not counting the three sonatas he wrote at age 13?",
+      "title": "Mature numbered piano sonatas did Beethoven write",
+      "type": "number",
+      "unit": "sonatas"
+    },
+    {
+      "answer": 30,
+      "explanation": "Leonardo's portrait measures about 77 by 53 centimeters, so it is roughly 30 inches tall. It is much smaller than many first-time Louvre visitors expect.",
+      "id": "20270507-q4",
+      "prompt": "About how many inches tall is the Mona Lisa painting itself, not counting its frame?",
+      "title": "Inches tall is the Mona Lisa painting itself, not counting its frame",
+      "type": "number",
+      "unit": "inches"
+    },
+    {
+      "answer": {
+        "lat": 41.9022,
+        "lng": 12.4533
+      },
+      "explanation": "St. Peter's Basilica is located at about 41.9022°, 12.4533°.",
+      "id": "20270507-map",
+      "prompt": "Drop a pin on St. Peter's Basilica, Vatican City.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-07": [
+    {
+      "answer": 7,
+      "explanation": "The Constitution has seven articles: the first three set up the legislative, executive, and judicial branches, and the rest cover state relations, amendments, supremacy, and ratification. The 27 amendments are separate.",
+      "id": "20270508-q1",
+      "prompt": "How many articles are in the U.S. Constitution?",
+      "title": "Articles are in the U.S. Constitution",
+      "type": "number",
+      "unit": "articles"
+    },
+    {
+      "answer": 100,
+      "explanation": "The Constitution gives every state two senators regardless of population. With 50 states, that makes 100 senators.",
+      "id": "20270508-q2",
+      "prompt": "How many members are in the United States Senate?",
+      "title": "Members of the United States Senate",
+      "type": "number",
+      "unit": "senators"
+    },
+    {
+      "answer": 270,
+      "explanation": "There are 538 electoral votes in total, so a majority — and the presidency — takes 270. Half of 538 is 269, so 270 is the smallest winning majority.",
+      "id": "20270508-q3",
+      "prompt": "How many electoral votes does a candidate need to win the U.S. presidency?",
+      "title": "Electoral votes are needed to win the U.S. presidency",
+      "type": "number",
+      "unit": "electoral votes"
+    },
+    {
+      "answer": 85,
+      "explanation": "The Federalist Papers are a series of 85 essays by Alexander Hamilton, John Jay, and James Madison. They were written between October 1787 and May 1788 to urge ratification of the proposed U.S. Constitution.",
+      "id": "20270508-q4",
+      "prompt": "How many essays make up the Federalist Papers?",
+      "title": "Essays make up the Federalist Papers",
+      "type": "number",
+      "unit": "essays"
+    },
+    {
+      "answer": {
+        "lat": 37.827,
+        "lng": -122.423
+      },
+      "explanation": "Alcatraz Island, the former federal prison island in San Francisco Bay, lies at about 37.827°, -122.423°.",
+      "id": "20270508-map",
+      "prompt": "Drop a pin on Alcatraz Island, San Francisco, USA.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-08": [
+    {
+      "answer": 7,
+      "explanation": "The crown has seven rays and 25 windows. The National Park Service describes the rays as representing light, like a halo.",
+      "id": "20270509-q1",
+      "prompt": "How many rays are on the Statue of Liberty's crown?",
+      "title": "Rays are on the Statue of Liberty's crown",
+      "type": "number",
+      "unit": "rays"
+    },
+    {
+      "answer": 28,
+      "explanation": "The federal government owns about 640 million of the United States' 2.27 billion acres — roughly 28%, most of it in the West and Alaska.",
+      "id": "20270509-q2",
+      "prompt": "About what percent of all land in the United States is owned by the federal government?",
+      "title": "Percent of U.S. land is owned by the federal government",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 254,
+      "explanation": "Texas is divided into 254 counties, more than any other U.S. state — Georgia is a distant second with 159.",
+      "id": "20270509-q3",
+      "prompt": "How many counties are in Texas?",
+      "title": "Counties are in Texas",
+      "type": "number",
+      "unit": "counties"
+    },
+    {
+      "answer": 2080,
+      "explanation": "The National Park Service records the Liberty Bell's weight at order as 2,080 pounds. The bronze bell is about 70% copper and 25% tin.",
+      "id": "20270509-q4",
+      "prompt": "About how many pounds does the Liberty Bell weigh?",
+      "title": "Pounds the Liberty Bell weighs",
+      "type": "number",
+      "unit": "pounds"
+    },
+    {
+      "answer": {
+        "lat": 52.23,
+        "lng": 21.011
+      },
+      "explanation": "Warsaw, Poland's capital and largest city, sits on the Vistula River in east-central Poland. Its Wikipedia coordinates are 52°13′48″N 21°00′40″E.",
+      "id": "20270509-map",
+      "prompt": "Drop a pin on Warsaw, Poland.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-09": [
+    {
+      "answer": 20,
+      "explanation": "Children get 20 baby (deciduous) teeth in all — 10 on top and 10 on the bottom — usually all in by about age three.",
+      "id": "20270510-q1",
+      "prompt": "How many baby teeth are in a child's full set of baby teeth?",
+      "title": "Baby teeth are in a child's full set of baby teeth",
+      "type": "number",
+      "unit": "teeth"
+    },
+    {
+      "answer": 12,
+      "explanation": "Humans are conventionally counted as having 12 pairs of cranial nerves, numbered I through XII. They run from the olfactory nerve for smell to the hypoglossal nerve controlling the tongue.",
+      "id": "20270510-q2",
+      "prompt": "How many pairs of cranial nerves are conventionally counted in humans, not counting the terminal nerve that is sometimes also recognized?",
+      "title": "Pairs of cranial nerves are conventionally counted in humans",
+      "type": "number",
+      "unit": "pairs"
+    },
+    {
+      "answer": 10,
+      "explanation": "About 10 percent of people are left-handed, a share that holds roughly steady worldwide even though it varies a little by sex and culture.",
+      "id": "20270510-q3",
+      "prompt": "About what percent of people are left-handed?",
+      "title": "Percent of people are left-handed",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 86,
+      "explanation": "The average human brain contains about 86 billion neurons, a count established by dissolving brain tissue and counting cell nuclei — not the older round guess of 100 billion.",
+      "id": "20270510-q4",
+      "prompt": "About how many billion neurons are in the average human brain?",
+      "title": "Billion neurons are in the average human brain",
+      "type": "number",
+      "unit": "billion neurons"
+    },
+    {
+      "answer": {
+        "lat": 27.71,
+        "lng": 85.32
+      },
+      "explanation": "Kathmandu, Nepal's capital, is located at about 27.710°, 85.320°, in the Kathmandu Valley.",
+      "id": "20270510-map",
+      "prompt": "Drop a pin on Kathmandu, Nepal.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-10": [
+    {
+      "answer": 65,
+      "explanation": "About 65% of the human body's mass is oxygen — mostly the oxygen in its water — well ahead of carbon at about 18.5%; by atom count, hydrogen comes first instead.",
+      "id": "20270511-q1",
+      "prompt": "About what percent of the human body's mass is oxygen?",
+      "title": "Percent of the human body's mass is oxygen",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 73,
+      "explanation": "The brain and heart are each composed of about 73% water, according to the USGS summary of Mitchell et al. (1945). The lungs are wetter still at about 83%, while even bone is about 31% water.",
+      "id": "20270511-q2",
+      "prompt": "About what percent of the human brain is water?",
+      "title": "Percent of the human brain is water",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 92,
+      "explanation": "Blood plasma is about 92 percent water. Most of the rest is protein, with a small share of dissolved solutes.",
+      "id": "20270511-q3",
+      "prompt": "About what percent of human blood plasma is water?",
+      "title": "Percent of human blood plasma is water",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 99.9,
+      "explanation": "Counting single-letter (single-nucleotide) differences, any two people's DNA sequences are 99.9 percent identical. That remaining 0.1 percent is still about 3 million differing letters, because the genome is so long.",
+      "id": "20270511-q4",
+      "prompt": "About what percent of their DNA is identical between any two people, counting single-letter differences in the DNA sequence?",
+      "title": "Percent of DNA identical between any two people, counting single-letter differences",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": {
+        "lat": 14.604,
+        "lng": 120.982
+      },
+      "explanation": "Manila, the Philippine capital, lies on Manila Bay on the western coast of Luzon. Its coordinates are about 14.604°N, 120.982°E.",
+      "id": "20270511-map",
+      "prompt": "Drop a pin on Manila, Philippines.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-11": [
+    {
+      "answer": 16,
+      "explanation": "An average ear carries about 800 kernels arranged in 16 rows, and row counts are always even because kernel rows form in pairs.",
+      "id": "20270512-q1",
+      "prompt": "About how many rows of kernels are on an average ear of corn?",
+      "title": "Rows of kernels are on an average ear of corn",
+      "type": "number",
+      "unit": "rows"
+    },
+    {
+      "answer": 92,
+      "explanation": "A watermelon is about 92 percent water, which is how the fruit earned its name.",
+      "id": "20270512-q2",
+      "prompt": "About what percent of a watermelon is water?",
+      "title": "Percent of a watermelon is water",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 40,
+      "explanation": "Sap is only about 2% sugar, so roughly 40 gallons must be boiled down — 39 gallons of water evaporated — to yield a single gallon of syrup.",
+      "id": "20270512-q3",
+      "prompt": "About how many gallons of maple sap does it take to make one gallon of maple syrup?",
+      "title": "Gallons of maple sap it takes to make one gallon of maple syrup",
+      "type": "number",
+      "unit": "gallons"
+    },
+    {
+      "answer": 200,
+      "explanation": "A medium strawberry carries about 200 achenes, each a tiny fruit holding one true seed; the red flesh is a swollen receptacle, not the fruit itself.",
+      "id": "20270512-q4",
+      "prompt": "About how many achenes — the seed-like specks on its surface — are on an average medium-size strawberry?",
+      "title": "Achenes are on an average medium-size strawberry",
+      "type": "number",
+      "unit": "achenes"
+    },
+    {
+      "answer": {
+        "lat": 21.028,
+        "lng": 105.854
+      },
+      "explanation": "Hanoi, Vietnam's capital, lies in the north of the country in the Red River Delta. Its coordinates are about 21.028°N, 105.854°E.",
+      "id": "20270512-map",
+      "prompt": "Drop a pin on Hanoi, Vietnam.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-12": [
+    {
+      "answer": 95,
+      "explanation": "A jellyfish is about 95 percent water and only about 5 percent solid matter, with no brain, blood, or heart — out of the water it quickly collapses into a blob.",
+      "id": "20270513-q1",
+      "prompt": "About what percent of a jellyfish is water?",
+      "title": "Percent of a jellyfish is water",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 98,
+      "explanation": "Thick ice covers about 98 percent of Antarctica, leaving only mountain peaks and coastal fringes of exposed rock.",
+      "id": "20270513-q2",
+      "prompt": "About what percent of Antarctica is covered by ice?",
+      "title": "Percent of Antarctica is covered by ice",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 46,
+      "explanation": "The Pacific covers about 46% of Earth's water surface and about a third of its total surface — an area larger than all of Earth's land combined.",
+      "id": "20270513-q3",
+      "prompt": "About what percent of Earth's water surface does the Pacific Ocean cover?",
+      "title": "Percent of Earth's water surface the Pacific Ocean covers",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 3.5,
+      "explanation": "Average ocean salinity is about 35 parts per thousand, so roughly 3.5 percent of seawater's weight is dissolved salts. Sodium and chloride make up most of that salt.",
+      "id": "20270513-q4",
+      "prompt": "About what percent of seawater's weight comes from dissolved salts, on average?",
+      "title": "Percent of seawater's weight is dissolved salt",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": {
+        "lat": -78.526,
+        "lng": -85.617
+      },
+      "explanation": "Mount Vinson, Antarctica's highest peak, is located at about -78.526°, -85.617°.",
+      "id": "20270513-map",
+      "prompt": "Drop a pin on Mount Vinson, Antarctica.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-13": [
+    {
+      "answer": 78,
+      "explanation": "Dry air is about 78 percent nitrogen by volume, with oxygen at about 21 percent; by mass nitrogen's share is lower, about 75.5 percent, which is why the question specifies volume.",
+      "id": "20270514-q1",
+      "prompt": "About what percent of Earth's atmosphere is nitrogen, by volume?",
+      "title": "Percent of Earth's atmosphere is nitrogen, by volume",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 25,
+      "explanation": "Sand sheets and dunes cover only about 25 percent of the Sahara. Most of the rest is rocky plateau and gravel plain.",
+      "id": "20270514-q2",
+      "prompt": "About what percent of the Sahara's surface is covered by sand sheets and dunes?",
+      "title": "Percent of the Sahara's surface is covered by sand sheets and dunes",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 30,
+      "explanation": "Earth's average albedo is about 0.30, meaning roughly 30 percent of incoming sunlight is reflected back to space. Clouds, ice, and snow do most of that reflecting, while dark oceans absorb most of what hits them.",
+      "id": "20270514-q3",
+      "prompt": "About what percent of the sunlight that reaches Earth is reflected back to space?",
+      "title": "Percent of incoming sunlight Earth reflects back to space",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 32.5,
+      "explanation": "Earth's core represents about 32.5 percent of the planet's mass. Most of that is the outer core, at about 30.8 percent, with the inner core adding about 1.7 percent.",
+      "id": "20270514-q4",
+      "prompt": "About what percent of Earth's mass is in its core, counting the inner and outer core together?",
+      "title": "Percent of Earth's mass is in its core",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": {
+        "lat": 30.044,
+        "lng": 31.236
+      },
+      "explanation": "Cairo, Egypt's capital, sits on the Nile near where the river begins to spread into its delta. Its coordinates are about 30.044°N, 31.236°E.",
+      "id": "20270514-map",
+      "prompt": "Drop a pin on Cairo, Egypt.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-14": [
+    {
+      "answer": 5,
+      "explanation": "Pluto has five known moons: Charon, by far the largest at about half Pluto's size, plus Styx, Nix, Kerberos, and Hydra.",
+      "id": "20270515-q1",
+      "prompt": "How many known moons does the dwarf planet Pluto have?",
+      "title": "Known moons does the dwarf planet Pluto have",
+      "type": "number",
+      "unit": "moons"
+    },
+    {
+      "answer": 27.3,
+      "explanation": "Measured against the background stars (the sidereal month), the Moon completes one orbit in about 27.3 days. The familiar 29.5-day cycle of phases is longer because Earth has also moved around the Sun in that time.",
+      "id": "20270515-q2",
+      "prompt": "About how many days does the Moon take to complete one full orbit of Earth, returning to the same position against the background stars?",
+      "title": "Days the Moon takes to complete one orbit of Earth, measured against the background stars",
+      "type": "number",
+      "unit": "days"
+    },
+    {
+      "answer": 7.5,
+      "explanation": "Totality can last from about 10 seconds to about 7.5 minutes. NASA puts the longest eclipse in a 12,000-year span at 7 minutes 29 seconds, in 2186.",
+      "id": "20270515-q3",
+      "prompt": "About how many minutes can totality last in a total solar eclipse, at most?",
+      "title": "Minutes can totality last in a total solar eclipse, at most",
+      "type": "number",
+      "unit": "minutes"
+    },
+    {
+      "answer": 27,
+      "explanation": "The Moon's mean diameter of about 3,475 kilometers is roughly 27 percent of Earth's 12,756 kilometers. That makes it unusually large compared with the planet it orbits.",
+      "id": "20270515-q4",
+      "prompt": "About what percent as wide as Earth is the Moon, comparing their diameters?",
+      "title": "Percent as wide as Earth is the Moon",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": {
+        "lat": -36.849,
+        "lng": 174.765
+      },
+      "explanation": "Auckland, New Zealand, is located at about 36.849°S, 174.765°E.",
+      "id": "20270515-map",
+      "prompt": "Drop a pin on Auckland, New Zealand.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-15": [
+    {
+      "answer": 7,
+      "explanation": "The UAE is a federation of seven emirates: Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain, Ras al-Khaimah, and Fujairah.",
+      "id": "20270516-q1",
+      "prompt": "How many emirates make up the United Arab Emirates?",
+      "title": "Emirates make up the United Arab Emirates",
+      "type": "number",
+      "unit": "emirates"
+    },
+    {
+      "answer": 6,
+      "explanation": "Canada spans six time zones from west to east: Pacific, Mountain, Central, Eastern, Atlantic, and Newfoundland, the last a half-hour zone.",
+      "id": "20270516-q2",
+      "prompt": "How many time zones does Canada span?",
+      "title": "Time zones does Canada span",
+      "type": "number",
+      "unit": "time zones"
+    },
+    {
+      "answer": 8,
+      "explanation": "Landlocked Austria borders Germany, the Czech Republic, Slovakia, Hungary, Slovenia, Italy, Switzerland, and Liechtenstein. That is eight neighbours in total.",
+      "id": "20270516-q3",
+      "prompt": "How many countries share a land border with Austria?",
+      "title": "Countries sharing a land border with Austria",
+      "type": "number",
+      "unit": "countries"
+    },
+    {
+      "answer": 26,
+      "explanation": "Switzerland is a federation of 26 cantons; the 1999 constitution raised the official count from the historic 23 by treating the former half-cantons as full cantons.",
+      "id": "20270516-q4",
+      "prompt": "How many cantons are in Switzerland?",
+      "title": "Cantons are in Switzerland",
+      "type": "number",
+      "unit": "cantons"
+    },
+    {
+      "answer": {
+        "lat": 38.725,
+        "lng": -9.15
+      },
+      "explanation": "Lisbon, Portugal's capital, sits at the mouth of the Tagus River on the Atlantic coast and is mainland Europe's westernmost capital. Its Wikipedia coordinates are 38°43′31″N 09°09′00″W.",
+      "id": "20270516-map",
+      "prompt": "Drop a pin on Lisbon, Portugal.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-16": [
+    {
+      "answer": 60,
+      "explanation": "Asia's roughly 4.7 billion people make up about 60% of the world's population — more than all the other continents combined.",
+      "id": "20270517-q1",
+      "prompt": "About what percent of the world's population lives in Asia?",
+      "title": "Percent of the world's population lives in Asia",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 90,
+      "explanation": "About 90% of the world's people live north of the equator, because about two-thirds of Earth's land — including most of Asia, Europe, and North America — is in the Northern Hemisphere.",
+      "id": "20270517-q2",
+      "prompt": "About what percent of the world's population lives in the Northern Hemisphere?",
+      "title": "Percent of the world's population lives in the Northern Hemisphere",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 20,
+      "explanation": "Africa covers approximately 20 percent of the world's land area. At about 11.7 million square miles, it is the second-largest continent after Asia.",
+      "id": "20270517-q3",
+      "prompt": "About what percent of the world's land area does Africa cover?",
+      "title": "Percent of the world's land area does Africa cover",
+      "type": "number",
+      "unit": "percent"
+    },
+    {
+      "answer": 54,
+      "explanation": "The UN counts 54 African member states; the African Union counts 55 because it also includes Western Sahara, which is not a UN member.",
+      "id": "20270517-q4",
+      "prompt": "How many African member states are in the United Nations?",
+      "title": "African member states are in the United Nations",
+      "type": "number",
+      "unit": "countries"
+    },
+    {
+      "answer": {
+        "lat": -1.286,
+        "lng": 36.817
+      },
+      "explanation": "Nairobi, Kenya's capital, sits in the country's south-central highlands just south of the equator. Its coordinates are about 1.286°S, 36.817°E.",
+      "id": "20270517-map",
+      "prompt": "Drop a pin on Nairobi, Kenya.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
+  ],
+  "2027-05-17": [
+    {
+      "answer": 182,
+      "explanation": "The statue itself is 182 meters tall, the tallest statue in the world; with its 58-meter base the whole structure reaches 240 meters.",
+      "id": "20270518-q1",
+      "prompt": "About how many meters tall is India's Statue of Unity, not counting its base?",
+      "title": "Meters tall is India's Statue of Unity, not counting its base",
+      "type": "number",
+      "unit": "meters"
+    },
+    {
+      "answer": 483,
+      "explanation": "The Seine runs about 483 miles (777 kilometers) through northern France. It flows through Paris before reaching the English Channel at Le Havre.",
+      "id": "20270518-q2",
+      "prompt": "About how many miles long is the Seine River?",
+      "title": "Miles long is the Seine River",
+      "type": "number",
+      "unit": "miles"
+    },
+    {
+      "answer": 940,
+      "explanation": "Tower Bridge measures 940 feet (290 meters) including its abutments, the supports at each end. Its two towers are connected by high-level walkways above the opening central span.",
+      "id": "20270518-q3",
+      "prompt": "About how many feet long is London's Tower Bridge, including its abutments?",
+      "title": "Feet long is London's Tower Bridge, including its abutments",
+      "type": "number",
+      "unit": "feet"
+    },
+    {
+      "answer": 2500000,
+      "explanation": "The tower's 18,038 iron pieces were joined using about 2.5 million rivets. Much of the exacting preparatory work happened off-site before assembly in Paris.",
+      "id": "20270518-q4",
+      "prompt": "About how many rivets were used to join the Eiffel Tower's iron pieces?",
+      "title": "Rivets hold the Eiffel Tower's iron pieces together",
+      "type": "number",
+      "unit": "rivets"
+    },
+    {
+      "answer": {
+        "lat": 60.17,
+        "lng": 24.935
+      },
+      "explanation": "Helsinki, Finland's capital, lies on the northern coast of the Gulf of Finland. Its coordinates are about 60.170°N, 24.935°E.",
+      "id": "20270518-map",
+      "prompt": "Drop a pin on Helsinki, Finland.",
+      "title": "Pinpoint the place",
+      "type": "map",
+      "unit": "km"
+    }
   ]
 }
