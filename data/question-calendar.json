@@ -3433,8 +3433,8 @@
       "title": "Kilometers of park connectors are in Singapore",
       "prompt": "About how many kilometers of park connectors are in Singapore?",
       "unit": "kilometers",
-      "answer": 300,
-      "explanation": "A commonly cited estimate is about 300 kilometers."
+      "answer": 390,
+      "explanation": "Singapore's park connector network runs about 390 kilometers (URA, 2026); the 300 km figure dates to 2015."
     },
     {
       "id": "20261230-map",
@@ -3530,11 +3530,11 @@
     {
       "id": "20270101-q4",
       "type": "number",
-      "title": "Relief panels decorate the temple galleries",
-      "prompt": "About how many relief panels decorate the temple galleries?",
+      "title": "Ramayana relief panels line the Shiva temple's balustrade at Prambanan",
+      "prompt": "How many Ramayana relief panels line the Shiva temple's balustrade at Prambanan?",
       "unit": "panels",
-      "answer": 42,
-      "explanation": "A commonly cited estimate is about 42 panels."
+      "answer": 24,
+      "explanation": "The balustrade of the Shiva temple at Prambanan carries 24 Ramayana relief panels, telling Rama's story in stone."
     },
     {
       "id": "20270101-map",
@@ -3630,11 +3630,11 @@
     {
       "id": "20270103-q4",
       "type": "number",
-      "title": "Tonnes of gold cover the Shwedagon Pagoda",
-      "prompt": "About how many tonnes of gold cover the Shwedagon Pagoda?",
-      "unit": "tonnes",
-      "answer": 60,
-      "explanation": "A commonly cited estimate is about 60 tonnes."
+      "title": "Diamonds are set in the crown (hti) of the Shwedagon Pagoda",
+      "prompt": "About how many diamonds are set in the crown (hti) of the Shwedagon Pagoda?",
+      "unit": "diamonds",
+      "answer": 5448,
+      "explanation": "The hti, the crown umbrella atop the Shwedagon Pagoda, is set with 5,448 diamonds."
     },
     {
       "id": "20270103-map",

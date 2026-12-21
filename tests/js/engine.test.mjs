@@ -427,6 +427,13 @@ test('Dec 14 sweep fixes hold: two REDs and five YELLOWs stay corrected', () => 
     ['20261218-q1', 'How many geyser basins are in Yellowstone National Park?', 'geyser basins', 9],
     ['20261224-q1', 'How many marble lions support the fountain in the Alhambra’s Court of the Lions?', 'marble lions', 12],
     ['20261224-q3', 'About how many meters high is the Sabika hill, where the Alhambra stands?', 'meters', 790],
+    // Dec 21 sweep YELLOWs: Singapore's 300 km was the 2015 figure (URA now
+    // ~390 km); Prambanan's 42 panels had no defensible source (the Shiva
+    // balustrade's Ramayana panels are 24); Shwedagon's gold tonnage has no
+    // single defensible figure, replaced by the hti's 5,448 diamonds.
+    ['20261230-q4', 'About how many kilometers of park connectors are in Singapore?', 'kilometers', 390],
+    ['20270101-q4', "How many Ramayana relief panels line the Shiva temple's balustrade at Prambanan?", 'panels', 24],
+    ['20270103-q4', 'About how many diamonds are set in the crown (hti) of the Shwedagon Pagoda?', 'diamonds', 5448],
   ];
   for (const [id, prompt, unit, answer] of expected) {
     const q = byId.get(id);
@@ -434,7 +441,7 @@ test('Dec 14 sweep fixes hold: two REDs and five YELLOWs stay corrected', () => 
     assert.equal(q.prompt, prompt, id);
     assert.equal(q.unit, unit, id);
     assert.equal(q.answer, answer, id);
-    assert.equal(unitLabel(q.answer, q.unit), `${answer} ${unit}`, id);
+    assert.equal(unitLabel(q.answer, q.unit), `${answer.toLocaleString('en-US')} ${unit}`, id);
   }
   const allPrompts = [...byId.values()].map((entry) => entry.prompt);
   assert.ok(!allPrompts.some((p) => p.includes('feet long is the River Thames')), 'Thames feet prompt is gone');
