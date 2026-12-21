@@ -2730,11 +2730,11 @@
     {
       "id": "20261216-q4",
       "type": "number",
-      "title": "Square kilometers does the Uxmal archaeological zone cover",
-      "prompt": "About how many square kilometers does the Uxmal archaeological zone cover?",
-      "unit": "square kilometers",
-      "answer": 2,
-      "explanation": "A commonly cited estimate is about 2 square kilometers."
+      "title": "Hectares do the central ruins of Uxmal cover",
+      "prompt": "About how many hectares do the central ruins of Uxmal cover?",
+      "unit": "hectares",
+      "answer": 60,
+      "explanation": "The central ruins of Uxmal cover about 60 hectares."
     },
     {
       "id": "20261216-map",
@@ -2771,11 +2771,11 @@
     {
       "id": "20261217-q3",
       "type": "number",
-      "title": "Meters wide is a Panama Canal lock chamber",
-      "prompt": "About how many meters wide is a Panama Canal lock chamber?",
+      "title": "Meters wide is an original Panama Canal lock chamber",
+      "prompt": "About how many meters wide is an original Panama Canal lock chamber?",
       "unit": "meters",
       "answer": 33.5,
-      "explanation": "A commonly cited estimate is about 33.5 meters."
+      "explanation": "The original lock chambers are about 33.5 meters wide; the newer Neopanamax locks are wider."
     },
     {
       "id": "20261217-q4",
@@ -2805,7 +2805,7 @@
       "type": "number",
       "title": "Geyser basins are in Yellowstone National Park",
       "prompt": "How many geyser basins are in Yellowstone National Park?",
-      "unit": "major basins",
+      "unit": "geyser basins",
       "answer": 9,
       "explanation": "Yellowstone’s geysers are distributed among 9 geyser basins."
     },
@@ -3053,11 +3053,11 @@
     {
       "id": "20261223-q1",
       "type": "number",
-      "title": "Bells are in Big Ben’s clock tower",
-      "prompt": "How many bells are in Big Ben’s clock tower?",
+      "title": "Quarter bells are in Big Ben’s clock tower",
+      "prompt": "How many quarter bells are in Big Ben’s clock tower?",
       "unit": "quarter bells",
       "answer": 4,
-      "explanation": "The standard reference count is 4 quarter bells."
+      "explanation": "Four quarter bells chime the quarter hours alongside the Great Bell, Big Ben itself."
     },
     {
       "id": "20261223-q2",
@@ -3080,11 +3080,11 @@
     {
       "id": "20261223-q4",
       "type": "number",
-      "title": "Feet long is the River Thames through London",
-      "prompt": "About how many feet long is the River Thames through London?",
-      "unit": "feet",
-      "answer": 21500,
-      "explanation": "A commonly cited estimate is about 21,500 feet."
+      "title": "Miles long is the River Thames",
+      "prompt": "About how many miles long is the River Thames in total?",
+      "unit": "miles",
+      "answer": 215,
+      "explanation": "The River Thames runs about 215 miles from its source to the sea."
     },
     {
       "id": "20261223-map",
@@ -3103,11 +3103,11 @@
     {
       "id": "20261224-q1",
       "type": "number",
-      "title": "Courtyards are in the Alhambra’s Nasrid Palaces",
-      "prompt": "How many courtyards are in the Alhambra’s Nasrid Palaces?",
-      "unit": "major courtyards",
-      "answer": 4,
-      "explanation": "The standard reference count is 4 major courtyards."
+      "title": "Marble lions support the fountain in the Alhambra’s Court of the Lions",
+      "prompt": "How many marble lions support the fountain in the Alhambra’s Court of the Lions?",
+      "unit": "marble lions",
+      "answer": 12,
+      "explanation": "Twelve marble lions support the fountain in the Court of the Lions."
     },
     {
       "id": "20261224-q2",
@@ -3121,11 +3121,11 @@
     {
       "id": "20261224-q3",
       "type": "number",
-      "title": "Meters above sea level is the Alhambra",
-      "prompt": "About how many meters above sea level is the Alhambra?",
+      "title": "Meters high is the Sabika hill, where the Alhambra stands",
+      "prompt": "About how many meters high is the Sabika hill, where the Alhambra stands?",
       "unit": "meters",
-      "answer": 738,
-      "explanation": "A commonly cited estimate is about 738 meters."
+      "answer": 790,
+      "explanation": "The Alhambra stands on the Sabika hill, about 790 meters high."
     },
     {
       "id": "20261224-q4",

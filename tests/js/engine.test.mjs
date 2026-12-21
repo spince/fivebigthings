@@ -408,6 +408,39 @@ test('Amazon question labels read countries or territories, not just countries (
   for (const c of defaultChoices(q)) assert.ok(c.label.endsWith('countries or territories'), c.label);
 });
 
+test('Dec 14 sweep fixes hold: two REDs and five YELLOWs stay corrected', () => {
+  // Set Builder sweep, 2026-12-14: Big Ben counted all bells but answered
+  // quarter bells; the Thames was 21,500 feet (wrong — 215 miles total);
+  // Uxmal's area depended on conflicting boundaries (central ruins: 60 ha);
+  // Panama's 33.5 m is the ORIGINAL locks; Yellowstone's unit lagged its
+  // answer fix; the Alhambra courtyard count was indefensible (replaced by
+  // the Court of the Lions' 12 lions) and its 738 m is Granada, not the
+  // Sabika hill (790 m). Pin every corrected entry so a future calendar
+  // edit cannot quietly reintroduce them.
+  const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
+  const byId = new Map(Object.values(calendar).flat().map((entry) => [entry.id, entry]));
+  const expected = [
+    ['20261223-q1', 'How many quarter bells are in Big Ben’s clock tower?', 'quarter bells', 4],
+    ['20261223-q4', 'About how many miles long is the River Thames in total?', 'miles', 215],
+    ['20261216-q4', 'About how many hectares do the central ruins of Uxmal cover?', 'hectares', 60],
+    ['20261217-q3', 'About how many meters wide is an original Panama Canal lock chamber?', 'meters', 33.5],
+    ['20261218-q1', 'How many geyser basins are in Yellowstone National Park?', 'geyser basins', 9],
+    ['20261224-q1', 'How many marble lions support the fountain in the Alhambra’s Court of the Lions?', 'marble lions', 12],
+    ['20261224-q3', 'About how many meters high is the Sabika hill, where the Alhambra stands?', 'meters', 790],
+  ];
+  for (const [id, prompt, unit, answer] of expected) {
+    const q = byId.get(id);
+    assert.ok(q, `${id} exists`);
+    assert.equal(q.prompt, prompt, id);
+    assert.equal(q.unit, unit, id);
+    assert.equal(q.answer, answer, id);
+    assert.equal(unitLabel(q.answer, q.unit), `${answer} ${unit}`, id);
+  }
+  const allPrompts = [...byId.values()].map((entry) => entry.prompt);
+  assert.ok(!allPrompts.some((p) => p.includes('feet long is the River Thames')), 'Thames feet prompt is gone');
+  assert.ok(!allPrompts.some((p) => p.includes('courtyards are in the Alhambra')), 'Alhambra courtyards prompt is gone');
+});
+
 test('choice cards for a 1 answer read singular', () => {
   const labels = defaultChoices({ id: 'x-1', type: 'number', unit: 'islands', answer: 2 }).map((c) => c.label);
   for (const label of labels) assert.ok(!/^1 islands$/.test(label), label);
