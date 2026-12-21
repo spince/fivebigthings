@@ -9231,8 +9231,8 @@
       "answer": 100,
       "explanation": "An English-language Scrabble set has 100 tiles: 98 lettered tiles plus 2 blanks that can stand for any letter.",
       "id": "20270425-q4",
-      "prompt": "How many letter tiles are in a standard English-language Scrabble set?",
-      "title": "Letter tiles are in a standard English-language Scrabble set",
+      "prompt": "How many tiles are in a standard English-language Scrabble set, including blanks?",
+      "title": "Tiles are in a standard English-language Scrabble set, including blanks",
       "type": "number",
       "unit": "tiles"
     },
@@ -9661,7 +9661,7 @@
     },
     {
       "answer": 10,
-      "explanation": "Men's field lacrosse is 10-a-side: a goalkeeper, three defenders, three midfielders, and three attackers. The women's field game uses 12 per team, and box lacrosse and sixes use six.",
+      "explanation": "Men's field lacrosse is 10-a-side: a goalkeeper, three defenders, three midfielders, and three attackers. Under US (NCAA) rules the women's field game uses 12 per team; World Lacrosse women's field uses 10, and box lacrosse and sixes use six.",
       "id": "20270504-q2",
       "prompt": "How many players per team are on the field in men's field lacrosse?",
       "title": "Players per team are on the field in men's field lacrosse",

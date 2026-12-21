@@ -225,7 +225,7 @@ function assertGoodChoices(q, where) {
   assert.equal(new Set(values).size, 4, `${where}: distinct cards ${values}`);
   assert.ok(values.includes(Number(q.answer)), `${where}: exact answer ${q.answer} in ${values}`);
   assert.ok(values.every((v) => Number.isFinite(v) && v >= 0), `${where}: non-negative ${values}`);
-  if (q.type === 'percent') assert.ok(values.every((v) => v <= 100), `${where}: percent <= 100`);
+  if (q.type === 'percent' || q.unit === 'percent' || q.unit === '%') assert.ok(values.every((v) => v <= 100), `${where}: percent <= 100`);
 }
 
 test('defaultChoices keeps a decimal answer exact (marathon 26.2 miles)', () => {
@@ -248,6 +248,17 @@ test('defaultChoices clamps percent fillers and still finds four (99%)', () => {
   assertGoodChoices({ answer: 99, unit: '%', type: 'percent', id: 'x' }, '99%');
   assertGoodChoices({ answer: 100, unit: '%', type: 'percent', id: 'x' }, '100%');
   assertGoodChoices({ answer: 0, unit: '%', type: 'percent', id: 'x' }, '0%');
+});
+
+test('defaultChoices caps calendar-style percent questions (type number, unit percent) at 100', () => {
+  // Regression (PR #74 Copilot): calendar percentages use type 'number'
+  // with unit 'percent', which the old type-only cap missed — a 92%
+  // watermelon offered 120 percent.
+  assertGoodChoices({ answer: 92, unit: 'percent', type: 'number', id: '20270511-q3' }, '92 percent (number/percent)');
+  assertGoodChoices({ answer: 95, unit: 'percent', type: 'number', id: '20270513-q1' }, '95 percent (number/percent)');
+  assertGoodChoices({ answer: 98, unit: 'percent', type: 'number', id: '20270513-q2' }, '98 percent (number/percent)');
+  const cs = defaultChoices({ answer: 92, unit: 'percent', type: 'number', id: '20270511-q3' });
+  assert.ok(cs.every((c) => c.value <= 100), `choices ${cs.map((c) => c.value)}`);
 });
 
 test('every scheduled number question gets four good cards, as played (imperialized)', () => {
@@ -467,6 +478,17 @@ test('extension sets are published through 2027-05-17 with convention-shaped day
   const apr29 = calendar['2027-04-29'];
   assert.equal(apr29[4].prompt, 'Drop a pin on Ulaanbaatar, Mongolia.');
   assert.deepEqual(apr29[4].answer, { lat: 47.922, lng: 106.915 });
+  // PR #74 Copilot: the Scrabble answer (100) includes the 2 blanks, so
+  // the prompt must ask for total tiles including blanks, not letter tiles.
+  const scrabble = Object.values(calendar).flat().find((q) => q.id === '20270425-q4');
+  assert.equal(scrabble.answer, 100);
+  assert.match(scrabble.prompt, /including blanks/);
+  assert.doesNotMatch(scrabble.prompt, /letter tiles/);
+  // PR #74 Copilot: women's field lacrosse is 12 only under US (NCAA)
+  // rules; World Lacrosse uses 10 — the explanation must qualify it.
+  const lacrosse = Object.values(calendar).flat().find((q) => q.id === '20270504-q2');
+  assert.match(lacrosse.explanation, /NCAA/);
+  assert.match(lacrosse.explanation, /World Lacrosse women's field uses 10/);
 });
 
 test('choice cards for a 1 answer read singular', () => {
