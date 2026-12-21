@@ -467,7 +467,11 @@ test('extension sets are published through 2027-05-17 with convention-shaped day
   // the Oct 31 pin) to Ulaanbaatar to fit the Borders & neighbours theme.
   const calendar = JSON.parse(fs.readFileSync(new URL('../../data/question-calendar.json', import.meta.url), 'utf8'));
   const days = Object.keys(calendar).sort();
-  assert.equal(days[days.length - 1], '2027-05-17');
+  // May 17 must be present, not necessarily last: the calendar may grow
+  // past it (same floor pattern as test_app.py's calendar test), so a
+  // future extension append must not fail this test.
+  assert.ok(days.includes('2027-05-17'), 'calendar includes 2027-05-17');
+  assert.ok(days[days.length - 1] >= '2027-05-17', `calendar ends ${days[days.length - 1]}`);
   assert.ok(days.length >= 208, `calendar has ${days.length} days`);
   for (const day of days.filter((d) => d >= '2027-04-20')) {
     const qs = calendar[day];
